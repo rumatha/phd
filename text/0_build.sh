@@ -21,9 +21,3 @@ then
     pdflatex text_autoreferat.tex
     mv text_autoreferat.pdf rybakov_autoreferat.pdf
 fi
-
-if [ "$MODE" = "p" ]
-then
-    pdflatex text_presentation.tex
-    mv text_presentation.pdf rybakov_presentation.pdf
-fi
