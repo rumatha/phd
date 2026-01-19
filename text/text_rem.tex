@@ -1,8 +1,8 @@
 % Перестроение поверхностной неструктурированной сетки.
 \newpage
-\section*{Глава 2. Перестроение поверхностной \\ неструктурированной сетки}                      % выключить номер главы
-\addcontentsline{toc}{section}{Глава 2. Перестроение поверхностной неструктурированной \\ сетки} % добавить ее в оглавление
-\setcounter{section}{2}                                                                          % установить счетчик
+\section*{Глава 2. Перестроение поверхностной неструктурированной сетки}                      % выключить номер главы
+\addcontentsline{toc}{section}{Глава 2. Перестроение поверхностной неструктурированной сетки} % добавить ее в оглавление
+\setcounter{section}{2}                                                                       % установить счетчик
 \setcounter{subsection}{0}
 \setcounter{figure}{0}
 \setcounter{equation}{0}
@@ -70,6 +70,143 @@
 
 %---------------------------------------------------------------------------------------------------
 
+\newpage
+\subsection{Основные используемые геометрические примитивы}
+
+Приведем определения и соглашения касательно геометрических примитивов, которые будут использоваться в этой и последующих главах.
+
+\subsubsection{Линейные примитивы}
+
+При рассмотрении геометрических объектов наряду с понятием точки $P = (P_x, P_y) = (x_P, y_P)$ в двумерном случае и $P = (P_x, P_y, P_z) = (x_P, y_P, z_P)$ в трехмерном случае будем использовать понятие радиус-вектора $\overline{P}$, компонентами которого являются координаты этой точки.
+В дальнейшем будем считать эти термины взаимозаменяемыми.
+
+Прямую, проходящую через точку $A$ и направленную вдоль вектора $\overline{D}$, обозначаемую $Line(A, \overline{D})$, будем определять как геометрическое место точек (ГМТ\label{abbr:gmt-1}) $\overline{P}(\alpha)$ на плоскости или в пространстве, заданное следующим образом:
+\begin{equation}\label{eqn:text_1_geo_prim_line}
+	\overline{P}(\alpha) = \overline{A} + \alpha \overline{D}, \ \alpha \in \mathbb{R}
+\end{equation}
+
+Если даны две точки $A$ и $B$, то через $\overline{AB}$ будем обозначать вектор, направленный из точки $A$ в точку $B$ ($\overline{AB} = \overline{B} - \overline{A}$).
+
+Отрезок с концами $A$ и $B$, обозначаемый $Segm(A, B)$, определяется как ГМТ $\overline{P}(\alpha)$ на плоскости или в пространстве, заданное следующим образом:
+\begin{equation}\label{eqn:text_1_geo_prim_segment}
+	\left\{
+		\begin{aligned}
+			& \overline{P}(\alpha) = \overline{A} + \alpha \overline{AB}, \ \alpha \in \mathbb{R} \\
+			& 0 \le \alpha \le 1
+		\end{aligned}
+	\right.
+\end{equation}
+
+\subsubsection{Окрестности геометрических объектов}
+
+Шар с центром в точке $C$ и радиуса $R$, обозначаемый как $Ball(C, R)$, будем определять как ГМТ $\overline{P}$, удовлетворяющих условию
+\begin{equation}
+	|\overline{P} - \overline{C}| \le R
+\end{equation}
+
+Сферу с центром в точке $C$ и радиуса $R$, представляющую собой поверхность шара $Ball(C, R)$, будем обозначать $Sphere(C, R)$.
+
+\begin{definition}
+Пусть дано некоторое ГМТ\label{abbr:gmt-2} $G$, на точках $P \in G$ которого определена неотрицательная функция $R: G \rightarrow \mathbb{R}_{\ge 0}$.
+Тогда окрестностью множества точек $G$, заданной указанной функцией $R(P)$, будем называть ГМТ, определяемое следующим образом:
+\begin{equation}
+	O_R(G) = \{ P: \exists C \in G \implies P \in Ball(C, R(C)) \}
+\end{equation}
+\end{definition}
+
+Таким образом, окрестность множества $G$ это объединение множества шаров $Ball(C, R(C))$, с центрами $C \in G$ и определенными в этих точках радиусами.
+
+\subsubsection{Поверхностная неструктурированная сетка}
+
+\begin{definition}
+Двумерной поверхностной неструктурированной сеткой будем называть ломаную на плоскости, не содержащую самопересечений и состоящую из $n$ ячеек-отрезков $F_i$ длиной $l_i$ ($0 \le i < n$).
+Ячейка $F_i$ имеет инцидентные узлы $N_i$, $N_{i + 1}$ ($F_i = Segm(N_i, N_{i + 1})$), для нее определена внешняя единичная нормаль $\overline{n}_i^F$.
+Если узлы с номерами $0$ и $n$ совпадают ($N_0 = N_n$), то сетка является замкнутой.
+Для узла $N_i$ определена единичная нормаль $\overline{n}_i^N = \frac{\overline{n}_{i-1}^F + \overline{n}_i^F)}{|\overline{n}_{i-1}^F + \overline{n}_i^F|}$, лежащая на биссектрисе телесного угла между ячейками $F_{i - 1}$ и $F_i$, обозначаемого $2 \phi_i$ (рис.~\ref{fig:text_1_remesh_2d_grid_normals}).
+\end{definition}
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.7\textwidth]{fig/2dr_grid_normals.pdf}
+\singlespacing
+\captionstyle{center}\caption{Двумерная поверхностная неструктурировананя сетка с обозначенными нормалями ячеек и узлов.}
+\label{fig:text_1_remesh_2d_grid_normals}
+\end{figure}
+
+\subsubsection{Заметаемые площади и объемы при движении ячеек}
+
+\paragraph{Заметаемая площадь при параллельном смещении отрезка}\label{sec:text_1_geo_prim_volume}
+
+\
+
+Рассмотрим отрезок $Segm(A, B)$.
+Пусть известно направление единичной нормали этого отрезка $\overline{n}$, а также направления движения его концов $\overline{n}_A$, $\overline{n}_B$.
+Пусть на расстоянии $h$ от прямой $AB$ проходит параллельная прямая, пересекающая направления $\overline{n}_A$, $\overline{n}_B$ в точках $A'$ и $B'$ соответственно.
+Требуется найти зависимость площади трапеции $S_{AA'B'B}$ от расстояния между прямыми $h$ (см. рис.~\ref{fig:text_1_geo_prim_trapezoid_partial}).
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.45\textwidth]{fig/2dr_trapezoid_partial.pdf}
+\singlespacing
+\captionstyle{center}\caption{Заметаемая площадь при параллельном смещении отрезка.}
+\label{fig:text_1_geo_prim_trapezoid_partial}
+\end{figure}
+
+Рассмотрим движение точки $A$.
+Пусть $\overline{A}' = \overline{A} + t \overline{n}_A$.
+Так как расстояние между прямыми $AB$ и $A'B'$ равно $h$, то $(t \overline{n}_A, \overline{n}) = h$, откуда получаем $t = \frac{h}{(\overline{n}_A, \overline{n})}$.
+
+Вычисляя положения точек $A'$ и $B'$, можно получить выражение для площади трапеции $AA'B'B$.
+\begin{equation}\label{eqn:text_1_geo_prim_aa1b1b}
+	\begin{aligned}
+		& \overline{A}' = \overline{A} + h \overline{u}_A, \ \overline{u}_A = \frac{\overline{n}_A}{(\overline{n}_A, \overline{n})} \\
+		& \overline{B}' = \overline{B} + h \overline{u}_B, \ \overline{u}_B = \frac{\overline{n}_B}{(\overline{n}_B, \overline{n})} \\
+		& S_{AA'B'B}(h) = \frac{1}{2} \left( |\overline{A} - \overline{B}| + |\overline{A}' - \overline{B}'| \right) h
+	\end{aligned}
+\end{equation}
+
+Отметим один частный случай, в котором трапеция $AA'B'B$ является равнобокой с углом $\alpha$ при основании $AB$.
+Тогда при $AB = l$ имеем $A'B' = l - 2 h \ctg \alpha$, и
+\begin{equation}
+	S_{AA'B'B}(h) = (l - h \ctg \alpha) h
+\end{equation}
+откуда $h$ может быть выражена с помощью решения квадратного уравнения
+\begin{equation}\label{eqn:text_1_geo_prim_trapezium_h_from_s}
+	h(S, l, \alpha) = \frac{l - \sqrt{l^2 - 4 S \ctg \alpha}}{2 \ctg \alpha}
+\end{equation}
+
+\paragraph{Заметаемый объем при параллельном смещении треугольника}
+
+\
+
+Рассмотрим треугольник $Tri(A, B, C)$.
+Пусть также известно направление единичной нормали этого треугольника $\overline{n}$ и направления движения трех его вершин $\overline{n}_A$, $\overline{n}_B$, $\overline{n}_C$.
+Пусть на расстоянии $h$ от плоскости $ABC$ проходит параллельная плоскость, пересекающая направления $\overline{n}_A$, $\overline{n}_B$, $\overline{n}_C$ в точках $A'$, $B'$, $C'$ соответственно.
+Требуется найти зависимость объема полученной фигуры $V_{ABCA'B'C'}$ от расстояния между плоскостями $h$ (см. рис.~\ref{fig:text_1_geo_prim_pyramid_partial}).
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.65\textwidth]{./fig/3dr_pyramid_partial.pdf}
+\singlespacing
+\captionstyle{center}\caption{Заметаемый объем при параллельном смещении треугольника.}
+\label{fig:text_1_geo_prim_pyramid_partial}
+\end{figure}
+
+Вычисляя положения точек $A'$, $B'$, $C'$ таким же образом, как это было сделано для трапеции в двумерном случае в разделе~\ref{sec:text_1_geo_prim_volume}, можно получить выражение для объема фигуры $ABCA'B'C'$.
+\begin{equation}\label{eqn:text_1_geo_prim_abca1b1c1}
+	\begin{aligned}
+		& \overline{A}' = \overline{A} + h \overline{u}_A, \ \overline{u}_A = \frac{\overline{n}_A}{(\overline{n}_A, \overline{n})} \\
+		& \overline{B}' = \overline{B} + h \overline{u}_B, \ \overline{u}_B = \frac{\overline{n}_B}{(\overline{n}_B, \overline{n})} \\
+		& \overline{C}' = \overline{C} + h \overline{u}_C, \ \overline{u}_C = \frac{\overline{n}_C}{(\overline{n}_C, \overline{n})} \\
+		& S_{ABC} = \frac{1}{2} \Vert (\overline{B} - \overline{A}) \times (\overline{C} - \overline{A}) \Vert \\
+		& S_{A'B'C'} = \frac{1}{2} \Vert (\overline{B'} - \overline{A'}) \times (\overline{C'} - \overline{A'}) \Vert \\
+		& V_{ABCA'B'C'}(h) = \frac{1}{3} \left( S_{ABC} + \sqrt{S_{ABC} S_{A'B'C'}} + S_{A'B'C'} \right) h
+	\end{aligned}
+\end{equation}
+
+Полученное в \eqref{eqn:text_1_geo_prim_abca1b1c1} выражение $V_{ABCA'B'C'}(h)$ является кубической функцией от $h$, поэтому $h$ может быть выражено через $V_{ABCA'B'C'}$ путем решения кубического уравнения.
+
+%---------------------------------------------------------------------------------------------------
+
 \subsection{Классические методы перестроения поверхности}
 
 Центральная задача перестроения поверхностной неструктурированной сетки из-за накопления льда внутри ячеек выглядит следующим образом.
@@ -106,37 +243,6 @@
 \begin{equation}
 h_N = \frac{1}{|\mathscr{F}(N)|} \sum_{F \in \mathscr{F}(N)}{H_F}.
 \end{equation}
-
-\subsubsection{Заметаемый объем при параллельном смещении ячейки}
-
-Для рассмотрения второго метода перестроения поверхностной неструктурированной сетки приведем решение следующей задачи.
-
-Рассмотрим треугольник $Tri(A, B, C)$.
-Пусть также известно направление единичной нормали этого треугольника $\overline{n}$ и направления движения трех его вершин $\overline{n}_A$, $\overline{n}_B$, $\overline{n}_C$.
-Пусть на расстоянии $h$ от плоскости $ABC$ проходит параллельная плоскость, пересекающая направления $\overline{n}_A$, $\overline{n}_B$, $\overline{n}_C$ в точках $A'$, $B'$, $C'$ соответственно.
-Требуется найти зависимость объема полученной фигуры $V_{ABCA'B'C'}$ от расстояния между плоскостями $h$ (см. рис.~\ref{fig:text_1_geo_prim_pyramid_partial}).
-
-\begin{figure}[ht]
-\centering
-\includegraphics[width=0.65\textwidth]{./fig/3dr_pyramid_partial.pdf}
-\singlespacing
-\captionstyle{center}\caption{Заметаемый объем при движении узлов треугольника.}
-\label{fig:text_1_geo_prim_pyramid_partial}
-\end{figure}
-
-Вычисляя положения точек $A'$, $B'$, $C'$ таким же образом, как это было сделано для трапеции в двумерном случае в разделе~\ref{sec:text_1_geo_prim_volume}, можно получить выражение для объема фигуры $ABCA'B'C'$.
-\begin{equation}\label{eqn:text_1_geo_prim_abca1b1c1}
-	\begin{aligned}
-		& \overline{A}' = \overline{A} + h \overline{u}_A, \ \overline{u}_A = \frac{\overline{n}_A}{(\overline{n}_A, \overline{n})} \\
-		& \overline{B}' = \overline{B} + h \overline{u}_B, \ \overline{u}_B = \frac{\overline{n}_B}{(\overline{n}_B, \overline{n})} \\
-		& \overline{C}' = \overline{C} + h \overline{u}_C, \ \overline{u}_C = \frac{\overline{n}_C}{(\overline{n}_C, \overline{n})} \\
-		& S_{ABC} = \frac{1}{2} \Vert (\overline{B} - \overline{A}) \times (\overline{C} - \overline{A}) \Vert \\
-		& S_{A'B'C'} = \frac{1}{2} \Vert (\overline{B'} - \overline{A'}) \times (\overline{C'} - \overline{A'}) \Vert \\
-		& V_{ABCA'B'C'}(h) = \frac{1}{3} \left( S_{ABC} + \sqrt{S_{ABC} S_{A'B'C'}} + S_{A'B'C'} \right) h
-	\end{aligned}
-\end{equation}
-
-Полученное в \eqref{eqn:text_1_geo_prim_abca1b1c1} выражение $V_{ABCA'B'C'}(h)$ является кубической функцией от $h$, поэтому $h$ может быть выражено через $V_{ABCA'B'C'}$ путем решения кубического уравнения.
 
 \subsubsection{Метод пирамид}
 

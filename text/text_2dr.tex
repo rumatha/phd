@@ -15,43 +15,7 @@
 Рассматриваются известные методы перестроения, предлагается новый метод и выводятся аналитические оценки точности и сглаживания дефектов на модельных сетках.
 Перестроение расчетной сетки должно выполняться таким образом, чтобы заметаемая площадь плоскости при движении сетки соответствовала объему накопленного на поверхности льда.
 
-Приведем кратко некоторые определения и соглашения касательно геометрических примитивов, которые будут использоваться в этой и последующих главах.
-
-При рассмотрении геометрических объектов наряду с понятием точки $P = (P_x, P_y) = (x_P, y_P)$ в двумерном случае и $P = (P_x, P_y, P_z) = (x_P, y_P, z_P)$ в трехмерном случае будем использовать также понятие радиус-вектора $\overline{P}$, компонентами которого являются координаты этой точки.
-В дальнейшем будем считать эти термины взаимозаменяемыми.
-
-Прямую, проходящую через точку $A$ и направленную вдоль вектора $\overline{D}$, обозначаемую $Line(A, \overline{D})$, будем определять как геометрическое место точек (ГМТ\label{abbr:gmt-1}) $\overline{P}(\alpha)$ на плоскости или в пространстве, заданное следующим образом:
-\begin{equation}\label{eqn:text_1_geo_prim_line}
-	\overline{P}(\alpha) = \overline{A} + \alpha \overline{D}, \ \alpha \in \mathbb{R}
-\end{equation}
-
-Если даны две точки $A$ и $B$, то через $\overline{AB}$ будем обозначать вектор, направленный из точки $A$ в точку $B$ ($\overline{AB} = \overline{B} - \overline{A}$).
-
-Отрезок с концами $A$ и $B$, обозначаемый $Segm(A, B)$, определяется как ГМТ $\overline{P}(\alpha)$ на плоскости или в пространстве, заданное следующим образом:
-
-\begin{equation}\label{eqn:text_1_geo_prim_segment}
-	\left\{
-		\begin{aligned}
-			& \overline{P}(\alpha) = \overline{A} + \alpha \overline{AB}, \ \alpha \in \mathbb{R} \\
-			& 0 \le \alpha \le 1
-		\end{aligned}
-	\right.
-\end{equation}
-
-\begin{definition}
-Двумерной поверхностной расчетной сеткой будем называть ломаную без самопересечений, состоящую из $n$ ячеек-отрезков $F_i$ длиной $l_i$ ($0 \le i < N$).
-Ячейка $F_i$ имеет инцидентные узлы $N_i$, $N_{i + 1}$ ($F_i = Segm(N_i, N_{i + 1})$) и внешнюю единичную нормаль $\overline{n}_i^F$.
-Если узлы с номерами $0$ и $n$ совпадают, то сетка является замкнутой.
-Для узла $N_i$ определена единичная нормаль $\overline{n}_i^N = \frac{\overline{n}_{i-1}^F + \overline{n}_i^F)}{|\overline{n}_{i-1}^F + \overline{n}_i^F|}$, лежащая на биссектрисе телесного угла между ячейками $F_{i - 1}$ и $F_i$, обозначаемого $2 \phi_i$ (рис.~\ref{fig:text_1_remesh_2d_grid_normals}).
-\end{definition}
-
-\begin{figure}[ht]
-\centering
-\includegraphics[width=0.7\textwidth]{fig/2dr_grid_normals.pdf}
-\singlespacing
-\captionstyle{center}\caption{Поверхностная расчетная сетка с обозначенными \\ нормалями ячеек и узлов.}
-\label{fig:text_1_remesh_2d_grid_normals}
-\end{figure}
+...
 
 Пусть известно, что за некий малый промежуток времени $i$-ая ячейка сдвигается в направлении своей нормали на некоторую величину $H_i$, где $H_i$ -- вычисленная высота ледяного покрова в ячейке $F_i$
 
@@ -216,45 +180,6 @@ D(\overline{h}) = D(h_0, \dots, h_{n}) = \sum_{i = 0}^{n - 1}{\Delta_i^2}
 Этот метод перестроения будем называть методом прямогольников.
 Заметаемую $i$-ой ячейкой площадь при использовании метода прямоугольников будем обозначать $S_i^r$, а также обозначим абсолютное и относительное отклонения от целевой площади через $\Delta_i^r = S_i^r - T_i$ и $\delta_i^r = \frac{\Delta_i^r}{T_i}$ соответственно.
 
-\subsubsection{Заметаемая площадь при параллельном смещении ячейки}\label{sec:text_1_geo_prim_volume}
-
-Для рассмотрения второго метода перестроения расчетной сетки приведем решение следующей задаче.
-
-Рассмотрим отрезок $Segm(A, B)$.
-Пусть известно направление единичной нормали этого отрезка $\overline{n}$, а также направления движения его концов $\overline{n}_A$, $\overline{n}_B$.
-Пусть на расстоянии $h$ от прямой $AB$ проходит параллельная прямая, пересекающая направления $\overline{n}_A$, $\overline{n}_B$ в точках $A'$ и $B'$ соответственно.
-Требуется найти зависимость площади трапеции $S_{AA'B'B}$ от расстояния между прямыми $h$ (см. рис.~\ref{fig:text_1_geo_prim_trapezoid_partial}).
-
-\begin{figure}[ht]
-\centering
-\includegraphics[width=0.45\textwidth]{fig/2dr_trapezoid_partial.pdf}
-\singlespacing
-\captionstyle{center}\caption{Заметаемая площадь при движении концов отрезка.}
-\label{fig:text_1_geo_prim_trapezoid_partial}
-\end{figure}
-
-Рассмотрим движение точки $A$.
-Пусть $\overline{A}' = \overline{A} + t \overline{n}_A$.
-Так как расстояние между прямыми $AB$ и $A'B'$ равно $h$, то $(t \overline{n}_A, \overline{n}) = h$, откуда получаем $t = \frac{h}{(\overline{n}_A, \overline{n})}$.
-
-Вычисляя положения точек $A'$ и $B'$, можно получить выражение для площади трапеции $AA'B'B$.
-\begin{equation}\label{eqn:text_1_geo_prim_aa1b1b}
-	\begin{aligned}
-		& \overline{A}' = \overline{A} + h \overline{u}_A, \ \overline{u}_A = \frac{\overline{n}_A}{(\overline{n}_A, \overline{n})} \\
-		& \overline{B}' = \overline{B} + h \overline{u}_B, \ \overline{u}_B = \frac{\overline{n}_B}{(\overline{n}_B, \overline{n})} \\
-		& S_{AA'B'B}(h) = \frac{1}{2} \left( |\overline{A} - \overline{B}| + |\overline{A}' - \overline{B}'| \right) h
-	\end{aligned}
-\end{equation}
-
-Отметим один частный случай, в котором трапеция $AA'B'B$ является равнобокой с углом $\alpha$ при основании $AB$.
-Тогда при $AB = l$ имеем $A'B' = l - 2 h \ctg \alpha$, и
-\begin{equation}
-	S_{AA'B'B}(h) = (l - h \ctg \alpha) h
-\end{equation}
-откуда $h$ может быть выражена с помощью решения квадратного уравнения
-\begin{equation}\label{eqn:text_1_geo_prim_trapezium_h_from_s}
-	h(S, l, \alpha) = \frac{l - \sqrt{l^2 - 4 S \ctg \alpha}}{2 \ctg \alpha}
-\end{equation}
 
 \subsubsection{Метод трапеций}
 
@@ -279,20 +204,8 @@ D(\overline{h}) = D(h_0, \dots, h_{n}) = \sum_{i = 0}^{n - 1}{\Delta_i^2}
 \label{fig:text_1_remesh_2d_okrestnost}
 \end{figure}
 
-Шар с центром в точке $C$ и радиуса $R$, обозначаемый как $Ball(C, R)$, будем определять как ГМТ $\overline{P}$, удовлетворяющих условию
-\begin{equation}
-	|\overline{P} - \overline{C}| \le R
-\end{equation}
+...
 
-Сферу с центром в точке $C$ и радиуса $R$, представляющую собой поверхность шара $Ball(C, R)$, будем обозначать $Sphere(C, R)$.
-
-\begin{definition}
-Пусть дано некоторое ГМТ\label{abbr:gmt-2} $G$, на точках $P \in G$ которого определена неотрицательная функция $R: G \rightarrow \mathbb{R}_{\ge 0}$.
-Тогда окрестностью $G$, заданной указанной функцией $R(P)$, будем называть ГМТ, определяемое следующим образом:
-\begin{equation}
-	O_R(G) = \{ P: \exists C \in G \implies P \in Ball(C, R(C)) \}
-\end{equation}
-\end{definition}
 
 Окрестность ячейки или сетки несет смысл области распространения льда (ОРЛ\label{abbr:orl-1}), где функция $R(C)$ соотвествует радиусу распространения льда в точке $C$.
 ОРЛ узла с номером $i$ будем считать сферу с центром в этом узле и радиусом $R_i = \frac{H_{i - 1} + H_i}{2}$.
