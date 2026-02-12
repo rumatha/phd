@@ -47,7 +47,7 @@ SPH прост в реализации, автоматически обеспе�
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=0.6\textwidth]{fig/gen_struct_curve_gen_my.png}
+\includegraphics[width=0.5\textwidth]{fig/gen_struct_curve_gen_my.png}
 \singlespacing
 \captionstyle{center}\caption{Создание структурированной криволинейной сетки.}
 \label{fig:gen_struct_curve_gen}
@@ -62,7 +62,7 @@ SPH прост в реализации, автоматически обеспе�
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=0.8\textwidth]{fig/gen_immersed.pdf}
+\includegraphics[width=0.6\textwidth]{fig/gen_immersed.pdf}
 \singlespacing
 \captionstyle{center}\caption{Точки, используемые для вычисления физических величин в фиктивных ячейках в методе погруженной границы.}
 \label{fig:gen_immersed}
@@ -87,14 +87,16 @@ SPH прост в реализации, автоматически обеспе�
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=0.6\textwidth]{fig/gen_struct_block_my.pdf}
+\includegraphics[width=0.5\textwidth]{fig/gen_struct_block_my.pdf}
 \singlespacing
 \captionstyle{center}\caption{Различные примеры декомпозиции структурированной расчетной области.}
 \label{fig:gen_struct_block}
 \end{figure}
 
 % Распределение вычислительной нагрузки на блочно-структуриированных сетках.
-TODO (обзор -- распределение вычислительной нагрузки на блочно-структурированных сетках).
+Задача распределения блоков расчетной сетки на вычислительные узлы с целью балансировки вычислительной нагрузки связана с поиском оптимального отображения процессов параллельной программы, обрабатывающих отдельные блоки, на узлы суперкомпьютерной системы \cite{Baranov2002GraphHunter}.
+Задача сводится к задаче отображения информационного графа программы на граф вычислительной системы.
+Точное решение этой задачи связано с большими вычислительными затратами ввиду ее NP-полноты, поэтому для решения часто используются приближенные и эвристические подходы такие как поиск отображения с помощью алгоритма имитации отжига \cite{Kiselev2012Otzhig}, генетических алгоритмов \cite{Starostin2013GraphOtobr}, искусственных нейронных сетей \cite{Tarkov2013} и других подходов \cite{Voevodin2011GraphOtobr}.
 
 % Адаптивные сетки.
 В качестве дополнительного аспекта организации вычислений на блочно-структурированных сетках можно отметить возможность использования адаптивности (Adaptive Mesh Refinement, AMR\label{abbr:amr-1}).
