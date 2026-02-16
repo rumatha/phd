@@ -34,6 +34,7 @@
 \usepackage{algorithm2e}                                     % оформление алгоритмов
 \usepackage[final]{microtype}                                % регулирование выхода текста за поля
 \usepackage{tabularx}                                        % таблица для титула
+\usepackage{titlesec}                                        % изменение размеров заголовков
 
 %---------------------------------------------------------------------------------------------------
 
@@ -67,7 +68,7 @@ escapeinside={\%*}{*)}
 
 %\renewcommand{\GenericWarning}[2]{\GenericError{#1}{#2}{}{This warning has been turned into a fatal error.}} % Предупреждения -> ошибки.
 \newcommand{\textapprox}{\raisebox{0.5ex}{\texttildelow}}    % положение тильды
-\renewcommand{\baselinestretch}{1.5}                         % полуторный отступ между строк
+\renewcommand{\baselinestretch}{1.4}                         % полуторный отступ между строк
 \renewcommand{\captionlabeldelim}{.}                         % разделитель между номером рисунка и названием
 \numberwithin{equation}{section}                             % нумерация формул по секциям
 \numberwithin{figure}{section}                               % нумерация картинок по секциям
@@ -95,6 +96,13 @@ escapeinside={\%*}{*)}
 \SetKwInput{KwOutput}{Выход}                                 % output for algorithm2e
 \SetKwProg{Fn}{Функция}{:}{}
 \tolerance=6000
+
+% Размеры заголовков.
+\titleformat*{\section}{\bfseries}
+\titleformat*{\subsection}{\bfseries}
+\titleformat*{\subsubsection}{\bfseries}
+\titleformat*{\paragraph}{\bfseries}
+\titleformat*{\subparagraph}{\bfseries}
 
 %---------------------------------------------------------------------------------------------------
 
@@ -154,14 +162,14 @@ escapeinside={\%*}{*)}
 
 %---------------------------------------------------------------------------------------------------
 
-\input text_intro.tex                                        % введение
-\input text_gen.tex                                          % обзорная глава
-\input text_rem.tex                                          % перестроение сетки
-\input text_int.tex                                          % пересечение с сетками
-\input text_par_b.tex                                        % распараллеливание
-\input text_par_s.tex                                        % распараллеливание
+%\input text_intro.tex                                        % введение
+%\input text_gen.tex                                          % обзорная глава
+%\input text_rem.tex                                          % перестроение сетки
+%\input text_int.tex                                          % пересечение с сетками
+%\input text_par_b.tex                                        % распараллеливание
+%\input text_par_s.tex                                        % распараллеливание
 \input text_vec.tex                                          % векторизация
-\input text_conclusion.tex                                   % заключение
+%\input text_conclusion.tex                                   % заключение
 
 %---------------------------------------------------------------------------------------------------
 
