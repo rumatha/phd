@@ -405,7 +405,15 @@
 В этом случае количество ячеек, инцидентных рассматриваемому ребру, может быть произвольным, больше двух, а про значение функции $(\overline{n}_A, \overline{OP})$ сказать ничего нельзя.
 Для выбора следующей ячейки для обхода сетки будем поворачивать текущую ячейку вокруг рассматриваемого ребра в направлении $\overline{n}_A$ до совпадения с первой ячейкой (рис.~\ref{fig:int_walk}, справа).
 Первая ячейка и должна быть выбрана в качестве следующей для продолжения обхода.
-Если через $\phi(A \rightarrow P)$  обозначить угол поворота исходной ячейки в направлении $\overline{n}_A$ до ячеки, инцидентной вершине $P$, то в качестве следующей ячейки для обхода необходимо выбрать ту, для которой $\phi(A \rightarrow B)$ будет минимально.
+Если через $\phi(A \rightarrow P)$  обозначить угол поворота исходной ячейки в направлении $\overline{n}_A$ до ячеки, инцидентной вершине $P$, то в качестве следующей ячейки для обхода необходимо выбрать ту, для которой $\phi(A \rightarrow P)$ будет минимально.
+При этом
+\begin{equation}
+\phi(A \rightarrow P) =
+\begin{cases}
+	\arccos \frac{(\overline{OA}, \overline{OP})}{|\overline{OA}| \cdot |\overline{OP}|}, \text{если } (\overline{n}_A, \overline{OP}) \ge 0,\\
+	2 \pi - \arccos \frac{(\overline{OA}, \overline{OP})}{|\overline{OA}| \cdot |\overline{OP}|}, \text{если } (\overline{n}_A, \overline{OP}) < 0.
+\end{cases}
+\end{equation}
 
 Объединяя вместе оба рассмотренных случая, получаем критерий выбора следующей для обхода ячейки: должна быть выбрана ячейка, для которой значение показателя $f(P)$ максимально, где $f(P) = (\overline{n}_A, \overline{OP})$ для простых сеток и $f(P) = -\phi(A \rightarrow P)$ в общем случае.
 
@@ -690,19 +698,25 @@ Cистема неравенств \eqref{eqn:text_1_geo_prim_2} являетс�
 	\right) = 0
 \end{equation}
 
+%Введем обозначения $[d_G, d_1, d_2, d_3] = [1, x_0, y_0, z_0] B_{<G123>}^{-1}$, тогда уравнение может быть переписано в виде
+%\begin{equation}
+%	d_G(v_{G,x}e_{0,x} + v_{G,y}e_{0,y} + v_{G,z}e_{0,z}) + d_1(\overline{v}_1, \overline{e}_0) + d_2(\overline{v}_2, \overline{e}_0) + d_3(\overline{v}_3, \overline{e}_0) = 0.
+%\end{equation}
+
+%Перепишем это уравнение в виде
+%\begin{equation}
+%	v_{G,x}e_{0,x} + v_{G,y}e_{0,y} + v_{G,z}e_{0,z} = Q,
+%\end{equation}
+%где значение $Q$ может быть вычислено явно следующим образом:
+%\begin{equation}
+%	Q = -\frac{d_1(\overline{v}_1, \overline{e}_0) + d_2(\overline{v}_2, \overline{e}_0) + d_3(\overline{v}_3, \overline{e}_0)}{d_G}.
+%\end{equation}
+
 Введем обозначения $[d_G, d_1, d_2, d_3] = [1, x_0, y_0, z_0] B_{<G123>}^{-1}$, тогда уравнение может быть переписано в виде
 \begin{equation}
-	d_G(v_{G,x}e_{0,x} + v_{G,y}e_{0,y} + v_{G,z}e_{0,z}) + d_1(\overline{v}_1, \overline{e}_0) + d_2(\overline{v}_2, \overline{e}_0) + d_3(\overline{v}_3, \overline{e}_0) = 0.
+	d_G(v_{G,x}e_{0,x} + v_{G,y}e_{0,y} + v_{G,z}e_{0,z}) + d_1(\overline{v}_1, \overline{e}_0) + d_2(\overline{v}_2, \overline{e}_0) + d_3(\overline{v}_3, \overline{e}_0) = 0,
 \end{equation}
-
-Перепишем это уравнение в виде
-\begin{equation}
-	v_{G,x}e_{0,x} + v_{G,y}e_{0,y} + v_{G,z}e_{0,z} = Q,
-\end{equation}
-где значение $Q$ может быть вычислено явно следующим образом:
-\begin{equation}
-	Q = -\frac{d_1(\overline{v}_1, \overline{e}_0) + d_2(\overline{v}_2, \overline{e}_0) + d_3(\overline{v}_3, \overline{e}_0)}{d_G}.
-\end{equation}
+или $v_{G,x}e_{0,x} + v_{G,y}e_{0,y} + v_{G,z}e_{0,z} = Q$, где $Q = -\frac{d_1(\overline{v}_1, \overline{e}_0) + d_2(\overline{v}_2, \overline{e}_0) + d_3(\overline{v}_3, \overline{e}_0)}{d_G}$.
 
 Условие на тангенциальную составляющую $\overline{v}_0^{\tau}$ не будем записывать в явном виде.
 Вместо этого будем работать с проекциями вектора $\overline{v}_0$ на векторы, лежащие в плоскости, перпендикулярной вектору $\overline{e}_0$.
