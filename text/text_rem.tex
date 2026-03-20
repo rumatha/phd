@@ -99,7 +99,7 @@
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=0.6\textwidth]{fig/2dr_grid_normals.pdf}
+\includegraphics[width=0.5\textwidth]{fig/2dr_grid_normals.pdf}
 \singlespacing
 \captionstyle{center}\caption{Двумерная поверхностная неструктурированная сетка с обозначенными нормалями ячеек и узлов.}
 \label{fig:text_1_remesh_2d_grid_normals}
@@ -147,12 +147,6 @@
 
 %\
 
-Рассмотрим задачу о заметаемой площади при параллельном смещении отрезка.
-Пусть дан отрезок $Segm(A, B)$.
-Пусть известно направление единичной нормали этого отрезка $\overline{n}$, а также направления движения его концов $\overline{n}_A$, $\overline{n}_B$.
-Пусть на расстоянии $h$ от прямой $AB$ проходит параллельная прямая, пересекающая направления $\overline{n}_A$, $\overline{n}_B$ в точках $A'$ и $B'$ соответственно.
-Требуется найти зависимость площади трапеции $S_{AA'B'B}$ от расстояния между прямыми $h$ (см. рис.~\ref{fig:text_1_geo_prim_trapezoid_partial}).
-
 \begin{figure}[ht]
 \centering
 \includegraphics[width=0.5\textwidth]{fig/2dr_trapezoid_partial.pdf}
@@ -160,6 +154,12 @@
 \captionstyle{center}\caption{Заметаемая площадь при параллельном смещении отрезка.}
 \label{fig:text_1_geo_prim_trapezoid_partial}
 \end{figure}
+
+Рассмотрим задачу о заметаемой площади при параллельном смещении отрезка.
+Пусть дан отрезок $Segm(A, B)$.
+Пусть известно направление единичной нормали этого отрезка $\overline{n}$, а также направления движения его концов $\overline{n}_A$, $\overline{n}_B$.
+Пусть на расстоянии $h$ от прямой $AB$ проходит параллельная прямая, пересекающая направления $\overline{n}_A$, $\overline{n}_B$ в точках $A'$ и $B'$ соответственно.
+Требуется найти зависимость площади трапеции $S_{AA'B'B}$ от расстояния между прямыми $h$ (см. рис.~\ref{fig:text_1_geo_prim_trapezoid_partial}).
 
 Рассмотрим движение точки $A$.
 Пусть $\overline{A}' = \overline{A} + t \overline{n}_A$.
@@ -1042,7 +1042,7 @@ $\blacksquare$\\
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=0.8\textwidth]{fig/2dr_theoretical_convex.pdf}
+\includegraphics[width=0.6\textwidth]{fig/2dr_theoretical_convex.pdf}
 \singlespacing
 \captionstyle{center}\caption{Оценка приближенных методов перестроения выпуклой в ячейке $AB$ поверхностной расчетной сетки в двумерном случае.}
 \label{fig:text_1_remesh_2d_theoretical}
@@ -1092,7 +1092,7 @@ $\blacksquare$\\
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=0.7\textwidth]{fig/2dr_accuracy_okrestnost.pdf}
+\includegraphics[width=0.6\textwidth]{fig/2dr_accuracy_okrestnost.pdf}
 \singlespacing
 \captionstyle{center}\caption{Вычисление смещения узла в методе окрестностей для выпуклой расчетной сетки.}
 \label{fig:text_1_remesh_2d_accuracy_okrestnost}
@@ -1140,7 +1140,7 @@ $\blacksquare$\\
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=0.8\textwidth]{fig/2dr_theoretical_concave.pdf}
+\includegraphics[width=0.6\textwidth]{fig/2dr_theoretical_concave.pdf}
 \singlespacing
 \captionstyle{center}\caption{Оценка приближенных методов перестроения вогнутой в ячейке $AB$ поверхностной расчетной сетки в двумерном случае.}
 \label{fig:text_1_remesh_2d_theoretical_concave}
@@ -1180,9 +1180,9 @@ $\blacksquare$\\
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=0.65\textwidth]{fig/2dr_accuracy_okrestnost2.pdf}
+\includegraphics[width=0.6\textwidth]{fig/2dr_accuracy_okrestnost2.pdf}
 \singlespacing
-\captionstyle{center}\caption{Вычисление смещения узла в методе окрестностей для вогнутой сетки.}
+\captionstyle{center}\caption{Вычисление смещения узла в методе окрестностей \\ для вогнутой сетки.}
 \label{fig:text_1_remesh_2d_accuracy_okrestnost}
 \end{figure}
 
@@ -1230,7 +1230,7 @@ $\blacksquare$\\
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=0.65\textwidth]{fig/2dr_remesh_3d_chart.png}
+\includegraphics[width=0.6\textwidth]{fig/2dr_remesh_3d_chart.png}
 \singlespacing
 \captionstyle{center}\caption{Графики поверхностей $\delta_i^r(\alpha, \frac{\Delta H}{l})$, $\delta_i^t(\alpha, \frac{\Delta H}{l})$, $\delta_i^o(\alpha, \frac{\Delta H}{l})$ при фиксированном значении $H = \frac{l}{2}$.}
 \label{fig:text_1_remesh_3d_main_chart}
