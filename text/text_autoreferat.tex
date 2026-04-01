@@ -33,6 +33,7 @@
 \usepackage{enumitem}                                        % для стилей перечислений
 \usepackage{algorithm2e}                                     % оформление алгоритмов
 \usepackage{tabularx}                                        % таблица для титула
+\usepackage{titlesec}                                        % изменение размеров заголовков
 
 %---------------------------------------------------------------------------------------------------
 
@@ -98,6 +99,13 @@ escapeinside={\%*}{*)}
 \SetKwInput{KwInput}{Вход}                                   % input for algorithm2e
 \SetKwInput{KwOutput}{Выход}                                 % output for algorithm2e
 \SetKwProg{Fn}{Функция}{:}{}
+
+% Размеры заголовков.
+\titleformat*{\section}{\bfseries}
+\titleformat*{\subsection}{\bfseries}
+\titleformat*{\subsubsection}{\bfseries}
+\titleformat*{\paragraph}{\bfseries}
+\titleformat*{\subparagraph}{\bfseries}
 
 %---------------------------------------------------------------------------------------------------
 
@@ -285,7 +293,7 @@ r
 
 \paragraph{Цель и задачи работы} \
 
-\input text_goal.tex
+\Goal
 
 \input text_tasks.tex
 
