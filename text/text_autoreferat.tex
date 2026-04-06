@@ -477,6 +477,78 @@ r
 
 \textbf{Третья глава} TODO
 
+\begin{figure}[h]
+\centering
+\begin{tabular}{llll}
+\includegraphics[width=0.22\textwidth]{fig/int_triangulate_1_1.png}
+&
+\includegraphics[width=0.22\textwidth]{fig/int_triangulate_1_2.png}
+&
+\includegraphics[width=0.22\textwidth]{fig/int_triangulate_2_1.png}
+&
+\includegraphics[width=0.22\textwidth]{fig/int_triangulate_2_2.png}
+\\
+\includegraphics[width=0.22\textwidth]{fig/int_triangulate_3_1.png}
+&
+\includegraphics[width=0.22\textwidth]{fig/int_triangulate_3_2.png}
+&
+\includegraphics[width=0.22\textwidth]{fig/int_triangulate_4_1.png}
+&
+\includegraphics[width=0.22\textwidth]{fig/int_triangulate_4_2.png}
+\end{tabular}
+\singlespacing
+\caption{Разбиение ячейки на более мелкие по множеству фиксированных отрезков и точек.}
+\label{fig:int_cell_cut_by_segements_and_points}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.5\textwidth]{fig/int_walk_faces_with_cut.pdf}
+\singlespacing
+\caption{Обход внешней поверхности сетки с дроблением. Начало обхода со статической ячейки (сверху), дробление ячеек пересечения (в центре), удаление скрытых ячеек (внизу).}
+\label{fig:int_walk_faces_with_cut}
+\end{figure}
+
+Алгоритм обхода внешней поверхности состоит из следующих шагов:
+\begin{enumerate}[noitemsep,topsep=0pt,parsep=0pt,partopsep=0pt]
+\item Строится BVH-дерево ячеек. Сложность построения $O(n \log n)$, где $n$ -- количество ячеек. Переход к шагу 2.
+\item Выполняется глобальный поиск всех пар потенциально пересекающихся ячеек согласно \eqref{eqn:int_find_potent}. Для каждой ячейки $F$ инициализируется список потенциально пересекающихся с ней ячеек $P(F)$. Сложность $O(n \log n)$. Переход к шагу 3.
+\item Начинается обход внешней поверхности в ширину по дуальному графу сетки, начиная с любой статической ячейки. Переход к шагу 4.
+\item Если для текущей ячейки $F$ выполняется $P(F) = \emptyset$, то переход к шагу 5, иначе переход к шагу 6.
+\item Текущая ячейка помечается. Если на следующую непомеченную ячейку обхода переход выполняется через ребро $E$ такое, что $|\mathscr{F}(E)| = 2$, то переходим на следующую ячейку. Если же переход выполняется через ребро $E$, для которого $|\mathscr{F}(E)| > 2$, то выбираем следующую ячейку перехода в соответствии с \eqref{eqn:int_min_fi} и переходим на нее. Переход к шагу 4. Если следующей ячейки для обхода нет, переход на шаг 7.
+\item Поиск пересечений для ячейки $F$ с каждой ячейкой из $P(F)$ и дробление по точкам и отрезкам пересечения с помощью жадного алгоритма. Операция рекурсивно продолжается для всех ячеек из $P(F)$, для которых пересечение найдено. Текущей остается ячейка $F'$, имеющая с ячейкой $F$ общее ребро, через которое был осуществлен переход на ячейку $F$. Переход к шагу 5. 
+\item Конец обхода. Сложность обхода в среднем $O(n)$. Все помеченные ячейки формируют внешнюю поверхность. Ячейки, которые не были помечены в процессе обхода, классифицируются как лишние и удаляются из сетки.
+\end{enumerate}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=1.0\textwidth]{fig/int_test.pdf}
+\singlespacing
+\caption{Демонстрация удаления самопересечений тестовых сеток \texttt{wing1}, \texttt{wing2}, \texttt{wing3}, \texttt{cylinder}.}
+\label{fig:int_test}
+\end{figure}
+
+\begin{table}[h]
+\centering
+\singlespacing
+\caption{Статистика применения алгоритма удаления самопересечений сетки на тестовых примерах.}
+\bigskip
+\label{tbl:int_test}
+\begin{tabular}{ | c | c | c | c | c | c | c | }
+  \hline 
+  тест                & элементы        & \makecell{$r_p$\\(\%)} & \makecell{$r_t$\\(\%)}  & $d$  & \makecell{$r_b$/$r_s$\\(\%)} & \makecell{новые \\ эл-ты (\%)} \\ \hline\hline
+  \texttt{wing1}      & 720/1440/720    &  4,06                  &  2,92                   & 4,14 & 96/62                        & 102/105/101     \\ \hline
+  \texttt{wing2}      & 720/1440/720    &  3,88                  &  2,08                   & 3,93 & 99/27                        & 101/104/99      \\ \hline
+  \texttt{wing2${}^{*}$}      & 720/1440/720    &  4,04                  &  4,44                   & 4,94 & 96/20                        & 105/112/96      \\ \hline
+  \texttt{wing3}      & 720/1440/720    &  3,87                  &  0,56                   & 4,00 & 96/50                        & 100/101/97      \\ \hline
+  \texttt{cylinder}   & 720/1440/720    & 14,21                  &  9,72                   & 5,60 & 86/23                        & 113/129/90      \\ \hline\hline
+  \texttt{dbl\_small} & 84/240/160      & 89,14                  & 23,75                   & 4,79 & 83/51                        & 120/175/122     \\ \hline
+  \texttt{dbl\_mid}   & 3844/11520/7680 &  1,91                  &  3,83                   & 4,24 & 81/50                        & 106/110/86      \\ \hline
+  \texttt{dbl\_big}   & 4996/14976/9982 &  6,21                  &  9,47                   & 5,15 & 67/50                        & 119/132/85      \\ \hline
+  \texttt{dbl\_large} & 100K/300K/200K  &  0,16                  &  3,00                   & 5,05 & 75/49                        & 106/110/80      \\ \hline
+\end{tabular}
+\end{table}
+
 %---------------------------------------------------------------------------------------------------
 
 \textbf{Четвертая глава} TODO
