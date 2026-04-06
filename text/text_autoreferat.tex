@@ -81,9 +81,10 @@ escapeinside={\%*}{*)}
 %\numberwithin{figure}{section}                               % нумерация картинок по секциям
 %\numberwithin{table}{section}                                % нумерация таблиц по секциям
 \theoremstyle{plain}                                         % стиль теорем
-\newtheorem{theorem}{Теорема}[section]                       % теорема
-\newtheorem{lemma}{Лемма}[section]                           % лемма
-\newtheorem{definition}{Определение}[section]                % определение
+\newtheorem{theorem}{Теорема}                       % теорема
+\newtheorem{lemma}{Лемма}                         % лемма
+\newtheorem{definition}{Определение}                % определение
+\newtheorem{algo}{Алгоритм}                         % алгоритм
 %\numberwithin{theorem}{section}                              % нумерация теорем по секциям
 %\numberwithin{lemma}{section}                                % нумерация лемм по секциям
 %\numberwithin{definition}{section}                           % нумерация определений по секциям
@@ -360,7 +361,7 @@ r
 
 \textbf{Первая глава} TODO
 
-\begin{figure}[ht]
+\begin{figure}[h]
 \centering
 \begin{tabular}{ll}
 \begin{subfigure}{0.42\textwidth}\centering\includegraphics[width=1.0\columnwidth]{fig/gen_sharp_cavern.pdf}\end{subfigure} &
@@ -374,6 +375,103 @@ r
 %---------------------------------------------------------------------------------------------------
 
 \textbf{Вторая глава} TODO
+
+\begin{figure}[h]
+\centering
+\begin{tabular}{ll}
+\begin{subfigure}{0.5\textwidth}\centering\includegraphics[width=0.9\columnwidth]{fig/2dr_grid_normals_big.pdf}\caption{обозначения}\end{subfigure} &
+\begin{subfigure}{0.5\textwidth}\centering\includegraphics[width=0.9\columnwidth]{fig/2dr_remesh_rectangles_big.pdf}\caption{метод прямоугольников}\end{subfigure} \\
+\begin{subfigure}{0.5\textwidth}\centering\includegraphics[width=0.9\columnwidth]{fig/2dr_remesh_trapeziums_big.pdf}\caption{метод трапеций}\end{subfigure} &
+\begin{subfigure}{0.5\textwidth}\centering\includegraphics[width=0.9\columnwidth]{fig/2dr_remesh_okrestnost_big.pdf}\caption{метод окрестностей}\end{subfigure}
+\end{tabular}
+\singlespacing
+\caption{Перестроение двумерной поверхностной сетки.}
+\label{fig:rem_2d}
+\end{figure}
+
+\newpage
+\begin{algo}\label{alg:rem_okr}
+Алгоритм перестроения поверхностной неструктурированной сетки по методу окрестностей в трехмерной постановке (\texttt{Remesh}).
+\begin{algorithm}
+\DontPrintSemicolon
+\KwInput{$M(\mathscr{N}, \mathscr{E}, \mathscr{F})$ -- поверхностная неструктурированная сетка.}
+\KwOutput{Поверхностная неструктурированная сетка с измененными положениями узлов.}
+\tcp{определение новых положений узлов}
+\For{$N \in \mathscr{N}$}
+{
+	$\alpha \leftarrow 0$\;
+	\For{$F \in \mathscr{F}(N)$}
+	{
+		$A \leftarrow N$\;
+		$\{B, C\} \leftarrow (\mathscr{N}(F) \setminus A)$\;
+		$\overline{D} \leftarrow \overline{n}_N^N$\;
+		$\alpha_F \leftarrow \max_{\substack{\beta \ge 0, \ \gamma \ge 0 \\ \beta + \gamma \le 1}}{\alpha(\beta, \gamma)}$ из формулы \eqref{eqn:3dr_okrestnost_full_eqn}\;
+		$\alpha \leftarrow \max(\alpha, \alpha_F)$
+	}
+	$NewPosition(N) \leftarrow (\overline{N} + \alpha \overline{n}_N^N)$\;
+}
+\tcp{обновление положений узлов}
+\For{$N \in \mathscr{N}$}
+{
+	$N \leftarrow NewPosition(N)$\;
+}
+\end{algorithm}
+\end{algo}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=1.0\textwidth]{fig/rem_evolution.pdf}
+\singlespacing
+\caption{Иллюстрация развития дефекта для профиля \texttt{wing3} на интервале времени $t \in [99, 106]$ секунд при использовании методов призм и окрестностей перестроения сетки.}
+\label{fig:rem_evolition}
+\end{figure}
+
+\begin{table}[h]
+\centering
+\singlespacing
+\caption{Статистика увеличения моделируемого физического времени $t$ на псевдотрехмерных профилях при моделировании обледенения.}
+\bigskip
+\label{tbl:int_test}
+\begin{tabular}{ | c | c | c | c | }
+  \hline 
+  тест           & метод призм & метод окрестностей & увеличение $t$  \\ \hline\hline
+  \texttt{wing1} & 50~с.       & 73~с.              & 46\% \\ \hline
+  \texttt{wing2} & 59~с.       & 77~с.              & 31\% \\ \hline
+  \texttt{wing3} & 106~с.      & 133.~с.            & 25\% \\ \hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.6\textwidth]{fig/2dr_remesh_3d_chart_big.png}
+\singlespacing
+\caption{Графики поверхностей $\delta_i^r(\alpha, \frac{\Delta H}{l})$, $\delta_i^t(\alpha, \frac{\Delta H}{l})$, $\delta_i^o(\alpha, \frac{\Delta H}{l})$ при фиксированном значении $H = \frac{l}{2}$.}
+\label{fig:text_1_remesh_3d_main_chart}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=1.0\textwidth]{fig/2dr_remesh_fix_alfa_chart_big.png}
+\singlespacing
+\caption{Графики зависимостей $\delta_i^r(\frac{\Delta H}{l})$, $\delta_i^t(\frac{\Delta H}{l})$, $\delta_i^o(\frac{\Delta H}{l})$ при фиксированных значениях $\alpha = 0,5$ (слева) и $\alpha = -0,5$ (справа).}
+\label{fig:text_1_remesh_fix_alfa_chart}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=1.0\textwidth]{fig/2dr_peak_methods_chart_big.png}
+\singlespacing
+\caption{Сравнение сглаживания острого пика для методов прямоугольников, трапеций и окрестностей.}
+\label{fig:text_1_remesh_2d_peak_methods_chart}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=1.0\textwidth]{fig/2dr_cavern_methods_chart_big.png}
+\singlespacing
+\caption{Сравнение сглаживания впадины для методов прямоугольников, трапеций и окрестностей.}
+\label{fig:text_1_remesh_2d_cavern_methods_chart}
+\end{figure}
 
 %---------------------------------------------------------------------------------------------------
 
