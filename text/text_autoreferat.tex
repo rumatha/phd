@@ -553,6 +553,74 @@ r
 
 \textbf{Четвертая глава} TODO
 
+\begin{table}[h]
+\centering
+\singlespacing
+\caption{Характеристики используемых расчетных сеток, после подготовки для разных значений $k$ и $D^{\%}$.}
+\bigskip
+\label{tbl:text_2_withcut}
+\begin{tabular}{ | c | c | c | c | c | }
+  \hline
+  Расчетная сетка & Блоки & Интерфейсы & Граничные условия \\ \hline\hline
+  исходная сетка & 30 & 152 & 204 \\ \hline\hline
+  \makecell{подготовленная сетка \\ $k = 16$, $D^{\%} = 10\%$} & 39 & 224 & 218 \\ \hline
+  \makecell{подготовленная сетка \\ $k = 32$, $D^{\%} = 10\%$} & 54 & 340 & 248 \\ \hline
+  \makecell{подготовленная сетка \\ $k = 64$, $D^{\%} = 10\%$} & 170 & 982 & 429 \\ \hline\hline
+  \makecell{подготовленная сетка \\ $k = 64$, $D^{\%} = 1\%$} & 383 & 2356 & 682 \\ \hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=1.0\textwidth]{fig/par_scaling_with_prepare_big.png}
+\singlespacing
+\caption{Масштабирование вычислений при различных параметрах подготовки сетки на 1-32 микропроцессорах Intel Xeon Phi KNL.}
+\label{fig:text_2_withcut_scaling3}
+\end{figure}
+
+\begin{algo}\label{alg:par_distr_mincuts}
+Параметрический алгоритм распределения блоков по партициям с уменьшением количества дроблений (\texttt{DistributeMinCuts}), который будем обозначать $\mathscr{A}_{U/u}^{A/a}$.
+\begin{algorithm}
+\DontPrintSemicolon
+\SetKw{Continue}{continue}
+\KwInput{$B$ -- множество блоков, $k$ -- количество партиций, $\delta$ -- ограничение на позицию разреза, $\Delta$ -- минимальный размер блока, $U$ -- признак использования \texttt{FillFullUnder}, $u$ -- признак использования \texttt{FillPartUnder}, $A$ -- признак использования \texttt{FillFullAbove}, $a$ -- признак использование \texttt{FillPartAbove}.}
+\KwOutput{$P$ -- множество результирующих партиций.}
+\Fn{\texttt{DistributeMinCuts<}$U$, $u$, $A$, $a$\texttt{>}($B$, $k$, $\delta$, $\Delta$)}
+{
+	$P \leftarrow \{ p : p.B = \emptyset, \forall i \in [0, k - 1] \}$\;
+	$\tau \leftarrow \frac{B.w}{k}$\;
+	\While{$B \ne \emptyset$}
+	{
+		\If{$U \wedge (((b, p) \leftarrow FillFullUnder(B, P, \tau)) \ne null)$}
+		{
+			$(B, p.B) \leftarrow (B \setminus \{b\}, p.B \cup \{b\})$\;
+			\Continue\;
+		}
+		\If{$u \wedge (((b, p, i) \leftarrow FillPartUnder(B, P, \tau, \delta, \Delta)) \ne null)$}
+		{
+			$\{ b_1, b_2 \} \leftarrow b.cut(i)$\;
+			$(B, p.B) \leftarrow ((B \setminus \{ b \}) \cup \{ b_2 \}, p.B \cup \{ b_1 \})$\;
+			\Continue\;
+		}
+		\If{$a \wedge (((b, p, i) \leftarrow FillPartAbove(B, P, \tau, \delta, \Delta)) \ne null)$}
+		{
+			$\{ b_1, b_2 \} \leftarrow b.cut(i)$\;
+			$(B, p.B) \leftarrow ((B \setminus \{ b \}) \cup \{ b_2 \}, p.B \cup \{ b_1 \})$\;
+			$\tau \leftarrow p.w$\;
+			\Continue\;
+		}
+		\If{$A \wedge (((b, p) \leftarrow FillFullAbove(B, P, \tau)) \ne null)$}
+		{
+			$(B, p.B) \leftarrow (B \setminus \{b\}, p.B \cup \{b\})$\;
+			$\tau \leftarrow p.w$\;
+			\Continue\;
+		}
+	}
+	\KwRet $P$\;
+}
+\end{algorithm}
+\end{algo}
+
 %---------------------------------------------------------------------------------------------------
 
 \textbf{Пятая глава} TODO
