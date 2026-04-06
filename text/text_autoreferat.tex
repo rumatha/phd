@@ -65,6 +65,14 @@ escapeinside={\%*}{*)}
 
 %---------------------------------------------------------------------------------------------------
 
+% Separator style
+\DeclareCaptionLabelSeparator{custom}{. }
+% Caption format 
+\captionsetup
+{
+	labelsep=custom
+}
+
 %\renewcommand{\GenericWarning}[2]{\GenericError{#1}{#2}{}{This warning has been turned into a fatal error.}} % Предупреждения -> ошибки.
 \newcommand{\textapprox}{\raisebox{0.5ex}{\texttildelow}}    % положение тильды
 \renewcommand{\baselinestretch}{1.0}                         % полуторный отступ между строк
@@ -351,6 +359,17 @@ r
 %---------------------------------------------------------------------------------------------------
 
 \textbf{Первая глава} TODO
+
+\begin{figure}[ht]
+\centering
+\begin{tabular}{ll}
+\begin{subfigure}{0.42\textwidth}\centering\includegraphics[width=1.0\columnwidth]{fig/gen_sharp_cavern.pdf}\end{subfigure} &
+\begin{subfigure}{0.58\textwidth}\centering\includegraphics[width=1.0\columnwidth]{fig/gen_smooth_cavern_2.pdf}\end{subfigure}
+\end{tabular}
+\singlespacing
+\caption{TODO.}
+\label{fig:gen_cavern}
+\end{figure}
 
 %---------------------------------------------------------------------------------------------------
 
