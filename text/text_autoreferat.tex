@@ -836,18 +836,18 @@ r
 \newpage
 \textbf{Пятая глава} посвящена задаче разработки методов повышения производительности параллельных вычислений на поверхностной неструктурированной сетке, описывающей границу расчетной подобласти при моделировании объектов со сложной геометрией.
 
-В разделе~5.1 рассматриваются методы декомпозиции поверхностной не\-структурированной сетки для распределения вычислельной нагрузки между вычислительными процессами.
+В разделе~5.1 рассматриваются методы декомпозиции поверхностной не\-структурированной сетки для распределения вычислительной нагрузки между вычислительными процессами.
 При использовании декомпозиции расчетной сетки основным показателем качества декомпозиции является параметр $D$, так как он отражает равномерность распределения ячеек по доменам.
 Но если игнорировать остальные показатели, то в процессе декомпозиции могут появляться протяженные <<пилообразные>> границы между доменами, которые приводят к возрастанию показателей $L$ и $I$, что негативно сказывается на производительности (рис.~\ref{fig:par_smooth}, а). 
 
 \begin{figure}[h]
 \centering
 \begin{tabular}{ll}
-\begin{subfigure}{0.5\textwidth}\centering\includegraphics[width=0.9\columnwidth]{fig/par_bad-border.pdf}\caption{<<пилообразные>> границы}\end{subfigure} &
-\begin{subfigure}{0.5\textwidth}\centering\includegraphics[width=0.9\columnwidth]{fig/par_smooth-border.pdf}\caption{шаблоны сглаживания}\end{subfigure}
+\begin{subfigure}{0.5\textwidth}\centering\includegraphics[width=0.9\columnwidth]{fig/par_bad-border-2.pdf}\caption{<<пилообразные>> границы}\end{subfigure} &
+\begin{subfigure}{0.5\textwidth}\centering\includegraphics[width=0.9\columnwidth]{fig/par_smooth-border-2.pdf}\caption{шаблоны сглаживания}\end{subfigure}
 \end{tabular}
 \singlespacing
-\caption{Сглаживание границ между доменами}
+\caption{\centering Сглаживание границы между доменами}
 \label{fig:par_smooth}
 \end{figure}
 
