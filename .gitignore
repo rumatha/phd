@@ -7,6 +7,5 @@ examples/*
 *.nav
 *.out
 *.snm
-text/rybakov_dissertation*.pdf
-text/rybakov_autoreferat*.pdf
-text/rybakov_presentation*.pdf
+text/rybakov_dissertation.pdf
+text/rybakov_autoreferat.pdf
