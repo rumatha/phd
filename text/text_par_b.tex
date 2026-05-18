@@ -134,7 +134,7 @@ L_{ij} = \left| \{ e \in E: \{ d(e_a), d(e_b) \} = \{ i, j \} \} \right|, \ L = 
 \includegraphics[width=0.49\textwidth]{fig/par_2-block-block.pdf}
 \end{tabular}
 \singlespacing
-\captionstyle{center}\caption{Блок сетки (слева) и касание блоков (справа).}
+\captionstyle{center}\caption{Блок сетки (слева) и касание блоков (справа)}
 \label{fig:text_2_block_block}
 \end{figure}
 
@@ -155,7 +155,7 @@ L_{ij} = \left| \{ e \in E: \{ d(e_a), d(e_b) \} = \{ i, j \} \} \right|, \ L = 
 \centering
 \includegraphics[width=0.65\textwidth]{fig/par_3-cell-delta.pdf}
 \singlespacing
-\captionstyle{center}\caption{Примеры вычислительных окрестностей ячеек сетки.}
+\captionstyle{center}\caption{Примеры вычислительных окрестностей ячеек сетки}
 \label{fig:text_2_block_cell_delta}
 \end{figure}
 
@@ -171,7 +171,7 @@ L_{ij} = \left| \{ e \in E: \{ d(e_a), d(e_b) \} = \{ i, j \} \} \right|, \ L = 
 \centering
 \includegraphics[width=0.6\textwidth]{fig/par_4-block-cells.pdf}
 \singlespacing
-\captionstyle{center}\caption{Ячейки разных типов.}
+\captionstyle{center}\caption{Ячейки разных типов}
 \label{fig:text_2_block_block_cells}
 \end{figure}
 
@@ -209,7 +209,7 @@ L_{ij} = \left| \{ e \in E: \{ d(e_a), d(e_b) \} = \{ i, j \} \} \right|, \ L = 
 \includegraphics[width=0.49\textwidth]{fig/par_7-iface.pdf}
 \end{tabular}
 \singlespacing
-\captionstyle{center}\caption{Координаты узлов блока (слева) и структура интерфейса (справа).}
+\captionstyle{center}\caption{Координаты узлов блока (слева) и структура интерфейса (справа)}
 \label{fig:par_block_and_iface}
 \end{figure}
 
@@ -234,9 +234,9 @@ L_{ij} = \left| \{ e \in E: \{ d(e_a), d(e_b) \} = \{ i, j \} \} \right|, \ L = 
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=0.8\textwidth]{fig/par_8-facet.pdf}
+\includegraphics[width=0.95\textwidth]{fig/par_8-facet.pdf}
 \singlespacing
-\captionstyle{center}\caption{Структура грани блока.}
+\captionstyle{center}\caption{Структура грани блока}
 \label{fig:text_2_block_facet}
 \end{figure}
 
@@ -248,9 +248,9 @@ L_{ij} = \left| \{ e \in E: \{ d(e_a), d(e_b) \} = \{ i, j \} \} \right|, \ L = 
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=0.75\textwidth]{fig/par_9-hierarchy.png}
+\includegraphics[width=0.85\textwidth]{fig/par_9-hierarchy.png}
 \singlespacing
-\captionstyle{center}\caption{Иерархия объектов внутреннего представления сетки.}
+\captionstyle{center}\caption{Иерархия объектов внутреннего представления сетки}
 \label{fig:text_2_block_hierarchy}
 \end{figure}
 
@@ -266,9 +266,9 @@ L_{ij} = \left| \{ e \in E: \{ d(e_a), d(e_b) \} = \{ i, j \} \} \right|, \ L = 
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=0.75\textwidth]{fig/par_10-data-exchange.pdf}
+\includegraphics[width=0.85\textwidth]{fig/par_10-data-exchange.pdf}
 \singlespacing
-\captionstyle{center}\caption{Обмен данными между блоками сетки.}
+\captionstyle{center}\caption{Обмен данными между блоками сетки}
 \label{fig:text_2_block_data_exchange}
 \end{figure}
 
@@ -279,33 +279,32 @@ L_{ij} = \left| \{ e \in E: \{ d(e_a), d(e_b) \} = \{ i, j \} \} \right|, \ L = 
 Для всех интерфейсов происходит асинхронный запуск всех вызовов функций обмена, после чего происходит ожидание завершения всех операций.
 После этого каждый блок может извлечь данные из буфера интерфейса, в котором он является активным, и поместить эти данные в свою теневую зону, после чего начинается следующая итерация расчетов.
 
-После проведения каждой итерации счета задачи необходимо выполнять обмен данными, чтобы состояния граничных ячеек блоков были актуальными.
-При этом начинать обсчет следующей итерации нельзя до завершения всех обменов.
-Это может привести к возникновению задержек (см. рис.~\ref{fig:text_2_block_mpi1}, сверху).
-Чтобы избежать такого рода потери вычислительного времени можно разделить обработку ячеек блока на отдельную обработку всех внутренних ячеек и обработку граничных ячеек.
-Сначала нужно произвести обработку всех граничных ячеек блока, затем инициировать асинхронные обмены данными (в которых участвуют только граничные ячейки), а затем сразу начать обработку внутренних ячеек, для которых получение данных фиктивных ячеек не требуется.
-Такой подход позволяет частично скрыть издержки на коммуникацию за полезными вычислениями (см. рис.~\ref{fig:text_2_block_mpi1}, снизу).
+%После проведения каждой итерации счета задачи необходимо выполнять обмен данными, чтобы состояния граничных ячеек блоков были актуальными.
+%При этом начинать обсчет следующей итерации нельзя до завершения всех обменов.
+%Это может привести к возникновению задержек (см. рис.~\ref{fig:text_2_block_mpi1}, сверху).
+%Чтобы избежать такого рода потери вычислительного времени можно разделить обработку ячеек блока на отдельную обработку всех внутренних ячеек и обработку граничных ячеек.
+%Сначала нужно произвести обработку всех граничных ячеек блока, затем инициировать асинхронные обмены данными (в которых участвуют только граничные ячейки), а затем сразу начать %обработку внутренних ячеек, для которых получение данных фиктивных ячеек не требуется.
+%Такой подход позволяет частично скрыть издержки на коммуникацию за полезными вычислениями (см. рис.~\ref{fig:text_2_block_mpi1}, снизу).
 
-\begin{figure}[ht]
-\centering
-\begin{tabular}{l}
-\includegraphics[width=0.5\textwidth]{fig/par_11-mpi1.png}
-\\
-\\
-\includegraphics[width=0.5\textwidth]{fig/par_12-mpi2.png}
-\end{tabular}
-\singlespacing
-\captionstyle{center}\caption{Задержки, вызванные MPI-обменами\label{abbr:mpi-3}, и избавление от них.}
-\label{fig:text_2_block_mpi1}
-\end{figure}
+%\begin{figure}[ht]
+%\centering
+%\begin{tabular}{l}
+%\includegraphics[width=0.5\textwidth]{fig/par_11-mpi1.png}
+%\\
+%\\
+%\includegraphics[width=0.5\textwidth]{fig/par_12-mpi2.png}
+%\end{tabular}
+%\singlespacing
+%\captionstyle{center}\caption{Задержки, вызванные MPI-обменами\label{abbr:mpi-3}, и избавление от них.}
+%\label{fig:text_2_block_mpi1}
+%\end{figure}
 
 Предложенная в разделе архитектура блочно-структурированной сетки реализована в рамках программы <<GridMaster>> подготовки блочно-структурированной расчетной сетки для проведения расчетов на суперкомпьютере \cite{CertRybakov2020PrepStruct} и используется при проведении газодинамических расчетов \cite{Savin2019RANSILES,Bendersky2017Eff,Bendersky2018Block}.
 
 % Распределение вычислительной нагрузки между узлами гетерогенного вычислительного кластера.
 \subsection{\mbox{Распределение} \mbox{вычислительной} \mbox{нагрузки} \mbox{при} \mbox{проведении} \mbox{параллельных} \mbox{вычислений} \mbox{на} \mbox{блочно}-\mbox{структурированной} \mbox{сетке}}\label{sec:text_2_getero}
 
-Рассмотрим фиксированную декомпозированную расчетную задачу.
-Это могут быть вычисления, выполняемые на блочно-структурированной расчетной сетке, либо на неструктурированной сетке, разбитой на домены.
+Рассмотрим декомпозированную расчетную задачу (вычисления на блочно-структурированной сетке, либо на неструктурированной сетке, разбитой на домены).
 При распределении частей расчетной задачи между вычислителями суперкомпьютерного кластера для уменьшения времени выполнения задачи необходимо учитывать характеристики самого кластера, к которым относится производительность вычислителей и скорость обмена данными между ними.
 В этом разделе приводится постановка задачи распределения вычислительной нагрузки на вычислительном кластере с учетом топологии расчетной задачи и характеристик кластера \cite{Rybakov2018Distr,Rybakov2017Part}.
 
@@ -393,7 +392,7 @@ L_{ij} = \left| \{ e \in E: \{ d(e_a), d(e_b) \} = \{ i, j \} \} \right|, \ L = 
 Эта последовательность действий формализована как алгоритм~\ref{alg:par_greedy_simple}.
 
 \begin{algo}\label{alg:par_greedy_simple}
-Жадный алгоритм распределения множества весов по подмножествам (\texttt{DistributeGreedy0}).
+Жадный алгоритм распределения множества весов по подмножествам (\texttt{DistributeGreedy0})
 \begin{algorithm}
 \DontPrintSemicolon
 \KwInput{$m$ -- количество распределяемых весов, $X = [x_0, x_1, \ldots, x_{m - 1}]$ -- массив распределяемых весов, $k$ -- количество результирующих подмножеств.}
@@ -447,6 +446,7 @@ $\blacksquare$\\
 $\blacksquare$\\
 
 Для оценки эффективности жадного алгоритма распределения $m$ весов по $k$ подмножествам достаточно проанализировать ряд остаточных членов, полученный из отсортированного массива распределяемых весов.
+Также из приведенной леммы можно сделать вывод, что неравномерное распределение весов по множествам означает существование остаточного члена с высоким значением.
 
 Задачу о разбиении множества $m$ весов по $k$ подмножествам можно применить для распределения блоков расчетной сетки по вычислительным процессам гомогенного вычислительного кластера.
 При этом весом блока является количество его ячеек.
@@ -459,16 +459,16 @@ $\blacksquare$\\
 Для всех множеств определены операции добавления и удаления элементов.
 В приведенных обозначениях рассмотрим описание жадного алгоритма распределения блоков расчетной сетки по партициям.
 
-\begin{figure}[ht]
-\centering
-\includegraphics[width=1.0\textwidth]{fig/par_blocks_distr_greedy_opt_cmp_graph.png}
-\singlespacing
-\captionstyle{center}\caption{Диаграммы сравнения результатов работы жадного алгоритма \\ с оптимальным решением при разбиении множества $m$ весов \\ на $k$ подмножеств.}
-\label{fig:par_blocks_distr_greedy_opt_cmp_graph}
-\end{figure}
+%\begin{figure}[ht]
+%\centering
+%\includegraphics[width=1.0\textwidth]{fig/par_blocks_distr_greedy_opt_cmp_graph.png}
+%\singlespacing
+%\captionstyle{center}\caption{Диаграммы сравнения результатов работы жадного алгоритма \\ с оптимальным решением при разбиении множества $m$ весов \\ на $k$ подмножеств.}
+%\label{fig:par_blocks_distr_greedy_opt_cmp_graph}
+%\end{figure}
 
 \begin{algo}\label{alg:par_distr_greedy}
-Жадный алгоритм распределения множества блоков по партициям (\texttt{DistributeGreedy}).
+Жадный алгоритм распределения множества блоков по партициям (\texttt{DistributeGreedy})
 \begin{algorithm}
 \DontPrintSemicolon
 \KwInput{$B$ -- множество блоков ($|B| = m$), $k$ -- количество результирующих партиций.}
@@ -491,11 +491,11 @@ $P \leftarrow \{ p : p.B = \emptyset, \forall i \in [0, k - 1] \}$\;
 Алгоритм \texttt{DistributeGreedy}, по аналогии с алгоритмом~\ref{alg:par_greedy_simple}, может быть реализован со сложностью $O(m \log m + k \log k + m \log k)$ при реализации множества $B$ в виде отсортированного массива, а множества $P$ в виде упорядоченного множества пар (вес партиции, номер партиции), и $O(m \log m)$ в предположении $m > k$.
 $\blacksquare$\\
 
-На рис.~\ref{fig:par_blocks_distr_greedy_opt_cmp_graph} представлены диаграммы сравнения результатов работы жадного алгоритма с оптимальным решением, полученные при разбиении $m$ размеров блоков блочно-структурированной расчетной сетки между $k$ процессами при значениях $10 \le m \le 25$, $4 \le k \le 6$.
-Из представленных диаграмм можно отметить, что при увеличении количества весов $m$ неравномерность распределения $D^{*}$ снижается, однако результаты работы жадного алгоритма сильно проигрывают оптимальному решению.
+%На рис.~\ref{fig:par_blocks_distr_greedy_opt_cmp_graph} представлены диаграммы сравнения результатов работы жадного алгоритма с оптимальным решением, полученные при разбиении $m$ размеров блоков блочно-структурированной расчетной сетки между $k$ процессами при значениях $10 \le m \le 25$, $4 \le k \le 6$.
+%Из представленных диаграмм можно отметить, что при увеличении количества весов $m$ неравномерность распределения $D^{*}$ снижается, однако результаты работы жадного алгоритма сильно проигрывают оптимальному решению.
 
-Также можно отметить, что высокие значения остаточных членов $r_i$, которые используются при оценке качества разбиения множества $m$ весов на $k$ подмножеств в лемме~\ref{lem:text_2_withcut_lem}, являются индикаторами наличия крупных блоков в расчетной сетке.
-При наличии крупных блоков в сетке показатель качества распределения $D$ снижается.
+Можно отметить, что высокие значения остаточных членов $r_i$, которые используются при оценке качества разбиения множества $m$ весов на $k$ подмножеств в лемме~\ref{lem:text_2_withcut_lem}, являются индикаторами наличия крупных блоков в расчетной сетке.
+При наличии крупных блоков в сетке показатель качества распределения $D$ ухудшается.
 Краевой случай можно наблюдать на расчетной сетке с одним расчетным блоком размера $n$, для такой сетки $D = r_0 = n (1 - \frac{1}{k})$.
 Исходя из этого можно заключить, что для повышения эффективности распределения вычислительной нагрузки для блочно-структурированной расчетной сетки необходимо использовать дробление крупных блоков.
 
@@ -525,7 +525,7 @@ $\blacksquare$\\
 \includegraphics[width=0.45\textwidth]{fig/par_cut-bcond2.pdf}
 \end{tabular}
 \singlespacing
-\captionstyle{center}\caption{Дробление блока может спровоцировать дробление других объектов сетки.}
+\captionstyle{center}\caption{Дробление блока может спровоцировать \\ дробление других объектов сетки}
 \label{fig:text_2_withcut_cut_bcond}
 \end{figure}
 
@@ -617,7 +617,7 @@ P_{a \times b \times c}^t =
 \centering
 \includegraphics[width=0.6\textwidth]{fig/par_pnmt_2d.pdf}
 \singlespacing
-\captionstyle{center}\caption{Рекурсивное выделение из блока $a \times b$ части размера $t$.}
+\captionstyle{center}\caption{Рекурсивное выделение из блока $a \times b$ части размера $t$}
 \label{fig:par_pnmt_2d}
 \end{figure}
 
@@ -661,7 +661,7 @@ $\blacksquare$\\
 \centering
 \includegraphics[width=0.9\textwidth]{fig/par_min_cuts_for_extract_part_chart.png}
 \singlespacing
-\captionstyle{center}\caption{График зависимости $P_{6 \times 6 \times 6}^t$ от $0 \le t \le 6^3$.}
+\captionstyle{center}\caption{График зависимости $P_{6 \times 6 \times 6}^t$ от $0 \le t \le 6^3$}
 \label{fig:par_pnmkt_chart}
 \end{figure}
 
@@ -707,7 +707,7 @@ $\blacksquare$\\
 Для дробления блока будем использовать следующее обозначение $\{b_1, b_2\} = b.cut(i)$, означающее дробление блока $b$ на два блока путем разреза по наиболее протяженному измерению в позиции $i$ (при котором сторона длины $a$ делится на две части размерами $i$ и $a - i$).
 
 \begin{algo}\label{alg:par_distr_halfmaxblock}
-Алгоритм распределения множества блоков по партициям с помощью дробления наибольших блоков (\texttt{DistributeHalfMaxBlock}).
+Алгоритм распределения множества блоков по партициям с помощью дробления наибольших блоков (\texttt{DistributeHalfMaxBlock})
 \begin{algorithm}
 \DontPrintSemicolon
 \KwInput{$B$ -- множество блоков ($|B| = m$), $k$ -- количество результирующих партиций, $\varepsilon$ -- допустимое значение показателя $D^{*}$.}
@@ -744,7 +744,7 @@ $\blacksquare$\\
 \begin{table}[h!]
 \centering
 \singlespacing
-\captionstyle{center}\caption{Сложность подготовки множества $B$, множества $P$ и работы алгоритма \texttt{DistributeGreedy} на разных итерациях цикла в алгоритме \texttt{DistributeHalfMaxBlock}.}
+\captionstyle{center}\caption{Сложность подготовки множества $B$, множества $P$ и работы алгоритма \texttt{DistributeGreedy} на разных итерациях цикла в алгоритме \texttt{DistributeHalfMaxBlock}}
 \bigskip
 \label{tbl:par_b_distribute_half_max_block}
 \begin{tabular}{ | c | c | c | c | }
@@ -780,7 +780,7 @@ $\blacksquare$\\
 \centering
 \includegraphics[width=1.0\textwidth]{fig/par_withcut-charts.pdf}
 \singlespacing
-\captionstyle{center}\caption{Распределение блоков тестовых сеток (5,75 млн ячеек -- слева, 94,34 млн ячеек -- справа) без дробления (наверху) и с дроблением с допустимым отклонением $D^{\%} = 10\%$ (снизу).}
+\captionstyle{center}\caption{Распределение блоков тестовых сеток (5,75 млн ячеек -- слева, 94,34 млн ячеек -- справа) без дробления (наверху) и с дроблением с допустимым отклонением $D^{\%} = 10\%$ (снизу)}
 \label{fig:text_2_withcut_charts}
 \end{figure}
 
@@ -800,7 +800,7 @@ $\blacksquare$\\
 \begin{table}[!ht]
 \centering
 \singlespacing
-\captionstyle{center}\caption{Характеристики используемых расчетных сеток, после подготовки для разных значений $k$ и $D^{\%}$.}
+\captionstyle{center}\caption{Характеристики используемых расчетных сеток, после подготовки для разных значений $k$ и $D^{\%}$}
 \bigskip
 \label{tbl:text_2_withcut}
 \begin{tabular}{ | c | c | c | c | c | }
@@ -818,7 +818,7 @@ $\blacksquare$\\
 \centering
 \includegraphics[width=1.0\textwidth]{fig/par_scaling3.png}
 \singlespacing
-\captionstyle{center}\caption{Масштабирование вычислений при различных параметрах подготовки сетки на 1-32 микропроцессорах Intel Xeon Phi KNL.}
+\captionstyle{center}\caption{Масштабирование вычислений при различных параметрах подготовки сетки на 1-32 микропроцессорах Intel Xeon Phi KNL}
 \label{fig:text_2_withcut_scaling3}
 \end{figure}
 
@@ -884,7 +884,7 @@ $\blacksquare$\\
 Приведем формальное описание алгоритма с использованием операций заполнения партиций целыми блоками и частями блоков снизу и сверху.
 
 \begin{algo}\label{alg:par_distr_mincuts}
-Параметрический алгоритм распределения блоков по партициям с уменьшением количества дроблений (\texttt{DistributeMinCuts}), который будем обозначать $\mathscr{A}_{U/u}^{A/a}$.
+Параметрический алгоритм распределения блоков по партициям с уменьшением количества дроблений (\texttt{DistributeMinCuts}), который будем обозначать $\mathscr{A}_{U/u}^{A/a}$
 \begin{algorithm}
 \DontPrintSemicolon
 \SetKw{Continue}{continue}
@@ -953,7 +953,7 @@ $\blacksquare$\\
 \centering
 \includegraphics[width=1.0\textwidth]{fig/par_chart_distr_10_20_30_16.png}
 \singlespacing
-\captionstyle{center}\caption{Графики сравнения алгоритмов $\mathscr{A}_{1/0}^{1/1}$, $\mathscr{A}_{1/1}^{1/0}$, $\mathscr{A}_{1/1}^{1/1}$ по показателю $D^{*}$ и количеству дроблений при распределении 10 случайных блоков по 16 партициям.}
+\captionstyle{center}\caption{Графики сравнения алгоритмов $\mathscr{A}_{1/0}^{1/1}$, $\mathscr{A}_{1/1}^{1/0}$, $\mathscr{A}_{1/1}^{1/1}$ по показателю $D^{*}$ и количеству дроблений при распределении 10 случайных блоков по 16 партициям}
 \label{fig:par_chart_distr_10_20_30_16}
 \end{figure}
 
@@ -961,7 +961,7 @@ $\blacksquare$\\
 \centering
 \includegraphics[width=1.0\textwidth]{fig/par_chart_distr_50_20_50_32.png}
 \singlespacing
-\captionstyle{center}\caption{Графики сравнения алгоритмов $\mathscr{A}_{1/0}^{1/1}$, $\mathscr{A}_{1/1}^{1/0}$, $\mathscr{A}_{1/1}^{1/1}$ по показателю $D^{*}$ и количеству дроблений при распределении 50 случайных блоков по 32 партициям.}
+\captionstyle{center}\caption{Графики сравнения алгоритмов $\mathscr{A}_{1/0}^{1/1}$, $\mathscr{A}_{1/1}^{1/0}$, $\mathscr{A}_{1/1}^{1/1}$ по показателю $D^{*}$ и количеству дроблений при распределении 50 случайных блоков по 32 партициям}
 \label{fig:par_chart_distr_50_20_50_32}
 \end{figure}
 
@@ -969,7 +969,7 @@ $\blacksquare$\\
 \centering
 \includegraphics[width=1.0\textwidth]{fig/par_chart_distr_100_20_100_64.png}
 \singlespacing
-\captionstyle{center}\caption{Графики сравнения алгоритмов $\mathscr{A}_{1/0}^{1/1}$, $\mathscr{A}_{1/1}^{1/0}$, $\mathscr{A}_{1/1}^{1/1}$ по показателю $D^{*}$ и количеству дроблений при распределении 100 случайных блоков по 64 партициям.}
+\captionstyle{center}\caption{Графики сравнения алгоритмов $\mathscr{A}_{1/0}^{1/1}$, $\mathscr{A}_{1/1}^{1/0}$, $\mathscr{A}_{1/1}^{1/1}$ по показателю $D^{*}$ и количеству дроблений при распределении 100 случайных блоков по 64 партициям}
 \label{fig:par_chart_distr_100_20_100_64}
 \end{figure}
 
