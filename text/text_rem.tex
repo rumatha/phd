@@ -13,25 +13,31 @@
 \setcounter{definition}{0}
 
 В главе рассматривается задача перестроения поверхностной неструктурированной сетки, которая разделяет области со сложной геометрией и которая должна изменяться по мере проведения расчетов (эволюционировать).
-Проблема перестроения сетки рассматривается в двух постановках: в двумерной постановке на плоскости -- когда сетка представлена ломаной с ячейками-отрезками, в трехмерной постановке в пространстве -- когда сетка состоит из треугольных ячеек.
+Проблема перестроения сетки рассматривается в двух постановках: в двумерной постановке на плоскости -- сетка представлена ломаной с ячейками-отрезками, в трехмерной постановке в пространстве -- сетка состоит из треугольных ячеек.
 
 Эволюция поверхностной сетки определяется изменением положения ее узлов, которые в свою очередь определяются через условия, накладываемые на изменение положения ее ячеек.
 Так, в задаче моделирования обледенения поверхностная сетка описывает поверхность обледеневающего тела и разделяет область льда и область окружающего пространства.
 При эволюции поверхностной сетки на ее ячейки накладывается следующее условие -- заметаемая при движении ячейки площадь (в двумерном случае) или объем (в трехмерном случае) должен соответствовать количеству накопленного в ячейке льда \cite{BourgaultCote2017,Meshcheryakov2023GeoEvo}. 
 В задаче создания пристеночного слоя при моделировании течений для тел со сложной геометрией на движение ячеек накладываются условия параллельного смещения относительно исходного положения на одну и ту же фиксированную величину (ширину пристеночного слоя) \cite{Ye2020Grid}.
 
-Одной из проблем, связанных с эволюцией поверхностной сетки, является эффект сохранения и накапливания локальных дефектов (острые пики или впадины), развитие которых приводит к ненадежному поведению программы и необходимости выполнять повторные запуски для получения результатов на протяженном времени моделирования.
+Одной из проблем, связанных с эволюцией поверхностной сетки, является накапливание локальных дефектов, развитие которых приводит к ненадежному поведению программы и необходимости выполнять повторные запуски для получения результатов на протяженном времени моделирования.
 Такие перезапуски программы приводят к потере производительности при проведении расчетов.
 В различных приложениях проблема накапливания локальных дефектов сетки преодолевается с помощью дополнительных эвристических алгоритмов сглаживания сетки, как это описано в \cite{Thompson2013Remesh,Tong2017Remesh}, локальной корректировки для сглаживания отдельных острых углов и впадин с помощью вспомогательного зависящего от значения угла коэффициента, как приведено в \cite{Ye2020Grid}, и другими искусственными методами.
 
 В главе предлагается общий подход к реализации перестроения поверхностной неструктурированной сетки, позволяющий выполнить перестроение с требуемой точностью, а также обладающий свойством сглаживания локальных дефектов сетки.
-Рассматриваются известные методы перестроения, дополнительные аспекты повышения точности перестроения (в частности, многослойное перестроения), различные виды сглаживания, выполняемые на поверхностных сетках.
+Рассматриваются известные методы перестроения, дополнительные аспекты повышения точности перестроения, различные виды сглаживания, выполняемые на поверхностных сетках.
 Предлагается новый метод перестроения поверхностной неструктурированной сетки, допускающий параллельную реализацию, приводятся аналитические формулы для нахождения новых положений узлов.
-Приводятся эксперименты по применению разработанного метода перестроения поверхностной неструктурированной сетки применительно к задаче моделирования обледенения, для трехмерного случая демонстрируется эффект сглаживания локальных дефектов сетки при ее перестроении.
-Для двумерного случая выводятся аналитические оценки точности перестроения и эффективности сглаживания локальных дефектов, производится сравнение с другими известными методами перестроения сетки.
 
-Входными данными предлагаемого в главе метода перестроения поверхностной неструктурированной сетки являются заданные для каждой ячейки сетки величины заметаемой при движении площади (для двумерного случая на плоскости) или заметаемого при движении объема (для трехмерного случая в пространстве).
-При нахождении нового положения сетки эти заданные (целевые) значения заметаемых площадей и объемов должны как можно меньше отличаться от фактических значений.
+Также в главе исследуются вопросы пересечения расчетных сеток: самопересечение поверхностной неструктурированной сетки и пересечение поверхностной неструктурированной сетки с объемной декартовой сеткой.
+
+Во время эволюции поверхностной сетки применение сглаживаний может отложить возникновение самопересечений, но полностью их исключить нельзя, поэтому возникает необходимость обработки этого глобального дефекта для поддержания сетки в корректном состоянии описания замкнутой двусторонней поверхности.
+Рассматриваются существующие методы удаления самопересечений поверхностной неструктурированной сетки.
+Предлагается метод удаления самопересечений поверхностной неструктурированной сетки с помощью дробления ячеек по всем точкам и отрезкам пересечения с другими ячейками, выполняемого в процессе обхода внешней поверхности, после чего все необойденные ячейки классифицируются как лишние и удаляются.
+
+Другой затрагиваемый в главе вопрос связан с проведением расчетов в областях, для которых поверхностная сетка является границей.
+Так как геометрия поверхностной сетки может быть сложной и эволюционирующей, то поддержка согласованной объемной сетки является слишком ресурсозатратной.
+Целесообразным видится выполнение расчетов на расчетной сетке с фиксированной геометрией и сопряжение ее с рассматриваемой поверхностной сеткой с помощью метода погруженной границы.
+Для реализации этого рассматривается задача определения пересечения поверхностной неструктурированной сетки и объемной декартовой сетки.
 
 %---------------------------------------------------------------------------------------------------
 
@@ -46,7 +52,7 @@
 
 Прямую, проходящую через точку $A$ и направленную вдоль вектора $\overline{D}$, которую будем обозначать $Line(A, \overline{D})$, будем определять как геометрическое место точек (ГМТ\label{abbr:gmt-1}) $\overline{P}(\alpha)$ на плоскости или в пространстве, заданное следующим образом:
 \begin{equation}\label{eqn:text_1_geo_prim_line}
-	\overline{P}(\alpha) = \overline{A} + \alpha \overline{D}, \ \alpha \in \mathbb{R}
+	\overline{P}(\alpha) = \overline{A} + \alpha \overline{D}, \ \alpha \in \mathbb{R}.
 \end{equation}
 
 Если даны две точки $A$ и $B$, то через $\overline{AB}$ будем обозначать вектор, направленный из точки $A$ в точку $B$ ($\overline{AB} = \overline{B} - \overline{A}$).
@@ -55,8 +61,8 @@
 \begin{equation}\label{eqn:text_1_geo_prim_segment}
 	\left\{
 		\begin{aligned}
-			& \overline{P}(\alpha) = \overline{A} + \alpha \overline{AB}, \ \alpha \in \mathbb{R} \\
-			& 0 \le \alpha \le 1
+			& \overline{P}(\alpha) = \overline{A} + \alpha \overline{AB}, \ \alpha \in \mathbb{R}, \\
+			& 0 \le \alpha \le 1.
 		\end{aligned}
 	\right.
 \end{equation}
@@ -66,8 +72,8 @@
 \begin{equation}\label{eqn:text_1_geo_prim_triangle}
 	\left\{
 		\begin{aligned}
-			& \overline{P}(\beta, \gamma) = \overline{A} + \beta \overline{AB} + \gamma \overline{AC}, \ \beta \in \mathbb{R}, \ \gamma \in \mathbb{R} \\
-			& \beta \ge 0, \ \gamma \ge 0, \ \beta + \gamma \le 1
+			& \overline{P}(\beta, \gamma) = \overline{A} + \beta \overline{AB} + \gamma \overline{AC}, \ \beta \in \mathbb{R}, \ \gamma \in \mathbb{R}, \\
+			& \beta \ge 0, \ \gamma \ge 0, \ \beta + \gamma \le 1.
 		\end{aligned}
 	\right.
 \end{equation}
@@ -76,7 +82,7 @@
 
 Шар с центром в точке $C$ и радиуса $R$, обозначаемый как $Ball(C, R)$, будем определять как ГМТ $\overline{P}$, удовлетворяющих условию
 \begin{equation}
-	|\overline{P} - \overline{C}| \le R
+	|\overline{P} - \overline{C}| \le R.
 \end{equation}
 
 Сферу с центром в точке $C$ и радиуса $R$, представляющую собой поверхность шара $Ball(C, R)$, будем обозначать $Sphere(C, R)$.
@@ -85,7 +91,7 @@
 Пусть дано некоторое ГМТ\label{abbr:gmt-2} $G$, на точках $P \in G$ которого определена неотрицательная функция $R: G \rightarrow \mathbb{R}_{\ge 0}$.
 Тогда окрестностью множества точек $G$, заданной указанной функцией $R(P)$, будем называть ГМТ, определяемое следующим образом:
 \begin{equation}
-	O_R(G) = \{ P: \exists C \in G \implies P \in Ball(C, R(C)) \}
+	O_R(G) = \{ P: \exists C \in G \implies P \in Ball(C, R(C)) \}.
 \end{equation}
 \end{definition}
 
@@ -102,7 +108,7 @@
 \centering
 \includegraphics[width=0.5\textwidth]{fig/2dr_grid_normals.pdf}
 \singlespacing
-\captionstyle{center}\caption{Двумерная поверхностная неструктурированная сетка с обозначенными нормалями ячеек и узлов.}
+\captionstyle{center}\caption{Двумерная поверхностная неструктурированная сетка с обозначенными нормалями ячеек и узлов}
 \label{fig:text_1_remesh_2d_grid_normals}
 \end{figure}
 
@@ -115,7 +121,7 @@
 \centering
 \includegraphics[width=0.45\textwidth]{fig/3dr_architecture.pdf}
 \singlespacing
-\captionstyle{center}\caption{Поверхностная неструктурированная сетка в трехмерном случае.}
+\captionstyle{center}\caption{Поверхностная неструктурированная сетка в трехмерном случае}
 \label{fig:text_1_remesh3_architecture}
 \end{figure}
 
@@ -127,9 +133,9 @@
 
 \begin{equation}\label{eqn:text_1_remesh3_arch}
 \begin{cases}
-\forall N \in \mathscr{N} \implies |\mathscr{E}(N)| > 2, |\mathscr{F}(N)| > 2 \\
-\forall E \in \mathscr{E} \implies |\mathscr{N}(E)| = 2, |\mathscr{F}(E)| = 2 \\
-\forall F \in \mathscr{F} \implies |\mathscr{N}(F)| = 3, |\mathscr{E}(F)| = 3 \\
+\forall N \in \mathscr{N} \implies |\mathscr{E}(N)| > 2, |\mathscr{F}(N)| > 2, \\
+\forall E \in \mathscr{E} \implies |\mathscr{N}(E)| = 2, |\mathscr{F}(E)| = 2, \\
+\forall F \in \mathscr{F} \implies |\mathscr{N}(F)| = 3, |\mathscr{E}(F)| = 3. \\
 \end{cases}
 \end{equation}
 
@@ -137,7 +143,7 @@
 Также никакие два узла сетки не совпадают и отсутствуют ячейки с нулевой площадью (так как это сделает невозможным вычислений нормалей).
 Для узла сетки $N$ будем рассматривать понятие единичной нормали к поверхности и определять эту нормаль как
 \begin{equation}
-\overline{n}_N^N = \frac{\sum_{F \in \mathscr{F}(N)}{\overline{n}_F^F} }{ \left| \sum_{F \in \mathscr{F}(N)}{\overline{n}_F^F} \right| }
+\overline{n}_N^N = \frac{\sum_{F \in \mathscr{F}(N)}{\overline{n}_F^F} }{ \left| \sum_{F \in \mathscr{F}(N)}{\overline{n}_F^F} \right| }.
 \end{equation}
 
 \subsubsection{Заметаемые площади и объемы при движении ячеек}
@@ -152,7 +158,7 @@
 \centering
 \includegraphics[width=0.5\textwidth]{fig/2dr_trapezoid_partial.pdf}
 \singlespacing
-\captionstyle{center}\caption{Заметаемая площадь при параллельном смещении отрезка.}
+\captionstyle{center}\caption{Заметаемая площадь при параллельном смещении отрезка}
 \label{fig:text_1_geo_prim_trapezoid_partial}
 \end{figure}
 
@@ -178,11 +184,11 @@
 Отметим один частный случай, в котором трапеция $AA'B'B$ является равнобокой с углом $\alpha$ при основании $AB$.
 Тогда при $AB = l$ имеем $A'B' = l - 2 h \ctg \alpha$, и
 \begin{equation}
-	S_{AA'B'B}(h) = (l - h \ctg \alpha) h
+	S_{AA'B'B}(h) = (l - h \ctg \alpha) h,
 \end{equation}
 откуда $h$ может быть выражена с помощью решения квадратного уравнения
 \begin{equation}\label{eqn:text_1_geo_prim_trapezium_h_from_s}
-	h(S, l, \alpha) = \frac{l - \sqrt{l^2 - 4 S \ctg \alpha}}{2 \ctg \alpha}
+	h(S, l, \alpha) = \frac{l - \sqrt{l^2 - 4 S \ctg \alpha}}{2 \ctg \alpha}.
 \end{equation}
 
 %\paragraph{Заметаемая площадт при произвольном смещении отрезка}
@@ -202,7 +208,7 @@
 	\includegraphics[width=0.42\textwidth]{fig/2dr_remesh_local2.pdf}
 \end{tabular}
 \singlespacing
-\captionstyle{center}\caption{Вычисление заметаемой площади через смещения узлов ячейки.}
+\captionstyle{center}\caption{Вычисление заметаемой площади через смещения узлов ячейки}
 \label{fig:text_1_remesh_2d_local}
 \end{figure}
 
@@ -210,7 +216,7 @@
 Пусть дан четырехугольник $AA'B'B$, в котором $AA' = a$, $BB' = b$, $\angle A'AB = \alpha$, $\angle B'BA = \beta$.
 Тогда площадь этого четырехугольника выражается формулой
 \begin{equation}\label{eqn:text_1_remesh_2d_one_cell_lemma}
-S_{AA'B'B} = \frac{1}{2} \left( l (a \sin \alpha + b \sin \beta) - ab \sin (\alpha + \beta) \right)
+S_{AA'B'B} = \frac{1}{2} \left( l (a \sin \alpha + b \sin \beta) - ab \sin (\alpha + \beta) \right).
 \end{equation}
 \end{lemma}
 
@@ -220,12 +226,12 @@ S_{AA'B'B} = \frac{1}{2} \left( l (a \sin \alpha + b \sin \beta) - ab \sin (\alp
 Аналогично, если $\beta \ge \frac{\pi}{2}$, то перпендикуляр $B'B_H$ проходит снаружи четырехугольника $AA'B'B$, в противном случае -- внутри.
 В любом случае искомая площадь может быть представлена в следующем виде:
 \begin{equation}
-S_{AA'B'B} = S_{A_HA'B'B_H} - \sign \left( \alpha - \frac{\pi}{2} \right) S_{AA'A_H} - \sign \left( \beta - \frac{\pi}{2} \right) S_{BB'B_H}
+S_{AA'B'B} = S_{A_HA'B'B_H} - \sign \left( \alpha - \frac{\pi}{2} \right) S_{AA'A_H} - \sign \left( \beta - \frac{\pi}{2} \right) S_{BB'B_H}.
 \end{equation}
 
 Эту площадь можно выразить явно через значения углов $\alpha$ и $\beta$:
 \begin{multline}\label{eqn:2dr_local_square_abalphabeta}
-S_{AA'B'B} = \frac{1}{2}(l - a \cos \alpha - b \cos \beta)(a \sin \alpha + b \sin \beta) \\ + \frac{1}{2}a^2 \sin \alpha \cos \alpha + \frac{1}{2}b^2 \sin \beta \cos \beta
+S_{AA'B'B} = \frac{1}{2}(l - a \cos \alpha - b \cos \beta)(a \sin \alpha + b \sin \beta) \\ + \frac{1}{2}a^2 \sin \alpha \cos \alpha + \frac{1}{2}b^2 \sin \beta \cos \beta.
 \end{multline}
 
 После раскрытия скобок и преобразований получим \eqref{eqn:text_1_remesh_2d_one_cell_lemma}.
@@ -238,15 +244,15 @@ $\blacksquare$\\
 Запишем отдельно условия неубывания $S_{AA'B'B}$ при росте $a$ и $b$:
 \begin{equation}
 	\begin{aligned}
-		& \frac{\partial S_{AA'B'B}}{\partial a} = \frac{1}{2}(l \sin \alpha - b \sin (\alpha + \beta)) \ge 0 \\
-		& \frac{\partial S_{AA'B'B}}{\partial b} = \frac{1}{2}(l \sin \beta - a \sin (\alpha + \beta)) \ge 0
+		& \frac{\partial S_{AA'B'B}}{\partial a} = \frac{1}{2}(l \sin \alpha - b \sin (\alpha + \beta)) \ge 0, \\
+		& \frac{\partial S_{AA'B'B}}{\partial b} = \frac{1}{2}(l \sin \beta - a \sin (\alpha + \beta)) \ge 0,
 	\end{aligned}
 \end{equation}
 или
 \begin{equation}\label{eqn:text_1_remesh_2d_cond_abl}
 	\begin{aligned}
-		& a \le \frac{l \sin \beta}{\sin (\alpha + \beta)} \\
-		& b \le \frac{l \sin \alpha}{\sin (\alpha + \beta)}
+		& a \le \frac{l \sin \beta}{\sin (\alpha + \beta)}, \\
+		& b \le \frac{l \sin \alpha}{\sin (\alpha + \beta)}.
 	\end{aligned}
 \end{equation}
 
@@ -268,13 +274,14 @@ $\blacksquare$\\
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=0.6\textwidth]{./fig/3dr_pyramid_partial.pdf}
+\includegraphics[width=0.65\textwidth]{./fig/3dr_pyramid_partial.pdf}
 \singlespacing
-\captionstyle{center}\caption{Заметаемый объем при параллельном смещении треугольника.}
+\captionstyle{center}\caption{Заметаемый объем при параллельном смещении треугольника}
 \label{fig:text_1_geo_prim_pyramid_partial}
 \end{figure}
 
-Вычисляя положения точек $A'$, $B'$, $C'$ таким же образом, как это было сделано для трапеции в двумерном случае в разделе~\ref{sec:text_1_geo_prim_volume}, можно получить выражение для объема фигуры $ABCA'B'C'$.
+Вычисляя положения точек $A'$, $B'$, $C'$ таким же образом, как это было сделано для трапеции в двумерном случае, можно получить выражение для объема фигуры $ABCA'B'C'$.
+
 \begin{equation}\label{eqn:text_1_geo_prim_abca1b1c1}
 	\begin{aligned}
 		& \overline{A}' = \overline{A} + h \overline{u}_A, \ \overline{u}_A = \frac{\overline{n}_A}{(\overline{n}_A, \overline{n})} \\
@@ -328,7 +335,7 @@ $\blacksquare$\\
 Метод градиентного спуска является одним из наиболее простых методов оптимизации для нахождения локального минимума функции ($f(x)$).
 При условии, что в любой точке функции можно вычислить ее градиент, то начиная с некоторого начального приближения $x_0$, находящегося в окрестности локального минимума, строится итерационная последовательность~\cite{Kantorovich1984Func}:
 \begin{equation}
-x_{k+1} = x_k - \gamma_k \nabla f(x_k)
+x_{k+1} = x_k - \gamma_k \nabla f(x_k),
 \end{equation}
 где $\gamma_k \ge 0$ задает длину шага и, соответственно, скорость градиентного спуска.
 
@@ -342,24 +349,24 @@ x_{k+1} = x_k - \gamma_k \nabla f(x_k)
 Неизвестными параметрами являются величины сдвигов узлов сетки $h_i$ для $0 \le i \le n$.
 Опираясь на решение локальной задачи об определении заметаемой площади из леммы~\ref{lem:text_1_remesh_2d_AA1B1B}, можно записать заметаемую площадь при движении отдельной ячейки (см. рис.~\ref{fig:text_1_remesh_2d_local} справа):
 \begin{equation}
-S_i = \frac{1}{2} \left( l_i(h_i \sin \phi_i + h_{i + 1} \sin \phi_{i+1}) - h_ih_{i + 1} \sin(\phi_i + \phi_{i+1}) \right)
+S_i = \frac{1}{2} \left( l_i(h_i \sin \phi_i + h_{i + 1} \sin \phi_{i+1}) - h_ih_{i + 1} \sin(\phi_i + \phi_{i+1}) \right).
 \end{equation}
 
 Для нахождения решения задачи перестроения поверхностной сетки в соответствии с методом наименьших квадратов будем искать минимум функции
 \begin{equation}
-D(\overline{h}) = D(h_0, \dots, h_{n}) = \sum_{i = 0}^{n - 1}{\Delta_i^2}
+D(\overline{h}) = D(h_0, \dots, h_{n}) = \sum_{i = 0}^{n - 1}{\Delta_i^2}.
 \end{equation}
 
 Для нахождения градиента требуется вычислить частные производные $\frac{\partial D}{\partial h_i}$.
 Эти частные производные можно записать в явном виде:
 \begin{equation}
-\frac{\partial D}{\partial h_i} = \frac{\partial (\Delta_{i - 1})^2}{\partial h_i} + \frac{\partial (\Delta_i)^2}{\partial h_i}
+\frac{\partial D}{\partial h_i} = \frac{\partial (\Delta_{i - 1})^2}{\partial h_i} + \frac{\partial (\Delta_i)^2}{\partial h_i},
 \end{equation}
 где
 \begin{equation}
 \begin{cases}
-\frac{\partial (\Delta_{i - 1})^2}{\partial h_i} = \Delta_{i - 1} (l_{i - 1} \sin \phi_i - h_{i - 1} \sin(\phi_{i - 1} + \phi_i)) \\
-\frac{\partial (\Delta_i)^2}{\partial h_i} = \Delta_i (l_i \sin \phi_i - h_{i + 1} \sin(\phi_i + \phi_{i+1}))
+\frac{\partial (\Delta_{i - 1})^2}{\partial h_i} = \Delta_{i - 1} (l_{i - 1} \sin \phi_i - h_{i - 1} \sin(\phi_{i - 1} + \phi_i)), \\
+\frac{\partial (\Delta_i)^2}{\partial h_i} = \Delta_i (l_i \sin \phi_i - h_{i + 1} \sin(\phi_i + \phi_{i+1})).
 \end{cases}
 \end{equation}
 
@@ -391,7 +398,7 @@ D(\overline{h}) = D(h_0, \dots, h_{n}) = \sum_{i = 0}^{n - 1}{\Delta_i^2}
 \includegraphics[width=0.45\textwidth]{fig/2dr_remesh_trapeziums.pdf}
 \end{tabular}
 \singlespacing
-\captionstyle{center}\caption{Перестроение двумерной поверхностной сетки методом прямоугольников (слева) и трапеций (справа).}
+\captionstyle{center}\caption{Перестроение двумерной поверхностной сетки методом прямоугольников (слева) и трапеций (справа)}
 \label{fig:text_1_remesh_2d_rectangles_and_trapeziums}
 \end{figure}
 
@@ -425,9 +432,9 @@ D(\overline{h}) = D(h_0, \dots, h_{n}) = \sum_{i = 0}^{n - 1}{\Delta_i^2}
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=0.6\textwidth]{fig/2dr_remesh_okrestnost.pdf}
+\includegraphics[width=0.5\textwidth]{fig/2dr_remesh_okrestnost.pdf}
 \singlespacing
-\captionstyle{center}\caption{Перестроение поверхности методом окрестностей.}
+\captionstyle{center}\caption{Перестроение поверхности методом окрестностей}
 \label{fig:text_1_remesh_2d_okrestnost}
 \end{figure}
 
@@ -460,7 +467,7 @@ D(\overline{h}) = D(h_0, \dots, h_{n}) = \sum_{i = 0}^{n - 1}{\Delta_i^2}
 \includegraphics[width=0.52\textwidth]{fig/3dr_pyramids.pdf}
 \end{tabular}
 \singlespacing
-\captionstyle{center}\caption{Перестроение поверхностной неструктурированной сетки в трехмерном случае с помощью метода призм (слева) и пирамид (справа).}
+\captionstyle{center}\caption{Перестроение поверхностной неструктурированной сетки в трехмерном случае с помощью метода призм (слева) и пирамид (справа)}
 \label{fig:text_1_remesh3_rect}
 \end{figure}
 
@@ -500,16 +507,16 @@ h_N = \frac{1}{|\mathscr{F}(N)|} \sum_{F \in \mathscr{F}(N)}{H_F}.
 
 Вне зависимости от используемого метода перестроения значительно повысить точность перестроения можно с помощью многослойного подхода \cite{BourgaultCote2017}.
 
+В этом случае вместо однократного перестроения сетки по целевому объему в каждой ячейке ($T_F$), выбирается фиксированное количество шагов перестроения $k$, и процедура выполняется $k$ раз подряд с использованием целевого объема $\frac{T_F}{k}$.
+Точность повышается из-за того, что после каждого шага перестроения нормали в узлах сетки меняют свое направление, и общий заметаемый ячейкой объем становится более криволинейным, лучше учитывает геометрию сетки и точнее соответствует исходному значению $T_F$ (см. рис.~\ref{fig:text_1_remesh3_multi}).
+
 \begin{figure}[ht]
 \centering
-\includegraphics[width=0.7\textwidth]{fig/3dr_classical_methods_multilayer_3d.pdf}
+\includegraphics[width=0.6\textwidth]{fig/3dr_classical_methods_multilayer_3d.pdf}
 \singlespacing
-\captionstyle{center}\caption{Многослойное перестроение сетки.}
+\captionstyle{center}\caption{Многослойное перестроение сетки}
 \label{fig:text_1_remesh3_multi}
 \end{figure}
-
-В этом случае вместо однократного перестроения сетки по целевому объему в каждой ячейке ($T_F$), выбирается фиксированное количество шагов перестроения $k$, а дальше процедура выполняется $k$ раз подряд, но с использованием целевого объема $\frac{T_F}{k}$.
-Точность повышается из-за того, что после каждого шага перестроения нормали в узлах сетки меняют свое направление, и общий заметаемый ячейкой объем становится более криволинейным, лучше учитывает геометрию сетки и, как следствие, точнее соответствует исходному значению $T_F$ (см. рис.~\ref{fig:text_1_remesh3_multi}).
 
 Для многослойного метода перестроения может быть применена коррекция с учетом фактически заметенного объема движущейся ячейкой при перестроении поверхности.
 Пусть по-прежнему используется многослойный подход с $k$ шагами перестроения (с номерами шагов $i \in [0, k - 1]$).
@@ -544,7 +551,7 @@ h_N = \frac{1}{|\mathscr{F}(N)|} \sum_{F \in \mathscr{F}(N)}{H_F}.
 \alpha_F =
 	\begin{cases}
 		\min \left( s \frac{V_F^{max}}{T_F}, \alpha_{jiao}, 1 \right), & \text{если} \ V_F^{max} \ne \infty, \\
-		\alpha_{jiao}, & \text{если} \ V_F^{max} = \infty
+		\alpha_{jiao}, & \text{если} \ V_F^{max} = \infty.
 	\end{cases}
 \end{equation}
 где $s$ ($0 < s < 1$) -- эмпирически определяемый коэффициент, $T_F$ -- целевой объем приращения объема для ячейки $F$.
@@ -564,7 +571,7 @@ h_N = \frac{1}{|\mathscr{F}(N)|} \sum_{F \in \mathscr{F}(N)}{H_F}.
 \centering
 \includegraphics[width=0.8\textwidth]{fig/3dr_normals_smooth.pdf}
 \singlespacing
-\captionstyle{center}\caption{Сглаживание нормалей.}
+\captionstyle{center}\caption{Сглаживание нормалей}
 \label{fig:text_1_remesh3_normals_smooth}
 \end{figure}
 
@@ -588,7 +595,7 @@ h_N = \frac{1}{|\mathscr{F}(N)|} \sum_{F \in \mathscr{F}(N)}{H_F}.
 \includegraphics[width=0.45\textwidth]{fig/3dr_smooth_after.png}
 \end{tabular}
 \singlespacing
-\captionstyle{center}\caption{Сглаживание в нулевом пространстве. Вид сетки до сглаживания (слева) и после (справа).}
+\captionstyle{center}\caption{Сглаживание в нулевом пространстве. Вид сетки до сглаживания (слева) и после (справа)}
 \label{fig:text_1_remesh3_tong_smooth}
 \end{figure}
 
@@ -622,7 +629,7 @@ h_N = \frac{1}{|\mathscr{F}(N)|} \sum_{F \in \mathscr{F}(N)}{H_F}.
 Рассмотрим некоторую ячейку сетки, представляющую собой треугольник $F = Tri(A, B, C)$.
 Определим для каждой точки $P(\beta,\gamma)$ внутри треугольника радиус как
 \begin{equation}
-	R(P(\beta,\gamma)) = R(\beta,\gamma) = R(A) + \beta(R(B) - R(A)) + \gamma(R(C) - R(A))
+	R(P(\beta,\gamma)) = R(\beta,\gamma) = R(A) + \beta(R(B) - R(A)) + \gamma(R(C) - R(A)),
 \end{equation}
 и на каждой точке $P(\beta,\gamma)$ построим шар $Ball(P(\beta,\gamma), R(\beta,\gamma))$, объединяя которые, получим окрестность всей ячейки $O_R(ABC)$ (см. рис.~\ref{fig:text_1_remesh_common_envelope_1}).
 
@@ -630,7 +637,7 @@ h_N = \frac{1}{|\mathscr{F}(N)|} \sum_{F \in \mathscr{F}(N)}{H_F}.
 \centering
 \includegraphics[width=0.45\textwidth]{fig/3dr_triangle.pdf}
 \singlespacing
-\captionstyle{center}\caption{Окрестность ячейки расчетной сетки.}
+\captionstyle{center}\caption{Окрестность ячейки расчетной сетки}
 \label{fig:text_1_remesh_common_envelope_1}
 \end{figure}
 
@@ -642,7 +649,7 @@ h_N = \frac{1}{|\mathscr{F}(N)|} \sum_{F \in \mathscr{F}(N)}{H_F}.
 произвольной сферой $Sphere(\beta,\gamma)$ необходимо подставить координаты точки $\overline{P}(\alpha)$ в уравнение сферы $|\overline{P} - \overline{C}(\beta,\gamma)| = R(\beta,\gamma)$, где $\overline{C}(\beta,\gamma)$ -- ее центр.
 В результате получим уравнение
 \begin{equation}\label{eqn:text_1_remesh_common_envelope_eq}
-	|(\overline{A} + \alpha \overline{D}) - \overline{C}(\beta, \gamma)| = R(\beta, \gamma)
+	|(\overline{A} + \alpha \overline{D}) - \overline{C}(\beta, \gamma)| = R(\beta, \gamma).
 \end{equation}
 
 Уравнение \eqref{eqn:text_1_remesh_common_envelope_eq} решается относительно неизвестной $\alpha$ при фиксированных параметрах $\beta$, $\gamma$.
@@ -653,9 +660,9 @@ h_N = \frac{1}{|\mathscr{F}(N)|} \sum_{F \in \mathscr{F}(N)}{H_F}.
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=0.6\textwidth]{fig/3dr_triangle2.pdf}
+\includegraphics[width=0.65\textwidth]{fig/3dr_triangle2.pdf}
 \singlespacing
-\captionstyle{center}\caption{Различные варианты пересечения траектории смещения узла и окрестности ячейки.}
+\captionstyle{center}\caption{Различные варианты пересечения траектории смещения узла и окрестности ячейки}
 \label{fig:text_1_remesh_common_envelope_2}
 \end{figure}
 
@@ -666,7 +673,7 @@ h_N = \frac{1}{|\mathscr{F}(N)|} \sum_{F \in \mathscr{F}(N)}{H_F}.
 или явно как квадратное уравнение относительно переменной $\alpha$:
 \begin{multline}
 	|\overline{D}|^2 \alpha^2 - 2(\beta (\overline{D}, \overline{AB}) + \gamma (\overline{D}, \overline{AC})) \alpha + \\
-	|\beta \overline{AB} + \gamma \overline{AC}|^2 - (R_A + \beta R_{AB} + \gamma R_{AC})^2 = 0
+	|\beta \overline{AB} + \gamma \overline{AC}|^2 - (R_A + \beta R_{AB} + \gamma R_{AC})^2 = 0.
 \end{multline}
 
 Наибольший корень этого квадратного уравнения вычисляется следующим образом (с учетом условия $|\overline{D}| = 1$):
@@ -677,11 +684,11 @@ h_N = \frac{1}{|\mathscr{F}(N)|} \sum_{F \in \mathscr{F}(N)}{H_F}.
 или
 \begin{equation}\label{eqn:3dr_okrestnost_full_eqn}
 	\begin{aligned}
-		& \alpha(\beta, \gamma) = k_{\beta} \beta + k_{\gamma} \gamma + \sqrt{T} \\
-		& T = q_{\beta^2} \beta^2 + q_{\gamma^2} \gamma^2 + q_{\beta \gamma} \beta \gamma + q_{\beta} \beta + q_{\gamma} \gamma + q \\
-		& k_{\beta} = (\overline{D}, \overline{AB}), \ k_{\gamma} = (\overline{D}, \overline{AC}) \\
-		& q_{\beta^2} = (\overline{D}, \overline{AB})^2 - |\overline{AB}|^2 + R_{AB}^2, \ q_{\gamma^2} = (\overline{D}, \overline{AC})^2 - |\overline{AC}|^2 + R_{AC}^2 \\
-		& q_{\beta \gamma} = 2 \left( (\overline{D}, \overline{AB}) (\overline{D}, \overline{AC}) - (\overline{AB}, \overline{AC}) + R_{AB}R_{AC} \right) \\
+		& \alpha(\beta, \gamma) = k_{\beta} \beta + k_{\gamma} \gamma + \sqrt{T}, \\
+		& T = q_{\beta^2} \beta^2 + q_{\gamma^2} \gamma^2 + q_{\beta \gamma} \beta \gamma + q_{\beta} \beta + q_{\gamma} \gamma + q, \\
+		& k_{\beta} = (\overline{D}, \overline{AB}), \ k_{\gamma} = (\overline{D}, \overline{AC}), \\
+		& q_{\beta^2} = (\overline{D}, \overline{AB})^2 - |\overline{AB}|^2 + R_{AB}^2, \ q_{\gamma^2} = (\overline{D}, \overline{AC})^2 - |\overline{AC}|^2 + R_{AC}^2, \\
+		& q_{\beta \gamma} = 2 \left( (\overline{D}, \overline{AB}) (\overline{D}, \overline{AC}) - (\overline{AB}, \overline{AC}) + R_{AB}R_{AC} \right), \\
 		& q_{\beta} = 2 R_A R_{AB}, \ q_{\gamma} = 2 R_A R_{AC}, \ q = R_A^2.
 	\end{aligned}
 \end{equation}
@@ -695,9 +702,9 @@ h_N = \frac{1}{|\mathscr{F}(N)|} \sum_{F \in \mathscr{F}(N)}{H_F}.
 \begin{equation}
 	\left\{
 		\begin{aligned}
-			& R(A) = R_A \\
-			& R(B) = R_B \\
-			& R(C(\alpha)) = R(\alpha) = R_A + \alpha (R_B - R_A) = R_A + \alpha \Delta R
+			& R(A) = R_A, \\
+			& R(B) = R_B, \\
+			& R(C(\alpha)) = R(\alpha) = R_A + \alpha (R_B - R_A) = R_A + \alpha \Delta R.
 		\end{aligned}
 	\right.
 \end{equation}
@@ -711,8 +718,8 @@ h_N = \frac{1}{|\mathscr{F}(N)|} \sum_{F \in \mathscr{F}(N)}{H_F}.
 \begin{equation}\label{eqn:text_1_geo_prim_tv_pcr}
 	\left\{
 		\begin{aligned}
-			& \overline{P} = \tau \overline{V} \\
-			& |\overline{P} - \overline{C}| = R^2
+			& \overline{P} = \tau \overline{V}, \\
+			& |\overline{P} - \overline{C}| = R^2.
 		\end{aligned}
 	\right.
 \end{equation}
@@ -732,9 +739,9 @@ h_N = \frac{1}{|\mathscr{F}(N)|} \sum_{F \in \mathscr{F}(N)}{H_F}.
 где
 \begin{equation}\label{eqn:text_1_geo_prim_k2k1k0}
 	\begin{aligned}
-		& k_2 = (\Delta \overline{C}, \overline{V})^2 + |\overline{V}|^2 \left( \Delta R^2 - |\Delta \overline{C}|^2 \right) \\
-		& k_1 = (\overline{C}_A, \overline{V})(\Delta \overline{C}, \overline{V}) + |\overline{V}|^2 \left(R_A \Delta R - (\overline{C}_A, \Delta \overline{C}) \right) \\
-		& k_0 = (\overline{C}_A, \overline{V})^2 + |\overline{V}|^2 \left( R_A^2 - |\overline{C}_A|^2 \right)
+		& k_2 = (\Delta \overline{C}, \overline{V})^2 + |\overline{V}|^2 \left( \Delta R^2 - |\Delta \overline{C}|^2 \right), \\
+		& k_1 = (\overline{C}_A, \overline{V})(\Delta \overline{C}, \overline{V}) + |\overline{V}|^2 \left(R_A \Delta R - (\overline{C}_A, \Delta \overline{C}) \right), \\
+		& k_0 = (\overline{C}_A, \overline{V})^2 + |\overline{V}|^2 \left( R_A^2 - |\overline{C}_A|^2 \right).
 	\end{aligned}
 \end{equation}
 
@@ -772,8 +779,8 @@ h_N = \frac{1}{|\mathscr{F}(N)|} \sum_{F \in \mathscr{F}(N)}{H_F}.
 \begin{equation}
 	\left\{
 		\begin{aligned}
-			\tau_1 = \min(\tau_{1}(\alpha_1), \tau_{1}(\alpha_2), \tau_{1}(\tilde{\alpha}_1), \tau_{1}(\tilde{\alpha}_2)) \\
-			\tau_2 = \max(\tau_{2}(\alpha_1), \tau_{2}(\alpha_2), \tau_{2}(\tilde{\alpha}_1), \tau_{2}(\tilde{\alpha}_2))
+			\tau_1 = \min(\tau_{1}(\alpha_1), \tau_{1}(\alpha_2), \tau_{1}(\tilde{\alpha}_1), \tau_{1}(\tilde{\alpha}_2)), \\
+			\tau_2 = \max(\tau_{2}(\alpha_1), \tau_{2}(\alpha_2), \tau_{2}(\tilde{\alpha}_1), \tau_{2}(\tilde{\alpha}_2)).
 		\end{aligned}
 	\right.
 \end{equation}
@@ -784,7 +791,7 @@ h_N = \frac{1}{|\mathscr{F}(N)|} \sum_{F \in \mathscr{F}(N)}{H_F}.
 \centering
 \includegraphics[width=0.6\textwidth]{fig/3dr_spheres_nest_intersection.pdf}
 \singlespacing
-\captionstyle{center}\caption{Пересечение прямой с окрестностью отрезка.}
+\captionstyle{center}\caption{Пересечение прямой с окрестностью отрезка}
 \label{fig:text_1_geo_prim_spheres_nest_intersection}
 \end{figure}
 
@@ -815,9 +822,9 @@ h_N = \frac{1}{|\mathscr{F}(N)|} \sum_{F \in \mathscr{F}(N)}{H_F}.
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=0.6\textwidth]{fig/3dr_case1.pdf}
+\includegraphics[width=0.5\textwidth]{fig/3dr_case1.pdf}
 \singlespacing
-\captionstyle{center}\caption{Случай нахождения пересечения траектории движения точки с границе окрестности ячейки, если центр сферы лежит внутри треугольника.}
+\captionstyle{center}\caption{Нахождение пересечения траектории движения точки с границе окрестности ячейки, если центр сферы лежит внутри треугольника}
 \label{fig:text_1_remesh_common_envelope_3}
 \end{figure}
 
@@ -825,20 +832,19 @@ h_N = \frac{1}{|\mathscr{F}(N)|} \sum_{F \in \mathscr{F}(N)}{H_F}.
 Если вектор единичной нормали плоскости $A'B'C'$ обозначить через $\overline{n}$, то взаимосвязь точек плоскостей $ABC$ и $A'B'C'$ можно выразить следующим образом:
 \begin{equation}
 	\begin{aligned}
-		\overline{A}' = \overline{A} + \overline{n}R_A \\
-		\overline{B}' = \overline{B} + \overline{n}R_B \\
-		\overline{C}' = \overline{C} + \overline{n}R_C
+		\overline{A}' = \overline{A} + \overline{n}R_A, \\
+		\overline{B}' = \overline{B} + \overline{n}R_B, \\
+		\overline{C}' = \overline{C} + \overline{n}R_C.
 	\end{aligned}
 \end{equation}
 
 Для нахождения вектора $\overline{n}$ используем тот факт, что результат векторного произведения $\overline{A'B'} \times \overline{A'C'}$ коллинеарен вектору $\overline{n}$.
-Запишем это в явном виде
+Запишем это в явном виде:
 \begin{equation}
-	(\overline{AB} + \overline{n} R_{AB}) \times (\overline{AC} + \overline{n} R_{AC}) = t \overline{n}
+	(\overline{AB} + \overline{n} R_{AB}) \times (\overline{AC} + \overline{n} R_{AC}) = t \overline{n},
 \end{equation}
-
 \begin{equation}
-	\overline{AB} \times \overline{AC} + R_{AB}(\overline{n} \times \overline{AC}) - R_{AC}(\overline{n} \times \overline{AB}) = t \overline{n}
+	\overline{AB} \times \overline{AC} + R_{AB}(\overline{n} \times \overline{AC}) - R_{AC}(\overline{n} \times \overline{AB}) = t \overline{n},
 \end{equation}
 
 \begin{equation}\label{eqn:text_1_remesh_common_envelope_matr}
@@ -860,7 +866,7 @@ h_N = \frac{1}{|\mathscr{F}(N)|} \sum_{F \in \mathscr{F}(N)}{H_F}.
 		n_z AC_x - n_x AC_z \\
 		n_x AC_y - n_y AC_x
 	\end{pmatrix}
-	= \overline{AB} \times \overline{AC}
+	= \overline{AB} \times \overline{AC}.
 \end{equation}
 
 Соотношение \eqref{eqn:text_1_remesh_common_envelope_matr} может выполняться как при $t > 0$, так и при $t < 0$, что соответствует существованию двух общих касательных плоскостей к трем сферам.
@@ -876,7 +882,7 @@ h_N = \frac{1}{|\mathscr{F}(N)|} \sum_{F \in \mathscr{F}(N)}{H_F}.
 		n_y \\
 		n_z
 	\end{pmatrix} \\
-	= \overline{AB} \times \overline{AC}
+	= \overline{AB} \times \overline{AC}.
 \end{multline}
 
 Из системы уравнений \eqref{eqn:text_1_remesh_common_envelope_matr2} находятся два возможных направления нормали к общей касательной плоскости для сфер $Sphere(0,0)$, $Sphere(1,0)$, $Sphere(0,1)$.
@@ -888,7 +894,7 @@ h_N = \frac{1}{|\mathscr{F}(N)|} \sum_{F \in \mathscr{F}(N)}{H_F}.
 \centering
 \includegraphics[width=0.7\textwidth]{fig/3dr_out_from_cave.pdf}
 \singlespacing
-\captionstyle{center}\caption{Выбор наибольшего смещения узла по инцидентным ячейкам.}
+\captionstyle{center}\caption{Выбор наибольшего смещения узла по инцидентным ячейкам}
 \label{fig:text_1_remesh_common_envelope_4}
 \end{figure}
 
@@ -897,11 +903,12 @@ h_N = \frac{1}{|\mathscr{F}(N)|} \sum_{F \in \mathscr{F}(N)}{H_F}.
 
 Изложенный выше метод касается определения смещения узла с учетом только одной инцидентной ячейки.
 При рассмотрении отдельного узла расчетной сетки требуется вычислить смещение этого узла относительно каждой инцидентной ячейки и выбрать среди этих смещений максимальное (см. рис.~\ref{fig:text_1_remesh_common_envelope_4}).
+На рис.~\ref{fig:text_1_remesh_common_envelope_4} показан эффект сглаживания локального дефекта сетки, который будет рассмотрен далее более подробно.
 
 \subsubsection{\mbox{Алгоритм} \mbox{перестроения} \mbox{поверхностной} \mbox{сетки} \mbox{по} \mbox{методу} \mbox{окрестностей} \mbox{в} \mbox{трехмерной} \mbox{постановке}}
 
 \begin{algo}\label{alg:rem_okr}
-Алгоритм перестроения поверхностной неструктурированной сетки по методу окрестностей в трехмерной постановке (\texttt{Remesh}).
+Алгоритм перестроения поверхностной неструктурированной сетки по методу окрестностей в трехмерной постановке (\texttt{Remesh})
 \begin{algorithm}
 \DontPrintSemicolon
 \KwInput{$M(\mathscr{N}, \mathscr{E}, \mathscr{F})$ -- поверхностная неструктурированная сетка.}
@@ -946,7 +953,7 @@ $\blacksquare$\\
 \centering
 \includegraphics[width=0.45\textwidth]{fig/3dr_bunny_cave.png}
 \singlespacing
-\captionstyle{center}\caption{Результат работы алгоритма перестроения сетки на тестовой сетке Stanford Bunny.}
+\captionstyle{center}\caption{Результат работы алгоритма перестроения сетки на тестовой сетке Stanford Bunny}
 \label{fig:text_1_remesh3_common_envelope_bunny}
 \end{figure}
 
@@ -987,7 +994,7 @@ $\blacksquare$\\
 \centering
 \includegraphics[width=0.75\textwidth]{fig/rem_profiles.pdf}
 \singlespacing
-\captionstyle{center}\caption{Псевдотрехмерные профили крыла с ледяным наростом при различных условиях обледенения.}
+\captionstyle{center}\caption{Псевдотрехмерные профили крыла с ледяным наростом при различных условиях обледенения}
 \label{fig:rem_profiles}
 \end{figure}
 
@@ -995,7 +1002,7 @@ $\blacksquare$\\
 \centering
 \includegraphics[width=1.0\textwidth]{fig/rem_evolution.pdf}
 \singlespacing
-\captionstyle{center}\caption{Иллюстрация развития дефекта для профиля \texttt{wing3} на интервале времени $t \in [99, 106]$ секунд при использовании методов призм и окрестностей перестроения сетки.}
+\captionstyle{center}\caption{Иллюстрация развития дефекта для профиля \texttt{wing3} на интервале времени $t \in [99, 106]$ секунд при использовании методов призм и окрестностей перестроения сетки}
 \label{fig:rem_evolition}
 \end{figure}
 
@@ -1006,7 +1013,7 @@ $\blacksquare$\\
 \begin{table}[h!]
 \centering
 \singlespacing
-\captionstyle{center}\caption{Статистика увеличения моделируемого физического времени $t$ на псевдотрехмерных профилях при моделировании обледенения.}
+\captionstyle{center}\caption{Статистика увеличения моделируемого физического времени $t$ на псевдотрехмерных профилях при моделировании обледенения}
 \bigskip
 \label{tbl:int_test}
 \begin{tabular}{ | c | c | c | c | }
@@ -1045,7 +1052,7 @@ $\blacksquare$\\
 \centering
 \includegraphics[width=0.6\textwidth]{fig/2dr_theoretical_convex.pdf}
 \singlespacing
-\captionstyle{center}\caption{Оценка приближенных методов перестроения выпуклой в ячейке $AB$ поверхностной расчетной сетки в двумерном случае.}
+\captionstyle{center}\caption{Оценка приближенных методов перестроения выпуклой в ячейке $AB$ поверхностной расчетной сетки в двумерном случае}
 \label{fig:text_1_remesh_2d_theoretical}
 \end{figure}
 
@@ -1055,21 +1062,21 @@ $\blacksquare$\\
 \begin{lemma}\label{lem:text_1_remesh2_vypukl_lemma}
 Для поверхностной расчетной сетки, выпуклой в ячейке $F_i = AB$, при выполнении условия $\angle (\overline{BA}, \overline{AA_1}) = \angle (\overline{AB}, \overline{BB_1}) = \alpha$ (см. рис.~\ref{fig:text_1_remesh_2d_theoretical}) верно соотношение
 \begin{equation}\label{eqn:text_1_remesh2_saa2b2b_gen}
-S_i(h_i, h_{i + 1}) = \frac{1}{2} \sin \alpha \left( \lambda(h_i + h_{i+1}) + h_ih_{i+1} \right)
+S_i(h_i, h_{i + 1}) = \frac{1}{2} \sin \alpha \left( \lambda(h_i + h_{i+1}) + h_ih_{i+1} \right),
 \end{equation}
 где $\lambda = \frac{l}{2 \sin \frac{\alpha}{2}}$, $l = AB$, $h_i = AA'$, $h_{i + 1} = BB'$.
 \end{lemma}
 
 Так как рассматриваемая сетка выпуклая в ячейке $AB$, то лучи $A'A$ и $B'B$ пересекаются в некоторой точке $O$.
 При этом треугольник $AOB$ равнобедренный, $\angle BAO = \angle ABO = \angle B'BX = \angle B'BB_1 - \alpha = \frac{\pi - \alpha}{2}$, $\phi_i = \phi_{i + 1} = \frac{\pi + \alpha}{2}$, $\angle AOB = \alpha$, откуда $OA = OB = \lambda = \frac{l}{2 \sin \frac{\alpha}{2}}$.
-Далее выражаем площадь $S_i = S_{A'OB'} - S_{AOB}$, что после преобразования и дает требуемое соотношение \eqref{eqn:text_1_remesh2_saa2b2b_gen}.
+Далее выражаем площадь $S_i = S_{A'OB'} - S_{AOB}$, что после преобразования и приводит к \eqref{eqn:text_1_remesh2_saa2b2b_gen}.
 $\blacksquare$\\
 
 Далее будем рассматривать линейное изменение величины смещения ячеек сетки, то есть $H_i = H$, $H_{i - 1} = H - \Delta H$, $H_{i + 1} = H + \Delta H$.
 
 Для перестроения методом прямоугольников имеем $h_i = H - \frac{1}{2} \Delta H$, $h_{i + 1} = H + \frac{1}{2} \Delta H$, откуда
 \begin{equation}\label{eqn:text_1_remesh2_s_rect}
-	S_i^r = \cos \frac{\alpha}{2} \left( lH + ( H^2 - \frac{1}{4} \Delta H^2) \sin \frac{\alpha}{2} \right)
+	S_i^r = \cos \frac{\alpha}{2} \left( lH + ( H^2 - \frac{1}{4} \Delta H^2) \sin \frac{\alpha}{2} \right).
 \end{equation}
 
 Теперь перейдем к вычислению $S_i^t$ для метода трапеций.
@@ -1078,15 +1085,15 @@ $\blacksquare$\\
 Обозначим высоты этих трапеций:
 \begin{equation}
 	\begin{aligned}\label{eqn:text_1_remesh_2_Ht_vypukl}
-		& H_{i - 1}^t = H^t\left(l(H - \Delta H), l, \frac{\pi + \alpha}{2}\right) \\ 
-		& H_i^t = H^t\left(lH, l, \frac{\pi + \alpha}{2}\right) \\
-		& H_{i + 1}^t = H^t\left(l(H + \Delta H), l, \frac{\pi + \alpha}{2}\right)
+		& H_{i - 1}^t = H^t\left(l(H - \Delta H), l, \frac{\pi + \alpha}{2}\right), \\ 
+		& H_i^t = H^t\left(lH, l, \frac{\pi + \alpha}{2}\right), \\
+		& H_{i + 1}^t = H^t\left(l(H + \Delta H), l, \frac{\pi + \alpha}{2}\right).
 	\end{aligned}
 \end{equation}
 
 Тогда $h_i = \frac{H_{i - 1}^t + H_i^t}{2 \sin \phi_i} = \frac{H_{i - 1}^t + H_i^t}{2 \cos \frac{\alpha}{2}}$, $h_{i+1} = \frac{H_i^t + H_{i+1}^t}{2 \sin \phi_{i + 1}} = \frac{H_i^t + H_{i+1}^t}{2 \cos \frac{\alpha}{2}}$ и выражение \eqref{eqn:text_1_remesh2_saa2b2b_gen} для $S_i^t$ принимает следующий вид:
 \begin{equation}\label{eqn:text_1_remesh2_trap}
-	S_i^t = \frac{1}{4} \left( (H_{i - 1}^t + 2 H_i^t + H_{i + 1}^t)l + (H_{i - 1}^t + H_i^t) (H_i^t + H_{i+1}^t) \tg \frac{\alpha}{2} \right)
+	S_i^t = \frac{1}{4} \left( (H_{i - 1}^t + 2 H_i^t + H_{i + 1}^t)l + (H_{i - 1}^t + H_i^t) (H_i^t + H_{i+1}^t) \tg \frac{\alpha}{2} \right).
 \end{equation}
 
 Для получения аналитической оценки точности для метода окрестностей в случае выпуклой сетки рассмотрим следующее вспомогательное утверждение.
@@ -1095,7 +1102,7 @@ $\blacksquare$\\
 \centering
 \includegraphics[width=0.6\textwidth]{fig/2dr_accuracy_okrestnost.pdf}
 \singlespacing
-\captionstyle{center}\caption{Вычисление смещения узла в методе окрестностей для выпуклой расчетной сетки.}
+\captionstyle{center}\caption{Вычисление смещения узла в методе окрестностей для выпуклой расчетной сетки}
 \label{fig:text_1_remesh_2d_accuracy_okrestnost}
 \end{figure}
 
@@ -1107,7 +1114,7 @@ $\blacksquare$\\
 \begin{equation}
 	\begin{cases}\label{eqn:text_1_remesh_2d_okr_h}
 		h = r, \  \sin \frac{\alpha}{2} > \frac{\Delta r}{l}, \\
-		h(\alpha, l, r, \Delta r) = \frac{r}{\cos \left( \arcsin \frac{\Delta r}{l} - \frac{\alpha}{2} \right)}, \  \sin \frac{\alpha}{2} \le \frac{\Delta r}{l}
+		h(\alpha, l, r, \Delta r) = \frac{r}{\cos \left( \arcsin \frac{\Delta r}{l} - \frac{\alpha}{2} \right)}, \  \sin \frac{\alpha}{2} \le \frac{\Delta r}{l}.
 	\end{cases}
 \end{equation}
 \end{lemma}
@@ -1126,8 +1133,8 @@ $\blacksquare$\\
 Используя лемму~\ref{lem:text_1_remesh_2d_accuracy_okrestnost}, для метода окрестностей можно выразить $S_i^o$ из \eqref{eqn:text_1_remesh2_saa2b2b_gen} подставив туда выражения для $h_i$ и $h_{i + 1}$ из \eqref{eqn:text_1_remesh_2d_okr_h}:
 \begin{equation}
 	\begin{aligned}
-	& h_i = h \left( \alpha, l, H - \frac{1}{2}\Delta H, \Delta H \right) \\
-	& h_{i + 1} = h \left( \alpha, l, H + \frac{1}{2}\Delta H, \Delta H \right)
+	& h_i = h \left( \alpha, l, H - \frac{1}{2}\Delta H, \Delta H \right), \\
+	& h_{i + 1} = h \left( \alpha, l, H + \frac{1}{2}\Delta H, \Delta H \right).
 	\end{aligned}
 \end{equation}
 
@@ -1143,14 +1150,14 @@ $\blacksquare$\\
 \centering
 \includegraphics[width=0.6\textwidth]{fig/2dr_theoretical_concave.pdf}
 \singlespacing
-\captionstyle{center}\caption{Оценка приближенных методов перестроения вогнутой в ячейке $AB$ поверхностной расчетной сетки в двумерном случае.}
+\captionstyle{center}\caption{Оценка приближенных методов перестроения вогнутой в ячейке $AB$ поверхностной расчетной сетки в двумерном случае}
 \label{fig:text_1_remesh_2d_theoretical_concave}
 \end{figure}
 
 \begin{lemma}
 Для поверхностной расчетной сетки, вогнутой в ячейке $F_i = AB$, при выполнении условия $\angle (\overline{BA}, \overline{AA_1}) = \angle (\overline{AB}, \overline{BB_1}) = \alpha$ (см. рис.~\ref{fig:text_1_remesh_2d_theoretical_concave}) верно соотношение
 \begin{equation}\label{eqn:text_1_remesh2_saa2b2b_gen2}
-S_i = \frac{1}{2} \sin \alpha \left( \lambda(h_i + h_{i+1}) - h_ih_{i+1} \right)
+S_i = \frac{1}{2} \sin \alpha \left( \lambda(h_i + h_{i+1}) - h_ih_{i+1} \right),
 \end{equation}
 где $\lambda = \frac{1}{2 \sin \frac{\alpha}{2}}$, $l = AB$, $h_i = AA'$, $h_{i + 1} = BB'$, при этом формула \eqref{eqn:text_1_remesh2_saa2b2b_gen2} применима при выполнении хотя бы одного из условий $h_i \le \lambda$, $h_{i+1} \le \lambda$.
 \end{lemma}
@@ -1162,17 +1169,17 @@ $\blacksquare$\\
 
 Для перестроения методом прямоугольников и методом трапеций в случае вогнутой сетки получим формулы, аналогичные \eqref{eqn:text_1_remesh2_s_rect}, \eqref{eqn:text_1_remesh_2_Ht_vypukl} и \eqref{eqn:text_1_remesh2_trap}:
 \begin{equation}\label{eqn:text_1_remesh2_s_rect_vogn}
-	S_i^r = \cos \frac{\alpha}{2} \left( lH - ( H^2 - \frac{1}{4} \Delta H^2 ) \sin \frac{\alpha}{2} \right) \\
+	S_i^r = \cos \frac{\alpha}{2} \left( lH - ( H^2 - \frac{1}{4} \Delta H^2 ) \sin \frac{\alpha}{2} \right), \\
 \end{equation}
 \begin{equation}\label{eqn:text_1_remesh_2_Ht_vogn}
 	\begin{aligned}
-	& H_{i - 1}^t = H^t\left(l(H - \Delta H), l, \frac{\pi - \alpha}{2}\right) \\ 
-	& H_i^t = H^t\left(lH, l, \frac{\pi - \alpha}{2}\right) \\
-	& H_{i + 1}^t = H^t\left(l(H + \Delta H), l, \frac{\pi - \alpha}{2}\right)
+	& H_{i - 1}^t = H^t\left(l(H - \Delta H), l, \frac{\pi - \alpha}{2}\right), \\ 
+	& H_i^t = H^t\left(lH, l, \frac{\pi - \alpha}{2}\right), \\
+	& H_{i + 1}^t = H^t\left(l(H + \Delta H), l, \frac{\pi - \alpha}{2}\right).
 	\end{aligned}
 \end{equation}
 \begin{equation}\label{eqn:text_1_remesh2_trap_vogn}
-	S_i^t = \frac{1}{4} \left( (H_{i - 1}^t + 2 H_i^t + H_{i + 1}^t)l - (H_{i - 1}^t + H_i^t) (H_i^t + H_{i+1}^t) \tg \frac{\alpha}{2} \right)
+	S_i^t = \frac{1}{4} \left( (H_{i - 1}^t + 2 H_i^t + H_{i + 1}^t)l - (H_{i - 1}^t + H_i^t) (H_i^t + H_{i+1}^t) \tg \frac{\alpha}{2} \right).
 \end{equation}
 
 Заметим, что формулы \eqref{eqn:text_1_remesh2_s_rect_vogn} -- \eqref{eqn:text_1_remesh2_trap_vogn} идентичны формулам \eqref{eqn:text_1_remesh2_s_rect} -- \eqref{eqn:text_1_remesh2_trap} с учетом знака $\alpha$, поэтому формулы \eqref{eqn:text_1_remesh2_s_rect} -- \eqref{eqn:text_1_remesh2_trap} применимы как для выпуклой расчетной сетки (в этом случае используется положительное значение угла $\alpha$), так и для вогнутой сетки (в этом случае используем формулы \eqref{eqn:text_1_remesh2_s_rect} -- \eqref{eqn:text_1_remesh2_trap} с отрицательным значением угла $\alpha$).
@@ -1183,7 +1190,7 @@ $\blacksquare$\\
 \centering
 \includegraphics[width=0.6\textwidth]{fig/2dr_accuracy_okrestnost2.pdf}
 \singlespacing
-\captionstyle{center}\caption{Вычисление смещения узла в методе окрестностей \\ для вогнутой сетки.}
+\captionstyle{center}\caption{Вычисление смещения узла в методе окрестностей \\ для вогнутой сетки}
 \label{fig:text_1_remesh_2d_accuracy_okrestnost}
 \end{figure}
 
@@ -1195,7 +1202,7 @@ $\blacksquare$\\
 \begin{equation}
 	\begin{cases}\label{eqn:text_1_remesh_2d_okr_h2}
 		h = r, \ \sin \frac{\alpha}{2} < \frac{-\Delta r}{l}, \\
-		h(\alpha, l, r, \Delta r) = \frac{r}{\cos \left( \frac{\alpha}{2} - \arcsin \frac{-\Delta r}{l} \right)}, \ \sin \frac{\alpha}{2} \ge \frac{-\Delta r}{l}
+		h(\alpha, l, r, \Delta r) = \frac{r}{\cos \left( \frac{\alpha}{2} - \arcsin \frac{-\Delta r}{l} \right)}, \ \sin \frac{\alpha}{2} \ge \frac{-\Delta r}{l}.
 	\end{cases}
 \end{equation}
 \end{lemma}
@@ -1214,8 +1221,8 @@ $\blacksquare$\\
 Используя лемму~\ref{lem:text_1_remesh_2d_accuracy_okrestnost2}, для метода окрестностей можно выразить $S_i^o$ из \eqref{eqn:text_1_remesh2_saa2b2b_gen2} подставив туда выражения для $h_i$ и $h_{i + 1}$ из \eqref{eqn:text_1_remesh_2d_okr_h2}:
 \begin{equation}
 	\begin{aligned}
-	& h_i = \max \left( h \left( \alpha, l, H - \frac{3}{2}\Delta H, \Delta H \right), h \left( \alpha, l, H - \frac{1}{2}\Delta H, \Delta H \right) \right) \\
-	& h_{i + 1} = \max \left( h \left( \alpha, l, H - \frac{1}{2}\Delta H, \Delta H \right), h \left( \alpha, l, H + \frac{1}{2}\Delta H, \Delta H \right) \right)
+	& h_i = \max \left( h \left( \alpha, l, H - \frac{3}{2}\Delta H, \Delta H \right), h \left( \alpha, l, H - \frac{1}{2}\Delta H, \Delta H \right) \right), \\
+	& h_{i + 1} = \max \left( h \left( \alpha, l, H - \frac{1}{2}\Delta H, \Delta H \right), h \left( \alpha, l, H + \frac{1}{2}\Delta H, \Delta H \right) \right).
 	\end{aligned}
 \end{equation}
 
@@ -1233,7 +1240,7 @@ $\blacksquare$\\
 \centering
 \includegraphics[width=0.6\textwidth]{fig/2dr_remesh_3d_chart.png}
 \singlespacing
-\captionstyle{center}\caption{Графики поверхностей $\delta_i^r(\alpha, \frac{\Delta H}{l})$, $\delta_i^t(\alpha, \frac{\Delta H}{l})$, $\delta_i^o(\alpha, \frac{\Delta H}{l})$ при фиксированном значении $H = \frac{l}{2}$.}
+\captionstyle{center}\caption{Графики поверхностей $\delta_i^r(\alpha, \frac{\Delta H}{l})$, $\delta_i^t(\alpha, \frac{\Delta H}{l})$, $\delta_i^o(\alpha, \frac{\Delta H}{l})$ при фиксированном значении $H = \frac{l}{2}$}
 \label{fig:text_1_remesh_3d_main_chart}
 \end{figure}
 
@@ -1241,7 +1248,7 @@ $\blacksquare$\\
 \centering
 \includegraphics[width=1.0\textwidth]{fig/2dr_remesh_fix_alfa_chart.png}
 \singlespacing
-\captionstyle{center}\caption{Графики зависимостей $\delta_i^r(\frac{\Delta H}{l})$, $\delta_i^t(\frac{\Delta H}{l})$, $\delta_i^o(\frac{\Delta H}{l})$ при фиксированных значениях $\alpha = 0,5$ (слева) и $\alpha = -0,5$ (справа).}
+\captionstyle{center}\caption{Графики зависимостей $\delta_i^r(\frac{\Delta H}{l})$, $\delta_i^t(\frac{\Delta H}{l})$, $\delta_i^o(\frac{\Delta H}{l})$ при фиксированных значениях $\alpha = 0,5$ (слева) и $\alpha = -0,5$ (справа)}
 \label{fig:text_1_remesh_fix_alfa_chart}
 \end{figure}
 
@@ -1255,13 +1262,13 @@ $\blacksquare$\\
 Для этого будем рассматривать расчетную сетку с одинаковыми ячейками-отрезками длины $l$.
 
 Для оценки сглаживания острых пиков будем считать, что сетка является абсолютно плоской за исключением двух соседних ячеек, которые образуют острый пик с углом $2 \alpha$ (см. рис.~\ref{fig:text_1_remesh_2d_peak_cavern_general} слева).
-Аналогично для оценки сглаживания впадин будем считать, что сетка является абсолютно плоской за исключением двух соседних ячеек, которые образуют впадину с углом $2 \alpha$ (см. рис.~\ref{fig:text_1_remesh_2d_peak_cavern_general} справа)
+Аналогично для оценки сглаживания впадин будем считать, что сетка является абсолютно плоской за исключением двух соседних ячеек, которые образуют впадину с углом $2 \alpha$ (см. рис.~\ref{fig:text_1_remesh_2d_peak_cavern_general} справа).
 
 \begin{figure}[ht]
 \centering
 \includegraphics[width=0.8\textwidth]{fig/2dr_peak_cavern_general.pdf}
 \singlespacing
-\captionstyle{center}\caption{Оценка сглаживания угла при остром пике (слева) \\ и при впадине (справа).}
+\captionstyle{center}\caption{Оценка сглаживания угла при остром пике (слева) \\ и при впадине (справа)}
 \label{fig:text_1_remesh_2d_peak_cavern_general}
 \end{figure}
 
@@ -1273,7 +1280,7 @@ $\blacksquare$\\
 \begin{lemma}\label{lem:text_1_peak_smooth}
 При перемещении узлов $A$ и $B$ -- узлов одной из сторон острого пика -- вдоль биссектрис углов, образованных инцидентными ячейками, на расстояния $h_A$ и $h_B$ соответственно (см. рис.~\ref{fig:text_1_remesh_2d_peak_cavern_general} слева) значение сглаженного угла $\hat{\alpha} = \angle OA'B'$ выражается через $\alpha = \angle OAB$ и $\gamma = \frac{\pi}{4} + \frac{\alpha}{2}$ следующим образом:
 \begin{equation}\label{eqn:text_1_envelope_alpha1_peak}
-\hat{\alpha}(h_A, h_B) = \arctg \frac{l \sin \alpha + h_B \cos \gamma}{l \cos \alpha + h_A - h_B \sin \gamma}	
+\hat{\alpha}(h_A, h_B) = \arctg \frac{l \sin \alpha + h_B \cos \gamma}{l \cos \alpha + h_A - h_B \sin \gamma}.
 \end{equation}
 \end{lemma}
 
@@ -1288,7 +1295,7 @@ $\blacksquare$\\
 \end{equation}
 при ограничениях на угол $\alpha$
 \begin{equation}\label{eqn:text_1_envelope_alpha1_cavern2}
-\arcsin \frac{h_B \left( \sqrt{8 l^2 + h_B^2} - h_B \right)}{4 l^2} \le \alpha \le \arccos \frac{h_A}{l}
+\arcsin \frac{h_B \left( \sqrt{8 l^2 + h_B^2} - h_B \right)}{4 l^2} \le \alpha \le \arccos \frac{h_A}{l}.
 \end{equation}
 \end{lemma}
 
@@ -1300,12 +1307,12 @@ $\blacksquare$\\
 Требованием на отсутствие самопересечения сетки является условие $BX \le OB$, то есть $h_B \cos \gamma \le l \sin \alpha$.
 Подставим выражение для $\cos \gamma$:
 \begin{equation}
-	h_B \frac{1}{\sqrt{2}} \left( \cos \frac{\alpha}{2} - \sin \frac{\alpha}{2} \right) \le l \sin \alpha
+	h_B \frac{1}{\sqrt{2}} \left( \cos \frac{\alpha}{2} - \sin \frac{\alpha}{2} \right) \le l \sin \alpha.
 \end{equation}
 
 Так как $\alpha < \frac{\pi}{2}$, то обе части неравенства положительные, поэтому возведем их в квадрат, и после преобразований получим
 \begin{equation}\label{eqn:text_1_envelope_find_alpha3}
-	1 - \sin \alpha \le 2 \left( \frac{l}{h_B} \right)^2 \sin^2 \alpha
+	1 - \sin \alpha \le 2 \left( \frac{l}{h_B} \right)^2 \sin^2 \alpha.
 \end{equation}
 
 Введя обозначение $p = 2 \left( \frac{l}{h_B} \right)^2$ и решая квадратное неравенство \eqref{eqn:text_1_envelope_find_alpha3} относительно $\sin \alpha$, получим условие $\alpha \ge \arcsin \frac{\sqrt{4p + 1} - 1}{2p}$, что в совокупности с условием $\alpha \le \arccos \frac{h_A}{l}$ приводит к \eqref{eqn:text_1_envelope_alpha1_cavern2}.
@@ -1315,7 +1322,7 @@ $\blacksquare$\\
 \centering
 \includegraphics[width=0.9\textwidth]{fig/2dr_peak_methods.pdf}
 \singlespacing
-\captionstyle{center}\caption{Сглаживание пика при методах прямоугольников (слева), трапеций (в центре), окрестностей (справа).}
+\captionstyle{center}\caption{Сглаживание пика при методах прямоугольников (слева), трапеций (в центре), окрестностей (справа)}
 \label{fig:text_1_remesh_2d_peak_methods}
 \end{figure}
 
@@ -1323,7 +1330,7 @@ $\blacksquare$\\
 \centering
 \includegraphics[width=1.0\textwidth]{fig/2dr_peak_methods_chart.png}
 \singlespacing
-\captionstyle{center}\caption{Сравнение сглаживания острого пика для методов прямоугольников, трапеций и окрестностей.}
+\captionstyle{center}\caption{Сравнение сглаживания острого пика для методов прямоугольников, трапеций и окрестностей}
 \label{fig:text_1_remesh_2d_peak_methods_chart}
 \end{figure}
 
@@ -1354,7 +1361,7 @@ $\blacksquare$\\
 \centering
 \includegraphics[width=0.9\textwidth]{fig/2dr_cavern_methods.pdf}
 \singlespacing
-\captionstyle{center}\caption{Сглаживание впадины при методах прямоугольников (слева), трапеций (в центре), окрестностей (справа).}
+\captionstyle{center}\caption{Сглаживание впадины при методах прямоугольников (слева), трапеций (в центре), окрестностей (справа)}
 \label{fig:text_1_remesh_2d_cavern_methods}
 \end{figure}
 
@@ -1362,7 +1369,7 @@ $\blacksquare$\\
 \centering
 \includegraphics[width=1.0\textwidth]{fig/2dr_cavern_methods_chart.png}
 \singlespacing
-\captionstyle{center}\caption{Сравнение сглаживания впадины для методов прямоугольников, трапеций и окрестностей.}
+\captionstyle{center}\caption{Сравнение сглаживания впадины для методов прямоугольников, трапеций и окрестностей}
 \label{fig:text_1_remesh_2d_cavern_methods_chart}
 \end{figure}
 
@@ -1391,30 +1398,18 @@ $\blacksquare$\\
 
 %---------------------------------------------------------------------------------------------------
 
-\subsection{TODO}
-
-В главе исследуются вопросы пересечения расчетных сеток: самопересечение поверхностной неструктурированной сетки и пересечение поверхностной неструктурированной сетки с объемной декартовой сеткой.
+% Устранение самопересечений
+\subsection{Удаление самопересечений поверхностной сетки}\label{sec:result_DInt}
 
 Во время эволюции поверхностной сетки применение сглаживаний может отложить возникновение самопересечений, но полностью их исключить нельзя (см. рис.~\ref{fig:int_critical_defect}), поэтому возникает необходимость обработки этого глобального дефекта для поддержания сетки в корректном состоянии описания замкнутой двусторонней поверхности.
-Рассматриваются существующие методы удаления самопересечений поверхностной неструктурированной сетки.
-Предлагается метод удаления самопересечений поверхностной неструктурированной сетки с помощью дробления ячеек по всем точкам и отрезкам пересечения с другими ячейками, выполняемого в процессе обхода внешней поверхности, после чего все необойденные ячейки классифицируются как лишние и впоследствии удаляются.
-Рассматривается применение метода удаления самопересечений для простых сеток и в общем случае, в котором вычисления по поиску точек и отрезков пересечения выполняются в рациональных координатах.
 
 \begin{figure}[ht]
 \centering
 \includegraphics[width=0.5\textwidth]{fig/int_critical_defect.png}
 \singlespacing
-\captionstyle{center}\caption{Возникновение самопересечения при перестроении сетки.}
+\captionstyle{center}\caption{Возникновение самопересечения при перестроении сетки}
 \label{fig:int_critical_defect}
 \end{figure}
-
-Другой затрагиваемый в главе вопрос связан с проведением расчетов в областях, для которых поверхностная сетка является границей.
-Так как геометрия поверхностной сетки может быть сложной и эволюционирующей, то поддержка согласованной объемной сетки является слишком ресурсозатратной.
-Целесообразным видится выполнение расчетов на расчетной сетке с фиксированной геометрией и сопряжение ее с рассматриваемой поверхностной сеткой с помощью метода погруженной границы.
-Для реализации этого рассматривается задача определения пересечения поверхностной неструктурированной сетки и объемной декартовой сетки.
-
-% Устранение самопересечений
-\subsection{Удаление самопересечений поверхностной сетки}\label{sec:result_DInt}
 
 Методы сглаживания поверхностной сетки, рассмотренные в разделе~\ref{sec:tong_method}, пригодны для устранения локальных дефектов, тогда как для удаления самопересечений необходимы принципиально другие подходы \cite{Freylekhman2022GeoIntersect}.
 Удаление самопересечений будем рассматривать для трехмерной замкнутой поверхностной неструктурированной сетки с треугольными ячейками, определенной в разделе~\ref{sec:surf_mesh}, для такой сетки заданы направления внешних нормалей ячеек, эта сетка разделяет пространство на внутреннюю и внешнюю области.
@@ -1467,7 +1462,7 @@ $\blacksquare$\\
 \includegraphics[width=0.35\textwidth]{fig/int_tri_cut.pdf}
 \end{tabular}
 \singlespacing
-\captionstyle{center}\caption{Разбиение ячейки на более мелкие треугольники.}
+\captionstyle{center}\caption{Разбиение ячейки на более мелкие треугольники}
 \label{fig:text_1_int_cut}
 \end{figure}
 
@@ -1499,7 +1494,7 @@ $\blacksquare$\\
 \includegraphics[width=0.3\textwidth]{fig/int_split_triangle_3_small.png}
 \end{tabular}
 \singlespacing
-\captionstyle{center}\caption{Разбиение ячейки на более мелкие \\ по множеству фиксированных отрезков.}
+\captionstyle{center}\caption{Разбиение ячейки на более мелкие \\ по множеству фиксированных отрезков}
 \label{fig:int_cell_cut_by_segements}
 \end{figure}
 
@@ -1523,7 +1518,7 @@ $\blacksquare$\\
 \includegraphics[width=0.22\textwidth]{fig/int_triangulate_4_2.png}
 \end{tabular}
 \singlespacing
-\captionstyle{center}\caption{Разбиение ячейки на более мелкие по множеству фиксированных отрезков и точек.}
+\captionstyle{center}\caption{Разбиение ячейки на более мелкие по множеству фиксированных отрезков и точек}
 \label{fig:int_cell_cut_by_segements_and_points}
 \end{figure}
 
@@ -1538,7 +1533,7 @@ $\blacksquare$\\
 \centering
 \includegraphics[width=0.3\textwidth]{fig/int_reduce_edge.pdf}
 \singlespacing
-\captionstyle{center}\caption{Удаление короткого ребра.}\label{fig:text_1_int_reduce_edge}
+\captionstyle{center}\caption{Удаление короткого ребра}\label{fig:text_1_int_reduce_edge}
 \end{figure}
 
 Вторая операция, которая необходима для адаптации сетки, связана с огрублением.
@@ -1565,9 +1560,9 @@ $\blacksquare$\\
 \begin{equation}\label{eqn:text_1_geo_prim_parallelepiped}
 	\left\{
 		\begin{aligned}
-			& x_l \le x \le x_h \\
-			& y_l \le y \le y_h \\
-			& z_l \le z \le z_h
+			& x_l \le x \le x_h, \\
+			& y_l \le y \le y_h, \\
+			& z_l \le z \le z_h.
 		\end{aligned}
 	\right.
 \end{equation}
@@ -1598,7 +1593,7 @@ $\blacksquare$\\
 \centering
 \includegraphics[width=0.65\textwidth]{fig/int_containers.pdf}
 \singlespacing
-\captionstyle{center}\caption{Потенциальное пересечение треугольников в двумерном варианте.}\label{fig:text_1_int_containers}
+\captionstyle{center}\caption{Потенциальное пересечение треугольников в двумерном варианте}\label{fig:text_1_int_containers}
 \end{figure}
 
 В отличие от анализа пары треугольников на пересечение, проверка на пересечение двух прямоугольных параллелепипедов со сторонами, параллельными координатным осям, является простой операцией.
@@ -1617,7 +1612,7 @@ $\blacksquare$\\
 \centering
 \includegraphics[width=0.75\textwidth]{fig/int_box.pdf}
 \singlespacing
-\captionstyle{center}\caption{Схема построения BVH-дерева.}\label{fig:text_1_int_box_tree}
+\captionstyle{center}\caption{Схема построения BVH-дерева}\label{fig:text_1_int_box_tree}
 \end{figure}
 
 В частности на рис.~\ref{fig:text_1_int_box_tree} продемонстрировано разбиение исходного контейнера по схеме $[M] \rightarrow \{[U], [D]\} \rightarrow \{\{[UL], [UR]\}, \{[DL], [DR]\}\}$.
@@ -1655,9 +1650,9 @@ $\blacksquare$\\
 \begin{equation}\label{eqn:text_1_geo_prim_tri_segm_int}
 	\left\{
 		\begin{aligned}
-			& x_A + (x_B - x_A) \beta + (x_C - x_A) \gamma = x_P + (x_Q - x_P) \alpha \\
-			& y_A + (y_B - y_A) \beta + (y_C - y_A) \gamma = y_P + (y_Q - y_P) \alpha \\
-			& z_A + (z_B - z_A) \beta + (z_C - z_A) \gamma = z_P + (z_Q - z_P) \alpha
+			& x_A + (x_B - x_A) \beta + (x_C - x_A) \gamma = x_P + (x_Q - x_P) \alpha, \\
+			& y_A + (y_B - y_A) \beta + (y_C - y_A) \gamma = y_P + (y_Q - y_P) \alpha, \\
+			& z_A + (z_B - z_A) \beta + (z_C - z_A) \gamma = z_P + (z_Q - z_P) \alpha.
 		\end{aligned}
 	\right.
 \end{equation}
@@ -1669,7 +1664,7 @@ $\blacksquare$\\
 \centering
 \includegraphics[width=0.55\textwidth]{fig/int_tri_tri.pdf}
 \singlespacing
-\captionstyle{center}\caption{Пересечение двух треугольников в пространстве.}
+\captionstyle{center}\caption{Пересечение двух треугольников в пространстве}
 \label{fig:text_1_geo_prim_tri_tri}
 \end{figure}
 
@@ -1683,7 +1678,7 @@ $\blacksquare$\\
 \centering
 \includegraphics[width=0.8\textwidth]{fig/int_primitives_intersection.pdf}
 \singlespacing
-\captionstyle{center}\caption{Пересечение геометрических объектов.}
+\captionstyle{center}\caption{Пересечение геометрических объектов}
 \label{fig:int_primitives_intersection}
 \end{figure}
 
@@ -1709,7 +1704,7 @@ $\blacksquare$\\
 \centering
 \includegraphics[width=0.65\textwidth]{fig/int_faces_categories.pdf}
 \singlespacing
-\captionstyle{center}\caption{Сетка до самопересечения (слева), категории ячеек при самопересечении сетки (справа).}\label{fig:text_1_int_faces_categories}
+\captionstyle{center}\caption{Сетка до самопересечения (слева), категории ячеек при самопересечении сетки (справа)}\label{fig:text_1_int_faces_categories}
 \end{figure}
 
 \begin{definition}
@@ -1740,7 +1735,7 @@ $\blacksquare$\\
 \includegraphics[width=0.25\textwidth]{fig/int_after_cut.png}
 \end{tabular}
 \singlespacing
-\captionstyle{center}\caption{Разбиение треугольника по точкам пересечения.}
+\captionstyle{center}\caption{Разбиение треугольника по точкам пересечения}
 \label{fig:text_1_int_tri_cut}
 \end{figure}
 
@@ -1748,7 +1743,7 @@ $\blacksquare$\\
 \centering
 \includegraphics[width=0.5\textwidth]{fig/int_walk_faces_with_cut.pdf}
 \singlespacing
-\caption{Обход внешней поверхности сетки с дроблением. Начало обхода со статической ячейки (сверху), дробление ячеек пересечения (в центре), удаление скрытых ячеек (внизу).}
+\caption{Обход внешней поверхности сетки с дробление: начало обхода со статической ячейки (сверху), дробление ячеек пересечения (в центре), удаление скрытых ячеек (внизу)}
 \label{fig:int_walk_faces_with_cut}
 \end{figure}
 
@@ -1770,7 +1765,7 @@ $\blacksquare$\\
 \includegraphics[width=0.3\textwidth]{fig/int_walk_not_simple.pdf}
 \end{tabular}
 \singlespacing
-\caption{Обход внешней поверхности при устранении самопересечений: простая сетка (слева), схема обхода (в центре), общий случай (справа).}
+\caption{Обход внешней поверхности при устранении самопересечений: простая сетка (слева), схема обхода (в центре), общий случай (справа)}
 \label{fig:int_walk}
 \end{figure}
 
@@ -1815,7 +1810,7 @@ $\blacksquare$\\
 \includegraphics[width=0.45\textwidth]{fig/int_self_intersection_off_2.png}
 \end{tabular}
 \singlespacing
-\captionstyle{center}\caption{Демонстрация удаления самопересечений.}
+\captionstyle{center}\caption{Демонстрация удаления самопересечений}
 \label{fig:text_1_int_selfintoff2}
 \end{figure}
 
@@ -1865,46 +1860,48 @@ $\blacksquare$\\
 \centering
 \includegraphics[width=1.0\textwidth]{fig/int_test.pdf}
 \singlespacing
-\caption{Демонстрация удаления самопересечений тестовых сеток \texttt{wing1}, \texttt{wing2}, \texttt{wing3}, \texttt{cylinder}.}
+\caption{Демонстрация удаления самопересечений тестовых сеток \texttt{wing1}, \texttt{wing2}, \texttt{wing3}, \texttt{cylinder}}
 \label{fig:int_test}
 \end{figure}
 
 \begin{table}[h!]
 \centering
 \singlespacing
-\captionstyle{center}\caption{Статистика применения алгоритма удаления самопересечений сетки на тестовых примерах.}
+\captionstyle{center}\caption{Статистика применения алгоритма удаления самопересечений сетки на тестовых примерах}
 \bigskip
 \label{tbl:int_test}
 \begin{tabular}{ | c | c | c | c | c | c | c | }
   \hline 
-  тест                & элементы        & \makecell{$r_p$\\(\%)} & \makecell{$r_t$\\(\%)}  & $d$  & \makecell{$r_b$/$r_s$\\(\%)} & \makecell{новые \\ эл-ты (\%)} \\ \hline\hline
-  \texttt{wing1}      & 720/1440/720    &  4,06                  &  2,92                   & 4,14 & 96/62                        & 102/105/101     \\ \hline
-  \texttt{wing2}      & 720/1440/720    &  3,88                  &  2,08                   & 3,93 & 99/27                        & 101/104/99      \\ \hline
-  \texttt{wing2${}^{*}$}      & 720/1440/720    &  4,04                  &  4,44                   & 4,94 & 96/20                        & 105/112/96      \\ \hline
-  \texttt{wing3}      & 720/1440/720    &  3,87                  &  0,56                   & 4,00 & 96/50                        & 100/101/97      \\ \hline
-  \texttt{cylinder}   & 720/1440/720    & 14,21                  &  9,72                   & 5,60 & 86/23                        & 113/129/90      \\ \hline\hline
-  \texttt{dbl\_small} & 84/240/160      & 89,14                  & 23,75                   & 4,79 & 83/51                        & 120/175/122     \\ \hline
-  \texttt{dbl\_mid}   & 3844/11520/7680 &  1,91                  &  3,83                   & 4,24 & 81/50                        & 106/110/86      \\ \hline
-  \texttt{dbl\_big}   & 4996/14976/9982 &  6,21                  &  9,47                   & 5,15 & 67/50                        & 119/132/85      \\ \hline
-  \texttt{dbl\_large} & 100K/300K/200K  &  0,16                  &  3,00                   & 5,05 & 75/49                        & 106/110/80      \\ \hline
+  тест                   & элементы        & \makecell{$r_t$\\(\%)} & $d$  & \makecell{$r_b$\\(\%)} & \makecell{$r_c$\\(\%)} & \makecell{новые \\ эл-ты (\%)} \\ \hline\hline
+  \texttt{wing1}         & 720/1440/720    &  2,92                  & 4,14 & 96                     & 100                    & 102/105/101     \\ \hline
+  \texttt{wing2}         & 720/1440/720    &  2,08                  & 3,93 & 99                     & 54                     & 101/104/99      \\ \hline
+  \texttt{wing2${}^{*}$} & 720/1440/720    &  4,44                  & 4,94 & 96                     & 40                     & 105/112/96      \\ \hline
+  \texttt{wing3}         & 720/1440/720    &  0,56                  & 4,00 & 96                     & 100                    & 100/101/97      \\ \hline
+  \texttt{cylinder}      & 720/1440/720    &  9,72                  & 5,60 & 86                     & 46                     & 113/129/90      \\ \hline\hline
+  \texttt{dbl\_small}    & 84/240/160      & 23,75                  & 4,79 & 83                     & 100                    & 120/175/122     \\ \hline
+  \texttt{dbl\_mid}      & 3844/11520/7680 &  3,83                  & 4,24 & 81                     & 100                    & 106/110/86      \\ \hline
+  \texttt{dbl\_big}      & 4996/14976/9982 &  9,47                  & 5,15 & 67                     & 100                    & 119/132/85      \\ \hline
+  \texttt{dbl\_large}    & 100K/300K/200K  &  3,00                  & 5,05 & 75                     & 98                     & 106/110/80      \\ \hline
 \end{tabular}
 \end{table}
 
 В таблице~\ref{tbl:int_test} приведена статистика применения алгоритма удаления самопересечений сетки с помощью обхода внешней поверхности на тестовых примерах (демонстрация результатов удаления самопересечений приведена на рис.~\ref{fig:int_test}).
 Таблица разделена на две части, в первой части приведены данные работы алгоритма на псевдотрехмерных профилях, во второй части -- на произвольных замкнутых поверхностных сетках.
 В столбце <<тест>> приведено название тестовой сетки (для сетки \texttt{wing2} было рассмотрено два варианта развития самопересечений), в столбце <<элементы>> -- количество узлов, ребер и ячеек сетки.
+Приведенные в таблице показатели являются характеристиками тестов и иллюстрируют долю ячеек, для которых можно не выполнять их обработку ввиду нахождения этих ячеек ниже внешней поверхности сетки.
 
-Значение $r_p$ представляет собой процентную долю количества пар потенциально конфликтующих ячеек от общего количетва пар ячеек сетки $\frac{n(n-1)}{2}$.
 Значение $r_t$ представляет собой процентную долю количества ячеек, которые конфликтуют с другими ячейками сетки, то есть которые на самом деле имеют пересечения с другими ячейками.
 
 В столбце $d$ приведены данные по средней степени дробления конфликтующих треугольников, это значение соответствуют среднему значению количества новых ячеек, получающихся при триангуляции одной ячейки исходной сетки.
 Значение $d$ является важной характеристикой, отражающей сложность возникающих пересечений, значение 4 соответствует наиболее простому пересечению ячеек, характерному для случая простой сетки (см. рис.~\ref{fig:text_1_int_tri_cut}).
 Низкое значение показателя $d$ оправдывает использование жадного алгоритма триангуляции ячеек, имеющего квадратичную сложность от количества точек разбиения, так как в большинстве случаев триангуляция представляет собой простое разбиение ячейки по отрезку.
 
-Значения $r_b$ и $r_s$ соответствуют процентным долям количества нераздробленных ячеек (больших ячеек, big) и количества получающихся в результате дробления ячеек (малых ячеек, small), которые обрабатываются в результате обхода внешней поверхности; чем ниже это значение, тем больше ячеек не требуется обрабатывать по причине нахождения их в скрытой области.
-Чем ниже значение показателя $r_s$, тем для меньшего количества конфликтующих ячеек требуется выполнять триангуляцию, так как получившиеся в результате триангуляции малые ячейки все равно будут находиться в скрытой области и не войдут в итоговую поверхностную сетку.
+Значение $r_b$ представляет собой процентную долю ячеек, не конфликтующих с другими ячейками (ячейки, которые не нужно дробить, или большие ячейки, big), которые расположены на внешней поверхности сетки и должны быть обработаны в процессе обхода.
+
+Значение $r_c$ представляет собой процентную долю ячеек, конфликтующих с другими ячейками (ячейки, которые нужно дробить, conflict), которые расположены на внешней поверхностнсти и должны быть раздроблены в процессе обхода (чем ниже значение показателя $r_c$, тем для меньшего количества конфликтующих ячеек требуется выполнять триангуляцию, экономя таким образом вычислительные ресурсы).
 
 В столбце <<новые эл-ты>> приведено количество вершин, ребер и ячеек результирующей сетки в процентном выражении относительно количества соответствующих элементов исходной сетки.
+Для большинства тестов можно наблюдать существенное увеличение количества узлов в сетке, что говорить о необхдимости ее огрубления после удаления самопересечений.
 
 %---------------------------------------------------------------------------------------------------
 
@@ -1931,7 +1928,7 @@ $\blacksquare$\\
 \centering
 \includegraphics[width=0.7\textwidth]{fig/int_tri_block_intersect.pdf}
 \singlespacing
-\captionstyle{center}\caption{Пересечение прямоугольного параллелепипеда и треугольника.}
+\captionstyle{center}\caption{Пересечение прямоугольного параллелепипеда и треугольника}
 \label{fig:text_1_geo_prim_tri_block_intersect}
 \end{figure}
 
@@ -1939,12 +1936,12 @@ $\blacksquare$\\
 \begin{equation}\label{eqn:text_1_geo_prim_1}
 	\left\{
 		\begin{aligned}
-			& x_l \le x_A + \beta (x_B - x_A) + \gamma (x_C - x_A) \le x_h \\
-			& y_l \le y_A + \beta (y_B - y_A) + \gamma (y_C - y_A) \le y_h \\
-			& z_l \le z_A + \beta (z_B - z_A) + \gamma (z_C - z_A) \le z_h \\
-			& \beta \ge 0 \\
-			& \gamma \ge 0 \\
-			& \beta + \gamma \le 1
+			& x_l \le x_A + \beta (x_B - x_A) + \gamma (x_C - x_A) \le x_h, \\
+			& y_l \le y_A + \beta (y_B - y_A) + \gamma (y_C - y_A) \le y_h, \\
+			& z_l \le z_A + \beta (z_B - z_A) + \gamma (z_C - z_A) \le z_h, \\
+			& \beta \ge 0, \\
+			& \gamma \ge 0, \\
+			& \beta + \gamma \le 1.
 		\end{aligned}
 	\right.
 \end{equation}
@@ -1954,15 +1951,15 @@ Cистема \eqref{eqn:text_1_geo_prim_1} может быть решена м�
 \begin{equation}\label{eqn:text_1_geo_prim_2}
 	\left\{
 		\begin{aligned}
-			& (x_B - x_A) \beta + (x_C - x_A) \gamma + (x_A - x_h) \le 0 \\
-			& (x_A - x_B) \beta + (x_A - x_C) \gamma + (x_l - x_A) \le 0 \\
-			& (y_B - y_A) \beta + (y_C - y_A) \gamma + (y_A - y_h) \le 0 \\
-			& (y_A - y_B) \beta + (y_A - y_C) \gamma + (y_l - y_A) \le 0 \\
-			& (z_B - z_A) \beta + (z_C - z_A) \gamma + (z_A - z_h) \le 0 \\
-			& (z_A - z_B) \beta + (z_A - z_C) \gamma + (z_l - z_A) \le 0 \\
-			& -1 \cdot \beta + 0 \cdot \gamma \le 0 \\
-			& 0 \cdot \beta + (-1) \cdot \gamma \le 0 \\
-			& \beta + \gamma + (-1) \le 0
+			& (x_B - x_A) \beta + (x_C - x_A) \gamma + (x_A - x_h) \le 0, \\
+			& (x_A - x_B) \beta + (x_A - x_C) \gamma + (x_l - x_A) \le 0, \\
+			& (y_B - y_A) \beta + (y_C - y_A) \gamma + (y_A - y_h) \le 0, \\
+			& (y_A - y_B) \beta + (y_A - y_C) \gamma + (y_l - y_A) \le 0, \\
+			& (z_B - z_A) \beta + (z_C - z_A) \gamma + (z_A - z_h) \le 0, \\
+			& (z_A - z_B) \beta + (z_A - z_C) \gamma + (z_l - z_A) \le 0, \\
+			& -1 \cdot \beta + 0 \cdot \gamma \le 0, \\
+			& 0 \cdot \beta + (-1) \cdot \gamma \le 0, \\
+			& \beta + \gamma + (-1) \le 0.
 		\end{aligned}
 	\right.
 \end{equation}
@@ -1972,8 +1969,8 @@ Cистема неравенств \eqref{eqn:text_1_geo_prim_2} являетс�
 Составляется новая система неравенств, в которую войдут все неравенства системы \eqref{eqn:text_1_geo_prim_2} вида $k_{\gamma} \gamma + k \le 0$, а каждая пара неравенств
 \begin{equation}
 	\begin{aligned}
-		k_{\beta}^1 \beta + k_{\gamma}^1 \gamma + k^1 \le 0 \\
-		k_{\beta}^2 \beta + k_{\gamma}^2 \gamma + k^2 \le 0
+		k_{\beta}^1 \beta + k_{\gamma}^1 \gamma + k^1 \le 0, \\
+		k_{\beta}^2 \beta + k_{\gamma}^2 \gamma + k^2 \le 0.
 	\end{aligned}
 \end{equation}
 
@@ -1994,9 +1991,9 @@ Cистема неравенств \eqref{eqn:text_1_geo_prim_2} являетс�
 Таким образом, объемная сетка представлена трехмерным массивом ячеек, координаты которых $(x_l, x_h, y_l, y_h, z_l, z_h)$ могут быть вычислены по индексам $(i, j, k)$ в этом трехмерном массиве:
 \begin{equation}
 	\begin{aligned}
-		& x_l(i) = X_l + i s_x, & x_h(i) = X_l + (i + 1) s_x \\
-		& y_l(j) = Y_l + j s_y, & y_h(j) = Y_l + (j + 1) s_y \\
-		& z_l(k) = Z_l + k s_z, & z_h(k) = Z_l + (k + 1) s_z		
+		& x_l(i) = X_l + i s_x, & x_h(i) = X_l + (i + 1) s_x, \\
+		& y_l(j) = Y_l + j s_y, & y_h(j) = Y_l + (j + 1) s_y, \\
+		& z_l(k) = Z_l + k s_z, & z_h(k) = Z_l + (k + 1) s_z.		
 	\end{aligned}
 \end{equation}
 
@@ -2007,8 +2004,8 @@ Cистема неравенств \eqref{eqn:text_1_geo_prim_2} являетс�
 \begin{equation}\label{eqn:text_4_mesh_intersect_eq2}
 	\left\{
 		\begin{aligned}
-			x_l(i) \le \tilde{x}_h \\
-			x_h(i) \ge \tilde{x}_l
+			x_l(i) \le \tilde{x}_h, \\
+			x_h(i) \ge \tilde{x}_l.
 		\end{aligned}
 	\right.
 \end{equation}
@@ -2017,9 +2014,9 @@ Cистема неравенств \eqref{eqn:text_1_geo_prim_2} являетс�
 \begin{equation}\label{eqn:text_4_mesh_intersect_diap}
 	\left\{
 		\begin{aligned}
-			\frac{\tilde{x}_l - X_l}{s_x} - 1 \le i \le \frac{\tilde{x}_h - X_l}{s_x} \\
-			\frac{\tilde{y}_l - Y_l}{s_y} - 1 \le j \le \frac{\tilde{y}_h - Y_l}{s_y} \\
-			\frac{\tilde{z}_l - Z_l}{s_z} - 1 \le k \le \frac{\tilde{z}_h - Z_l}{s_z}
+			\frac{\tilde{x}_l - X_l}{s_x} - 1 \le i \le \frac{\tilde{x}_h - X_l}{s_x}, \\
+			\frac{\tilde{y}_l - Y_l}{s_y} - 1 \le j \le \frac{\tilde{y}_h - Y_l}{s_y}, \\
+			\frac{\tilde{z}_l - Z_l}{s_z} - 1 \le k \le \frac{\tilde{z}_h - Z_l}{s_z}.
 		\end{aligned}
 	\right.
 \end{equation}
@@ -2059,7 +2056,7 @@ Cистема неравенств \eqref{eqn:text_1_geo_prim_2} являетс�
 		1 & x_1 & y_1 & z_1 \\
 		1 & x_2 & y_2 & z_2 \\
 		1 & x_3 & y_3 & z_3
-	\end{bmatrix}
+	\end{bmatrix},
 \end{equation}
 откуда можно найти коэффициенты $a$ по формуле $a = B_{<0123>}^{-1}\phi_{<0123>}$.
 
@@ -2082,7 +2079,7 @@ Cистема неравенств \eqref{eqn:text_1_geo_prim_2} являетс�
 		1 & x_1 & y_1 & z_1 \\
 		1 & x_2 & y_2 & z_2 \\
 		1 & x_3 & y_3 & z_3
-	\end{bmatrix}
+	\end{bmatrix},
 \end{equation}
 откуда получим выражение для коэффициентов $a = B_{<0'123>}^{-1}\phi_{<0'123>}$.
 
@@ -2092,9 +2089,9 @@ Cистема неравенств \eqref{eqn:text_1_geo_prim_2} являетс�
 Пусть известны ее значения в трех точках:
 \begin{equation}
 	\begin{aligned}
-		\overline{v}(x_1, y_1, z_1) = \overline{v}_1 = [v_{1,x}, v_{1,y}, v_{1,z}] \\
-		\overline{v}(x_2, y_2, z_2) = \overline{v}_2 = [v_{2,x}, v_{2,y}, v_{2,z}] \\
-		\overline{v}(x_3, y_3, z_3) = \overline{v}_3 = [v_{3,x}, v_{3,y}, v_{3,z}]
+		\overline{v}(x_1, y_1, z_1) = \overline{v}_1 = [v_{1,x}, v_{1,y}, v_{1,z}], \\
+		\overline{v}(x_2, y_2, z_2) = \overline{v}_2 = [v_{2,x}, v_{2,y}, v_{2,z}], \\
+		\overline{v}(x_3, y_3, z_3) = \overline{v}_3 = [v_{3,x}, v_{3,y}, v_{3,z}].
 	\end{aligned}
 \end{equation}
 
@@ -2105,18 +2102,19 @@ Cистема неравенств \eqref{eqn:text_1_geo_prim_2} являетс�
 При этом под направлением $\overline{e}_0$ будем подразумевать некоторую нормаль к поверхности обтекаемого тела, для которого выполняется расчет.
 Тогда логично называть составляющие вектора $\overline{v}_0^n$ и $\overline{v}_0^{\tau}$ нормальной и тангенциальной составляющими вектора $\overline{v}_0$ соответственно.
 Сначала запишем условие равенства нулю нормальной составляющей вектора $\overline{v}_0$, выражающееся в равенстве нулю скалярного произведения $(\overline{v}_0, \overline{e}_0)$. 
+
 Распишем скалярное произведение $(\overline{v}_0, \overline{e}_0)$ покомпонентно:
 \begin{equation}
-	v_{0,x}e_{0,x} + v_{0,y}e_{0,y} + v_{0,z}e_{0,z} = 0
+	v_{0,x}e_{0,x} + v_{0,y}e_{0,y} + v_{0,z}e_{0,z} = 0.
 \end{equation}
 
 Значения $v_{0,x}$, $v_{0,y}$, $v_{0,z}$ неизвестны, выразим их с помощью линейной интерполяции скалярной величины через точки $P_1 = (x_1, y_1, z_1)$, $P_2 = (x_2, y_2, z_2)$, $P_3 = (x_3, y_3, z_3)$, $P_G = (x_G, y_G, z_G)$:
 \begin{equation}
 	\left\{
 		\begin{aligned}
-			v_{0,x} = [1, x_0, y_0, z_0] B_{<G123>}^{-1} v_{<G123>,x} \\
-			v_{0,y} = [1, x_0, y_0, z_0] B_{<G123>}^{-1} v_{<G123>,y} \\
-			v_{0,z} = [1, x_0, y_0, z_0] B_{<G123>}^{-1} v_{<G123>,z}
+			v_{0,x} = [1, x_0, y_0, z_0] B_{<G123>}^{-1} v_{<G123>,x}, \\
+			v_{0,y} = [1, x_0, y_0, z_0] B_{<G123>}^{-1} v_{<G123>,y}, \\
+			v_{0,z} = [1, x_0, y_0, z_0] B_{<G123>}^{-1} v_{<G123>,z}.
 		\end{aligned}
 	\right.
 \end{equation}
@@ -2143,7 +2141,7 @@ Cистема неравенств \eqref{eqn:text_1_geo_prim_2} являетс�
 			v_{2,z} \\
 			v_{3,z}
 		\end{bmatrix} e_{0,z}
-	\right) = 0
+	\right) = 0.
 \end{equation}
 
 %Введем обозначения $[d_G, d_1, d_2, d_3] = [1, x_0, y_0, z_0] B_{<G123>}^{-1}$, тогда уравнение может быть переписано в виде
@@ -2181,21 +2179,21 @@ Cистема неравенств \eqref{eqn:text_1_geo_prim_2} являетс�
 				-v_{1,x}e_{0,y} + v_{1,y}e_{0,x} \\
 				-v_{2,x}e_{0,y} + v_{2,y}e_{0,x} \\
 				-v_{3,x}e_{0,y} + v_{3,y}e_{0,x}
-			\end{bmatrix} \\
+			\end{bmatrix}, \\
 			-v_{G,x}e_{0,z} + v_{G,z}e_{0,x} = [1,x_G,y_G,z_G] B_{<0'123>}^{-1}
 			\begin{bmatrix}
 				0 \\
 				-v_{1,x}e_{0,z} + v_{1,z}e_{0,x} \\
 				-v_{2,x}e_{0,z} + v_{2,z}e_{0,x} \\
 				-v_{3,x}e_{0,z} + v_{3,z}e_{0,x}
-			\end{bmatrix} \\
+			\end{bmatrix}, \\
 			-v_{G,y}e_{0,z} + v_{G,z}e_{0,y} = [1,x_G,y_G,z_G] B_{<0'123>}^{-1}
 			\begin{bmatrix}
 				0 \\
 				-v_{1,y}e_{0,z} + v_{1,z}e_{0,y} \\
 				-v_{2,y}e_{0,z} + v_{2,z}e_{0,y} \\
 				-v_{3,y}e_{0,z} + v_{3,z}e_{0,y}
-			\end{bmatrix}
+			\end{bmatrix}.
 		\end{aligned}
 	\right.
 \end{equation}
@@ -2221,7 +2219,7 @@ Cистема неравенств \eqref{eqn:text_1_geo_prim_2} являетс�
 		T_{xy} \\
 		T_{xz} \\
 		T_{yz}
-	\end{bmatrix}			
+	\end{bmatrix}.
 \end{equation}
 
 Система \eqref{eqn:text_1_ibm_sys4} является переопределенной, и в качестве решения для $\overline{v}_G$ может быть взято его псевдорешение.
@@ -2235,7 +2233,7 @@ Cистема неравенств \eqref{eqn:text_1_geo_prim_2} являетс�
 \centering
 \includegraphics[width=0.4\textwidth]{fig/int_cells_classification.pdf}
 \singlespacing
-\captionstyle{center}\caption{Классификация ячеек.}
+\captionstyle{center}\caption{Классификация ячеек}
 \label{fig:text_1_immersed_boundary_method_class}
 \end{figure}
 
@@ -2243,7 +2241,7 @@ Cистема неравенств \eqref{eqn:text_1_geo_prim_2} являетс�
 \centering
 \includegraphics[width=0.6\textwidth]{fig/int_contour.png}
 \singlespacing
-\captionstyle{center}\caption{Иллюстрация пересечения поверхностной сетки и объемных сеток с разным количеством ячеек. На рисунках цветами обозначены только граничные и фиктивные ячейки объемной сетки (граничные -- зеленые, фиктивные -- бежевые). а) Исходная геометрия поверхностной сетки. б) Размер $10 \times 10 \times 10$. в) Размер $25 \times 25 \times 25$. г) Размер $50 \times 50 \times 50$. д) Размер $100 \times 100 \times 100$. е) Размер $150 \times 150 \times 150$.}
+\captionstyle{center}\caption{Иллюстрация пересечения поверхностной сетки и объемных сеток с разным количеством ячеек, на рисунках цветами обозначены только граничные и фиктивные ячейки объемной сетки (граничные -- зеленые, фиктивные -- бежевые): а) исходная геометрия поверхностной сетки, б) размер $10 \times 10 \times 10$, в) размер $25 \times 25 \times 25$, г) размер $50 \times 50 \times 50$, д) размер $100 \times 100 \times 100$, е) размер $150 \times 150 \times 150$}
 \label{fig:text_1_mesh_intersect_contour}
 \end{figure}
 
@@ -2253,7 +2251,7 @@ Cистема неравенств \eqref{eqn:text_1_geo_prim_2} являетс�
 
 Рассматривается система уравнений Эйлера \cite{Kulikovsky2001Gas}
 \begin{equation}\label{eqn:text_1_gas_system}
-	\frac{\partial}{\partial t} U + \frac{\partial}{\partial x} F + \frac{\partial}{\partial y} G + \frac{\partial}{\partial z} H = 0 \\
+	\frac{\partial}{\partial t} U + \frac{\partial}{\partial x} F + \frac{\partial}{\partial y} G + \frac{\partial}{\partial z} H = 0, \\
 \end{equation}
 
 \begin{equation}
@@ -2284,23 +2282,23 @@ H = \begin{pmatrix}
 	\rho v w \\
 	\rho w^2 + p \\
 	w (E + p)
-\end{pmatrix}
+\end{pmatrix},
 \end{equation}
 
 \begin{equation}
-	E = \rho \left( \frac{V^2}{2} + e \right), \ V^2 + u^2 + v^2 + w^2, \ e(p, \rho) = \frac{p}{\rho (\gamma - 1)}
+	E = \rho \left( \frac{V^2}{2} + e \right), \ V^2 + u^2 + v^2 + w^2, \ e(p, \rho) = \frac{p}{\rho (\gamma - 1)}.
 \end{equation}
 
 В системе уравнений \eqref{eqn:text_1_gas_system} $U$ -- вектор консервативных переменных, $\rho$ -- давление, $u$, $v$, $w$ -- составляющие вектора скорости вдоль декартовых координат, $p$ -- давление, $e$ -- внутренняя энергия, $E$ -- полная энергия, $\gamma$ -- показатель адиабаты.
 
 Система уравнений \eqref{eqn:text_1_gas_system} решалась на декартовой расчетной сетке с кубическими ячейками с помощью метода конечных объемов путем вычисления потоков консервативных величин $F$ через грани ячейки, перпендикулярные направлению сетки $X$, вектора $G$ через грани ячейки, перпендикулярные направлению сетки $Y$, вектора $H$ через грани ячейки, перпендикулярные направлению сетки $Z$:
 \begin{equation}
-	U_i^{n + 1} = U_i^n - \frac{\Delta t}{\Delta h} \left( F_{i + \frac{1}{2}} - F_{i - \frac{1}{2}} + G_{j + \frac{1}{2}} - G_{j - \frac{1}{2}} + H_{k + \frac{1}{2}} - H_{k - \frac{1}{2}} \right)
+	U_i^{n + 1} = U_i^n - \frac{\Delta t}{\Delta h} \left( F_{i + \frac{1}{2}} - F_{i - \frac{1}{2}} + G_{j + \frac{1}{2}} - G_{j - \frac{1}{2}} + H_{k + \frac{1}{2}} - H_{k - \frac{1}{2}} \right),
 \end{equation}
 
 Потоки получаются следующим образом (на примере потока $F$):
 \begin{equation}\label{eqn:text_1_gas_F}
-	F_{i + \frac{1}{2}} = F_i^{+}(U_i^n) + F_i^{-}(U_{i + 1}^n)
+	F_{i + \frac{1}{2}} = F_i^{+}(U_i^n) + F_i^{-}(U_{i + 1}^n),
 \end{equation}
 
 \begin{equation}\label{eqn:text_1_gas_F2}
@@ -2311,11 +2309,11 @@ H = \begin{pmatrix}
 		v(\lambda_1^{\pm} + 2(\gamma - 1)\lambda_2^{\pm} + \lambda_5^{\pm}) \\
 		w(\lambda_1^{\pm} + 2(\gamma - 1)\lambda_2^{\pm} + \lambda_5^{\pm}) \\
 		(H - ua)\lambda_1^{\pm} + (\gamma - 1)V^2\lambda_2^{\pm} + (H + ua)\lambda_5^{\pm}
-	\end{pmatrix}
+	\end{pmatrix},
 \end{equation}
 
 \begin{equation}
-	\lambda_i^{\pm} = \frac{\lambda_i \pm |\lambda_i|}{2}, \ \lambda_1 = u - a, \ \lambda_2 = \lambda_3 = \lambda_4 = u, \ \lambda_5 = u + a, \ H = \frac{E + p}{\rho}
+	\lambda_i^{\pm} = \frac{\lambda_i \pm |\lambda_i|}{2}, \ \lambda_1 = u - a, \ \lambda_2 = \lambda_3 = \lambda_4 = u, \ \lambda_5 = u + a, \ H = \frac{E + p}{\rho}.
 \end{equation}
 
 \begin{enumerate}[noitemsep,topsep=0pt,parsep=0pt,partopsep=0pt]
@@ -2357,13 +2355,12 @@ H = \begin{pmatrix}
 \StatementCOkr
 
 \NewDInt \
-При разработке метода учтены основные особенности возникновения самопересечений: самопересечения могут состоять из произвольного набора ломаных (в том числе пересекающихся) и плоских объектов, сетка может содержать наложение отдельных элементов (узлов, ребер, ячеек), возникновение самопересечений нарушает свойство поверхностной сетки разделения пространства на внутреннюю и внешнюю области.
-Обход внешней поверхности избавляет от необходимости обрабатывать пересечения ячеек, входящих в скрытую область, что снижает количество обрабатываемых пар пересекающихся ячеек.
+При разработке метода учтены основные особенности возникновения самопересечений.
+Обход внешней поверхности избавляет от необходимости обрабатывать пересечения ячеек, входящих в скрытую область.
 Во время обхода внешней поверхности все ячейки, которые пересекаются с другими ячейками сетки, дробятся на более мелкие по всем объектам пересечения.
-Метод использует рациональные координаты для определения пересечения ячеек, а также для разбиения ячеек по точкам и отрезкам пересечения, что избавляет от проблемы точности вычислений.
+Метод использует рациональные координаты, что избавляет от проблемы точности вычислений.
 Для поиска пар потенциально пересекающихся ячеек используется классический подход с применением BVH-дерева\label{abbr:bvh-3}, что позволяет быстро находить пары потенциально пересекающихся ячеек.
 Основой метода удаления самопересечений являются алгоритмы определения пересечений геометрических примитивов, алгоритм триангуляции треугольника по множеству точек и отрезков, алгоритм обхода внешней поверхности.
-Метод в применении к псевдотрехмерным профилям реализован в программном комплексе <<Кристалл>> и апробирован при решении практической задачи по моделированию процесса ледообразования, в которой поверхностная сетка описывает внешнюю границу ледяного покрова обледеневающего тела.
 \StatementDInt
 
 \NewEIbm \
