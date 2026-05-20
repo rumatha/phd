@@ -114,7 +114,7 @@ AVX-512 GFNI\label{abbr:gfni-1} (Galois Field New Instructions) включает
 Будем рассматривать следующие операции: умножение матрицы размера $8 \times 8$ на вектор, перемножение двух матриц размера $8 \times 8$, нахождение обратной матрицы размера $8 \times 8$.
 
 \begin{singlespace}
-\begin{lstlisting}[caption={Невекторизованная версия умножения матрицы \\ размера $8 \times 8$ на вектор.},label={lst:text_4_small_matr_8x8_mul_vel_noopt}]
+\begin{lstlisting}[caption={Невекторизованная версия умножения матрицы \\ размера $8 \times 8$ на вектор},label={lst:text_4_small_matr_8x8_mul_vel_noopt}]
 void matvec8_orig(float* __restrict m,
                   float* __restrict v,
                   float* __restrict r)
@@ -144,7 +144,7 @@ void matvec8_orig(float* __restrict m,
 \centering
 \includegraphics[width=1.0\textwidth]{./fig/vec_matvec8.pdf}
 \singlespacing
-\captionstyle{center}\caption{Схема вычисления результата в операции \texttt{matvec8}.}
+\captionstyle{center}\caption{Схема вычисления результата в операции \texttt{matvec8}}
 \label{fig:text_4_small_matr_matvec8}
 \end{figure}
 
@@ -156,7 +156,7 @@ void matvec8_orig(float* __restrict m,
 \centering
 \includegraphics[width=1.00\textwidth]{./fig/vec_matmat8.pdf}
 \singlespacing
-\captionstyle{center}\caption{Схема вычисления результата в операции \texttt{matmat8}.}
+\captionstyle{center}\caption{Схема вычисления результата в операции \texttt{matmat8}}
 \label{fig:text_4_small_matr_matmat8}
 \end{figure}
 
@@ -173,7 +173,7 @@ void matvec8_orig(float* __restrict m,
 \centering
 \includegraphics[width=0.95\textwidth]{./fig/vec_horizontal_add.pdf}
 \singlespacing
-\captionstyle{center}\caption{Схема суммирования элементов вектора.}
+\captionstyle{center}\caption{Схема суммирования элементов вектора}
 \label{fig:text_4_small_matr_horizontal_add}
 \end{figure}
 
@@ -195,7 +195,7 @@ void matvec8_orig(float* __restrict m,
 \centering
 \includegraphics[width=0.95\textwidth]{./fig/vec_horizontal_add_operations_tree.pdf}
 \singlespacing
-\captionstyle{center}\caption{Схема суммирования элементов 16 векторов.}
+\captionstyle{center}\caption{Схема суммирования элементов 16 векторов}
 \label{fig:text_4_small_matr_operations_tree}
 \end{figure}
 
@@ -211,7 +211,7 @@ void matvec8_orig(float* __restrict m,
 Эти макросы приведены на листинге~\ref{lst:text_4_small_matr_swiz_macro}.
 
 \begin{singlespace}
-\begin{lstlisting}[caption={Определение макросов для реализации фаз суммирования элементов векторов.}, label={lst:text_4_small_matr_swiz_macro}]
+\begin{lstlisting}[caption={Определение макросов для реализации фаз суммирования элементов векторов}, label={lst:text_4_small_matr_swiz_macro}]
 #define SWIZ_2_ADD_2_BLEND_1(X, Y, SWIZ_TYPE, BLEND_MASK)\
     _mm512_mask_blend_ps(BLEND_MASK,\
         _mm512_add_ps(X, _mm512_swizzle_ps(X, SWIZ_TYPE)),\
@@ -240,7 +240,7 @@ void matvec8_orig(float* __restrict m,
 Перемножение матриц векторизуется аналогично, суммирование половинок регистров заканчивается на операции blend третьей фазы из рис.~\ref{fig:text_4_small_matr_horizontal_add}.
 
 \begin{singlespace}
-\begin{lstlisting}[caption={Векторизованная версия умножения матрицы \\ размера $8 \times 8$ на вектор.}, label={lst:text4_small_matr_matvec_opt}]
+\begin{lstlisting}[caption={Векторизованная версия умножения матрицы \\ размера $8 \times 8$ на вектор}, label={lst:text4_small_matr_matvec_opt}]
 void matvec8_opt(float* __restrict m, float* __restrict v,
                  float* __restrict r)
 {
@@ -263,7 +263,7 @@ void matvec8_opt(float* __restrict m, float* __restrict v,
 \end{singlespace}
 
 \begin{singlespace}
-\begin{lstlisting}[caption={Векторизованная версия вычисления обратной \\ матрицы размера $8 \times 8$.},label={lst:text_4_small_matr_invmat_opt}, label={lst:vec_invmat8_opt}]
+\begin{lstlisting}[caption={Векторизованная версия вычисления обратной \\ матрицы размера $8 \times 8$},label={lst:text_4_small_matr_invmat_opt}, label={lst:vec_invmat8_opt}]
 int invmat8_opt(float* __restrict m, float* __restrict r)
 {
   z0 = _mm512_setzero_ps();
@@ -340,7 +340,7 @@ int invmat8_opt(float* __restrict m, float* __restrict r)
 \centering
 \includegraphics[width=0.6\textwidth]{./fig/vec_small_matr_res.png}
 \singlespacing
-\captionstyle{center}\caption{Ускорение и эффективность векторизации операций над матрицами размера $8 \times 8$ и $16 \times 16$.}
+\captionstyle{center}\caption{Ускорение и эффективность векторизации операций над матрицами размера $8 \times 8$ и $16 \times 16$}
 \label{fig:text_4_small_matr_res}
 \end{figure}
 
@@ -361,7 +361,7 @@ int invmat8_opt(float* __restrict m, float* __restrict r)
 \centering
 \includegraphics[width=1.0\textwidth]{./fig/vec_spec_matrices.pdf}
 \singlespacing
-\captionstyle{center}\caption{Иллюстрация матриц размера $8 \times 8$, $7 \times 7$, $6 \times 6$, $5 \times 5$, представленных как подматрицы матрицы $8 \times 8$.}
+\captionstyle{center}\caption{Иллюстрация матриц размера $8 \times 8$, $7 \times 7$, $6 \times 6$, $5 \times 5$, представленных как подматрицы матрицы $8 \times 8$}
 \label{fig:text_4_spec_matr_matrices}
 \end{figure}
 
@@ -397,7 +397,7 @@ int invmat8_opt(float* __restrict m, float* __restrict r)
 \centering
 \includegraphics[width=1.00\textwidth]{./fig/vec_spec_matrices_fmadd.pdf}
 \singlespacing
-\captionstyle{center}\caption{Схема вычисления двух соседних строк результирующей матрицы путем последовательного сложения попарно перемноженных векторов.}
+\captionstyle{center}\caption{Схема вычисления двух соседних строк результирующей матрицы путем последовательного сложения попарно перемноженных векторов}
 \label{fig:text_4_spec_matr_fmadd}
 \end{figure}
 
@@ -418,7 +418,7 @@ int invmat8_opt(float* __restrict m, float* __restrict r)
 \begin{table}
 \centering
 \singlespacing
-\captionstyle{center}\caption{Статистика по количеству операций в невекторизованном и векторизованном вариантах функций перемножения матриц размера $8 \times 8$, $7 \times 7$, $6 \times 6$, $5 \times 5$.}
+\captionstyle{center}\caption{Статистика по количеству операций в невекторизованном и векторизованном вариантах функций перемножения матриц размера $8 \times 8$, $7 \times 7$, $6 \times 6$, $5 \times 5$}
 \bigskip
 \label{tbl:text_4_spec_matr_tabl}
 \begin{tabular}{ | c | c | c | }
@@ -438,7 +438,7 @@ int invmat8_opt(float* __restrict m, float* __restrict r)
 \centering
 \includegraphics[width=1.00\textwidth]{./fig/vec_spec_matrices_stat.png}
 \singlespacing
-\captionstyle{center}\caption{Количество операций в скалярных и векторных вариантах перемножения матриц разных размеров.}
+\captionstyle{center}\caption{Количество операций в скалярных и векторных вариантах перемножения матриц разных размеров}
 \label{fig:text_4_spec_matr_stat}
 \end{figure}
 
@@ -455,7 +455,7 @@ int invmat8_opt(float* __restrict m, float* __restrict r)
 \centering
 \includegraphics[width=0.6\textwidth]{./fig/vec_spec_matrices_res.png}
 \singlespacing
-\captionstyle{center}\caption{Ускорение и эффективность векторизации перемножения матриц с помощью подходов \texttt{OLD\_VECT}, \texttt{FULL\_UNROLL}, \texttt{NEW\_VECT}.}
+\captionstyle{center}\caption{Ускорение и эффективность векторизации перемножения матриц с помощью подходов \texttt{OLD\_VECT}, \texttt{FULL\_UNROLL}, \texttt{NEW\_VECT}}
 \label{fig:text_4_spec_matr_res}
 \end{figure}
 
@@ -487,7 +487,7 @@ int invmat8_opt(float* __restrict m, float* __restrict r)
 \centering
 \includegraphics[width=0.7\textwidth]{./fig/vec_block_BLOCK.pdf}
 \singlespacing
-\captionstyle{center}\caption{Скалярный блок block и аналогичный ему \\ векторный блок BLOCK.}
+\captionstyle{center}\caption{Скалярный блок block и аналогичный ему \\ векторный блок BLOCK}
 \label{fig:text_4_vec_flat_fun_FUN}
 \end{figure}
 
@@ -500,7 +500,7 @@ int invmat8_opt(float* __restrict m, float* __restrict r)
 В этом случае логику векторного блока \texttt{BLOCK} можно записать в виде, представленном на листинге~\ref{lst:text_4_vec_flat_FUN_sem}.
 
 \begin{singlespace}
-\begin{lstlisting}[caption={Логика векторного блока \texttt{BLOCK}.},label={lst:text_4_vec_flat_FUN_sem}]
+\begin{lstlisting}[caption={Логика векторного блока \texttt{BLOCK}},label={lst:text_4_vec_flat_FUN_sem}]
 // BLOCK
 for (int i = 0; i < w; ++i)
 {
@@ -525,7 +525,7 @@ for (int i = 0; i < w; ++i)
 Последним требованием будем считать отсутствие других межитерационных зависимостей внутри цикла.
 Пример цикла с межитерационными зависимостями (обращение к глобальной переменной $s$), можно увидеть на листинге~\ref{lst:text_4_vec_not_flat}.
 
-\begin{lstlisting}[caption={Пример цикла с межитерационной зависимостью.},label={lst:text_4_vec_not_flat}]
+\begin{lstlisting}[caption={Пример цикла с межитерационной зависимостью},label={lst:text_4_vec_not_flat}]
 for (int i = 0; i < w; ++i)
 {
    	s += x[i];
@@ -548,7 +548,7 @@ for (int i = 0; i < w; ++i)
 \centering
 \includegraphics[width=0.6\textwidth]{./fig/vec_transformation_simple_arithmetic.pdf}
 \singlespacing
-\captionstyle{center}\caption{Пример векторизации плоского цикла с простой арифметикой.}
+\captionstyle{center}\caption{Пример векторизации плоского цикла с простой арифметикой}
 \label{fig:vec_transformation_simple_arithmetic}
 \end{figure}
 
@@ -560,7 +560,7 @@ for (int i = 0; i < w; ++i)
 \centering
 \includegraphics[width=1.0\textwidth]{./fig/vec_transformation_simple_cond.pdf}
 \singlespacing
-\captionstyle{center}\caption{Пример векторизации плоского цикла с использованием предикатов.}
+\captionstyle{center}\caption{Пример векторизации плоского цикла с использованием предикатов}
 \label{fig:vec_transformation_simple_cond}
 \end{figure}
 
@@ -568,7 +568,7 @@ for (int i = 0; i < w; ++i)
 \centering
 \includegraphics[width=1.0\textwidth]{./fig/vec_transformation_arbitrary_loop.pdf}
 \singlespacing
-\captionstyle{center}\caption{Пример расщепления цикла по индуктивной переменной на плоские циклы.}
+\captionstyle{center}\caption{Пример расщепления цикла по индуктивной переменной на плоские циклы}
 \label{fig:vec_transformation_arbitrary_loop}
 \end{figure}
 
@@ -605,7 +605,7 @@ for (int i = 0; i < w; ++i)
 \centering
 \includegraphics[width=0.4\textwidth]{./fig/vec_cfg.pdf}
 \singlespacing
-\captionstyle{center}\caption{Узел CFG с входящими и выходящими ребрами.}
+\captionstyle{center}\caption{Узел CFG с входящими и выходящими ребрами}
 \label{fig:text_4_vec_flat_cfg}
 \end{figure}
 
@@ -625,7 +625,7 @@ for (int i = 0; i < w; ++i)
 \begin{definition}
 Вероятностью ребра $e$ будем называть отношение счетчика этого ребра с счетчику узла, из которого это ребро выходит.
 \begin{equation}
-	\forall e \in E_o(v): p(e) = \frac{n(e)}{n(v)}
+	\forall e \in E_o(v): p(e) = \frac{n(e)}{n(v)}.
 \end{equation}
 \end{definition}
 
@@ -656,7 +656,7 @@ for (int i = 0; i < w; ++i)
 \begin{table}
 \centering
 \singlespacing
-\captionstyle{center}\caption{Инструкции AVX-512 для работы с вещественными числами \\ и их семантика.}
+\captionstyle{center}\caption{Инструкции AVX-512 для работы с вещественными числами \\ и их семантика}
 \bigskip
 \label{tbl:text_4_flat_avx512semantic}
 \begin{tabular}{ | c | c | }
@@ -706,7 +706,7 @@ for (int i = 0; i < w; ++i)
 Интуитивным способом вычисления могут быть организованы в виде следующей схемы: для каждой ячейки создается структура, которая содержит все необходимые величины, и действия по переводу вектора $D$ в вектор $U$ выполняется над полями этой структуры (листинг~\ref{lst:text_4_vec_ibm_list_of_struct}).
 Такая организация данных называется организацией в виде <<массива структур>> (Array Of Structures, AOS\label{abbr:aos-1}).
 
-\begin{lstlisting}[caption={Организация данных в виде <<массив структур>>.},label={lst:text_4_vec_ibm_list_of_struct}]
+\begin{lstlisting}[caption={Организация данных в виде <<массив структур>>},label={lst:text_4_vec_ibm_list_of_struct}]
 struct Cell
 {
     double rho;
@@ -745,7 +745,7 @@ void d_to_u()
 Теперь после объединения нескольких итераций цикла команды скалярного доступа в память трансформируются в векторные аналоги доступа к последовательной области памяти размера 512 бит.
 Вся же арифметика, которая присутствует в коде функции, имеет свои векторные аналоги в наборе инструкций AVX-512.
 
-\begin{lstlisting}[caption={Организация данных в виде <<набор массивов>>.},label={lst:text_4_vec_ibm_set_of_lists}]
+\begin{lstlisting}[caption={Организация данных в виде <<набор массивов>>},label={lst:text_4_vec_ibm_set_of_lists}]
 double rhos[N];
 double us[N]; double vs[N]; double ws[N];
 double ps[N];
@@ -780,7 +780,7 @@ void d_to_u()
 Если рассматриваемая расчетная область представлена структурированной сеткой размера $NX \times NY \times NZ$ по направлениям $i$, $j$, $k$ соответственно, то при учете потоков через левую грань каждой ячейки необходимо отдельно обрабатывать случай $i = 0$, что соответствует граничному условию расчетной области (см. листинг~\ref{lst:text_4_vec_ibm_nest}).
 Аналогично нужно рассматривать особые случаи для всех шести граней ячейки, что увеличивает количество условий внутри цикла и снижает эффективность векторизации.
 
-\begin{lstlisting}[caption={Гнездо циклов с условием во внутреннем цикле.},label={lst:text_4_vec_ibm_nest}]
+\begin{lstlisting}[caption={Гнездо циклов с условием во внутреннем цикле},label={lst:text_4_vec_ibm_nest}]
 for (int k = 0; k < NZ; ++k)
 {
     for (int j = 0; j < NY; ++j)
@@ -807,14 +807,14 @@ for (int k = 0; k < NZ; ++k)
 \centering
 \includegraphics[width=1.0\textwidth]{./fig/vec_transformation_reduce_conds_const_cond.pdf}
 \singlespacing
-\captionstyle{center}\caption{Схема расщепления цикла по константному условию.}
+\captionstyle{center}\caption{Схема расщепления цикла по константному условию}
 \label{fig:vec_transformation_reduce_conds_const_cond}
 \end{figure}
 
 На листинге~\ref{lst:text_4_vec_split_nest} продемонстрировано разбиение гнезда циклов по условию $i = 0$, после чего итоговое гнездо, содержащее основную часть вычислений, освобождается от условия.
 Аналогичным образом можно выполнить разбиение по остальным условиям, освободив от них основное гнездо циклов, которое после этого успешно векторизуется.
 
-\begin{lstlisting}[caption={Расщепление гнезда циклов по условию.},label={lst:text_4_vec_split_nest}]
+\begin{lstlisting}[caption={Расщепление гнезда циклов по условию},label={lst:text_4_vec_split_nest}]
 for (int k = 0; k < NZ; ++k)
 {
     for (int j = 0; j < NY; j++)
@@ -850,7 +850,7 @@ for (int k = 0; k < NZ; ++k)
 \centering
 \includegraphics[width=0.6\textwidth]{./fig/vec_ibm_diagr2.png}
 \singlespacing
-\captionstyle{center}\caption{Ускорение кода и эффективность векторизации отдельных функций газодинамического решателя.}
+\captionstyle{center}\caption{Ускорение кода и эффективность векторизации отдельных функций газодинамического решателя}
 \label{fig:text_4_ibm_diagr2}
 \end{figure}
 
@@ -906,7 +906,7 @@ for (int k = 0; k < NZ; ++k)
 \centering
 \includegraphics[width=1.0\textwidth]{./fig/vec_transformation_low_prob.pdf}
 \singlespacing
-\captionstyle{center}\caption{Схема выноса маловероятного региона из плоского цикла.}
+\captionstyle{center}\caption{Схема выноса маловероятного региона из плоского цикла}
 \label{fig:vec_transformation_low_prob}
 \end{figure}
 
@@ -961,7 +961,7 @@ for (int k = 0; k < NZ; ++k)
 \centering
 \includegraphics[width=1.0\textwidth]{./fig/vec_ifconv.pdf}
 \singlespacing
-\captionstyle{center}\caption{Схема векторизации программного кода с условием при помощи простого слияния (слева) и с проверкой масок на пустоту (справа).}
+\captionstyle{center}\caption{Схема векторизации программного кода с условием при помощи простого слияния (слева) и с проверкой масок на пустоту (справа)}
 \label{fig:text_4_vec_mrg_under_cond}
 \end{figure}
 
@@ -989,7 +989,7 @@ for (int k = 0; k < NZ; ++k)
 \includegraphics[width=0.45\textwidth]{./fig/vec_ifconv_check_chart.png}
 \end{tabular}
 \singlespacing
-\captionstyle{center}\caption{Графики зависимостей $e_{vec}^{*}(p)$ при фиксированных значениях $\alpha$ для простого слияния (слева) и с проверкой масок на пустоту (справа).}
+\captionstyle{center}\caption{Графики зависимостей $e_{vec}^{*}(p)$ при фиксированных значениях $\alpha$ для простого слияния (слева) и с проверкой масок на пустоту (справа)}
 \label{fig:text_4_vec_under_cond_chart_e_merged}
 \end{figure}
 
@@ -1040,7 +1040,7 @@ for (int k = 0; k < NZ; ++k)
 \centering
 \includegraphics[width=0.5\textwidth]{./fig/vec_block_under_mask.pdf}
 \singlespacing
-\captionstyle{center}\caption{Схема вычислений векторизованного блока команд с входными данными \texttt{in\_data}, выходными данные \texttt{out\_data} и маской исполнения \texttt{0xEA}.}
+\captionstyle{center}\caption{Схема вычислений векторизованного блока команд с входными данными \texttt{in\_data}, выходными данные \texttt{out\_data} и маской исполнения \texttt{0xEA}}
 \label{fig:text_4_vec_comb_mask_vec_block}
 \end{figure}
 
@@ -1059,8 +1059,7 @@ for (int k = 0; k < NZ; ++k)
 \centering
 \includegraphics[width=0.85\textwidth]{./fig/vec_masks_union.pdf}
 \singlespacing
-\captionstyle{center}\caption{Схема вычислений с объединением двух векторных блоков \texttt{block(in\_data\_1)} $\rightarrow$ \texttt{out\_data\_1}, \texttt{block(in\_data\_2)} $\rightarrow$ \texttt{out\_data\_2}.
-Объединение допустимо, так как векторные маски \texttt{0xCC00} и \texttt{0xEA} не пересекаются, объединенный блок выполняется под маской \texttt{0xCCEA}.}
+\captionstyle{center}\caption{Схема вычислений с объединением двух векторных блоков \texttt{block(in\_data\_1)} $\rightarrow$ \texttt{out\_data\_1}, \texttt{block(in\_data\_2)} $\rightarrow$ \texttt{out\_data\_2} (объединение допустимо, так как векторные маски \texttt{0xCC00} и \texttt{0xEA} не пересекаются, объединенный блок выполняется под маской \texttt{0xCCEA})}
 \label{fig:text_4_vec_comb_mask_comb_masks}
 \end{figure}
 
@@ -1076,7 +1075,7 @@ for (int k = 0; k < NZ; ++k)
 \centering
 \includegraphics[width=0.75\textwidth]{./fig/vec_masks_comb.pdf}
 \singlespacing
-\captionstyle{center}\caption{Схема вычислений с объединением двух векторизованных блоков при условии пересечения их масок. Для объединения применяется изменение порядка элементов в данных одного из блоков.}
+\captionstyle{center}\caption{Схема вычислений с объединением двух векторизованных блоков при условии пересечения их масок. Для объединения применяется изменение порядка элементов в данных одного из блоков}
 \label{fig:text_4_vec_comb_mask_comb_masks_perm}
 \end{figure}
 
@@ -1108,7 +1107,7 @@ for (int k = 0; k < NZ; ++k)
 Если речь идет о физических расчетах, то значение элемента данных изменяется не слишком сильно при переходе от одной ячейки к соседней ячейке (см. рис.~\ref{fig:text_4_vec_comb_continuity}).
 
 \begin{singlespace}
-\begin{lstlisting}[caption={Скалярная версия функции \texttt{prefun}.},label={lst:text_4_vec_comb_prefun_scalar}]
+\begin{lstlisting}[caption={Скалярная версия функции \texttt{prefun}},label={lst:text_4_vec_comb_prefun_scalar}]
 void scase_prefun_1(float& f, float& fd,
                     float p, float dk, float pk, float ck)
 {
@@ -1134,7 +1133,7 @@ void scase_prefun_1(float& f, float& fd,
 \centering
 \includegraphics[width=0.5\textwidth]{fig/vec_continuity.png}
 \singlespacing
-\captionstyle{center}\caption{Иллюстрация тенденции сохранения значения условия при переходе к соседним ячейками в расчетных задачах.}
+\captionstyle{center}\caption{Иллюстрация тенденции сохранения значения условия при переходе к соседним ячейками в расчетных задачах}
 \label{fig:text_4_vec_comb_continuity}
 \end{figure}
 
@@ -1152,7 +1151,7 @@ void scase_prefun_1(float& f, float& fd,
 \includegraphics[width=0.45\textwidth]{fig/vec_mask_distr_real_p.png}
 \end{tabular}
 \singlespacing
-\captionstyle{center}\caption{Гистограмма распределения количества единичных битов маски \texttt{cond} при условии, что все условия \texttt{p <= pk} для наборов скалярных данных являются независимыми (слева) и на реальном профиле исполнения (справа).}
+\captionstyle{center}\caption{Гистограмма распределения количества единичных битов маски \texttt{cond} при условии, что все условия \texttt{p <= pk} для наборов скалярных данных являются независимыми (слева) и на реальном профиле исполнения (справа)}
 \label{fig:text_4_vec_comb_mask_independent_p}
 \end{figure}
 
@@ -1171,7 +1170,7 @@ void scase_prefun_1(float& f, float& fd,
 \centering
 \includegraphics[width=0.9\textwidth]{./fig/vec_masks_union_res.png}
 \singlespacing
-\captionstyle{center}\caption{Результаты сравнения эффективности векторизации при простом слиянии, с проверкой масок и с объединением масок в режимах эмуляции и на микропроцессоре Intel Xeon Phi KNL\label{abbr:knl-9}.}
+\captionstyle{center}\caption{Результаты сравнения эффективности векторизации при простом слиянии, с проверкой масок и с объединением масок в режимах эмуляции и на микропроцессоре Intel Xeon Phi KNL\label{abbr:knl-9}}
 \label{fig:text_4_vec_comb_mask_res}
 \end{figure}
 
@@ -1191,7 +1190,7 @@ void scase_prefun_1(float& f, float& fd,
 \centering
 \includegraphics[width=0.85\textwidth]{fig/vec_flat_loop_nest.pdf}
 \singlespacing
-\caption{Схема векторизации структуры <<плоский цикл / внутренний цикл>>.}
+\caption{Схема векторизации структуры <<плоский цикл / внутренний цикл>>}
 \label{fig:vec_flat_loop_nest}
 \end{figure}
 
@@ -1237,7 +1236,7 @@ e_{vec}^I \ge 1 - \frac{\varepsilon}{I_v}.
 На первом этапе его реализации выполняется определение пересечения ячеек неструктурированной поверхностной расчетной сетки с ячейками объемной декартовой сетки, для чего многократно решается задача обнаружения пересечения треугольника и прямоугольного параллелепипеда в пространстве из раздела~\ref{sec:int_with_undermesh} (листинг~\ref{lst:text_1_mesh_intersect_tri}) с помощью свертывания системы линейных неравенств \cite{Chernikov1963}.
 
 \begin{singlespace}
-\begin{lstlisting}[caption={Определение пересечения треугольника и прямоугольного параллелепипеда с помощью свертывания системы линейных неравенств.},label={lst:text_1_mesh_intersect_tri}]
+\begin{lstlisting}[caption={Определение пересечения треугольника и прямоугольного параллелепипеда с помощью свертывания системы линейных неравенств},label={lst:text_1_mesh_intersect_tri}]
 for (i = 0; i < bec; ++i)
 {
     gi0 = g[i][0];
@@ -1284,7 +1283,7 @@ return 1;
 Например, используя тождество $\forall a, b, c, d \in \mathbb{R} : ab < 0 \implies (a \ge 0) \ ? \ (ad - bc) : (bc - ad) = |a| d + |b| c$, вычисление значений \texttt{f0} и \texttt{f1} из строк 13-22 листинга~\ref{lst:text_1_mesh_intersect_tri} можно заменить на представленное на листинге~\ref{lst:vec_math_tozhdestv}.
 
 \begin{singlespace}
-\begin{lstlisting}[caption={Использование тождества для векторизации условия.},label={lst:text_4_mesh_intersect_tozh},label={lst:vec_math_tozhdestv}]
+\begin{lstlisting}[caption={Использование тождества для векторизации условия},label={lst:text_4_mesh_intersect_tozh},label={lst:vec_math_tozhdestv}]
 f0 = fabs(gi0) * g[j][1] + fabs(g[j][0]) * g[i][1]
 f1 = fabs(gi0) * g[j][2] + fabs(g[j][0]) * g[i][2]
 \end{lstlisting}
@@ -1297,7 +1296,7 @@ f1 = fabs(gi0) * g[j][2] + fabs(g[j][0]) * g[i][2]
 \centering
 \includegraphics[width=1.0\textwidth]{fig/vec_mesh_intersect_final_scheme.pdf}
 \singlespacing
-\captionstyle{center}\caption{Схема векторизации $w$ экземпляров кода свертывания \\ системы линейных неравенств.}
+\captionstyle{center}\caption{Схема векторизации $w$ экземпляров кода свертывания \\ системы линейных неравенств}
 \label{fig:text_1_mesh_intersect_scheme}
 \end{figure}
 
@@ -1318,7 +1317,7 @@ f1 = fabs(gi0) * g[j][2] + fabs(g[j][0]) * g[i][2]
 \centering
 \includegraphics[width=1.0\textwidth]{./fig/vec_transformation_reduce_conds_tozhd.pdf}
 \singlespacing
-\captionstyle{center}\caption{Избавление от условий с помощью специальных операций.}
+\captionstyle{center}\caption{Избавление от условий с помощью специальных операций}
 \label{fig:vec_transformation_reduce_tozhd}
 \end{figure}
 
@@ -1331,7 +1330,7 @@ f1 = fabs(gi0) * g[j][2] + fabs(g[j][0]) * g[i][2]
 \centering
 \includegraphics[width=1.0\textwidth]{./fig/vec_transformation_cond_func.pdf}
 \singlespacing
-\captionstyle{center}\caption{Схема векторизации с вызовом функции под условием.}
+\captionstyle{center}\caption{Схема векторизации с вызовом функции под условием}
 \label{fig:vec_transformation_cond_func}
 \end{figure}
 
@@ -1357,7 +1356,7 @@ f1 = fabs(gi0) * g[j][2] + fabs(g[j][0]) * g[i][2]
 Наибольший интерес представляет функция \texttt{starpu}, содержащая цикл с неизвестным количеством итераций (листинг~\ref{lst:text_4_vec_riem_starpu}).
 Цикл, расположенный в строках 13-24 листинга~\ref{lst:text_4_vec_riem_starpu}, кроме неизвестного количества итераций содержит также операторы передачи управления и вызовы функций, что также усложняет его векторизацию.
 
-\begin{lstlisting}[caption={Скалярная версия функции \texttt{starpu}.},label={lst:text_4_vec_riem_starpu}]
+\begin{lstlisting}[caption={Скалярная версия функции \texttt{starpu}},label={lst:text_4_vec_riem_starpu}]
 void starpu(float dl, float ul, float pl, float cl,
             float dr, float ur, float pr, float cr, float &p, float &u)
 {
@@ -1398,7 +1397,7 @@ void starpu(float dl, float ul, float pl, float cl,
 Тогда при векторизации предикат, под которым выполняется тело цикла, преобразуется в векторную маску, как это показано на листинге~\ref{lst:text_4_vec_riem_starpu_vec}, и векторизованный цикл прекращает работу либо в случае истощения этой маски, либо в случае превышения допустимого количества итераций (аварийная остановка).
 Похожий подход к векторизации циклов с неизвестным количеством итераций был применен в \cite{Krzikalla2026Vec} на примере расчета фрактала Мандельброта.
 
-\begin{lstlisting}[caption={Векторизованная версия функции \texttt{starpu}.},label={lst:text_4_vec_riem_starpu_vec}]
+\begin{lstlisting}[caption={Векторизованная версия функции \texttt{starpu}},label={lst:text_4_vec_riem_starpu_vec}]
 void starpu_16(__m512 dl, __m512 ul, __m512 pl, __m512 cl,
                __m512 dr, __m512 ur, __m512 pr, __m512 cr,
                __m512 *p, __m512 *u)
@@ -1450,7 +1449,7 @@ void starpu_16(__m512 dl, __m512 ul, __m512 pl, __m512 cl,
 \centering
 \includegraphics[width=1.0\textwidth]{fig/vec_riemann_perf.pdf}
 \singlespacing
-\captionstyle{center}\caption{Диаграмма ускорения отдельных функций и суммарного ускорения римановского решателя.}
+\captionstyle{center}\caption{Диаграмма ускорения отдельных функций и суммарного ускорения римановского решателя}
 \label{fig:text_4_vec_riemann_perf}
 \end{figure}
 
@@ -1471,7 +1470,7 @@ void starpu_16(__m512 dl, __m512 ul, __m512 pl, __m512 cl,
 \begin{table}[h!]
 \centering
 \singlespacing
-\captionstyle{center}\caption{Различные последовательности шагов, используемые в сортировке Шелла ($n$ -- размер массива).}
+\captionstyle{center}\caption{Различные последовательности шагов, используемые в сортировке Шелла ($n$ -- размер массива)}
 \bigskip
 \label{tbl:text_4_vec_irreg_steps}
 \begin{tabular}{ | c | c | }
@@ -1488,7 +1487,7 @@ void starpu_16(__m512 dl, __m512 ul, __m512 pl, __m512 cl,
 Внешний цикл выполняется по всем шагам из используемой последовательности шагов, начиная с максимального и заканчивая шагом 1.
 Два внутренних цикла осуществляют сортировку всех подмассивов, являющихся срезами исходного массива с текущим шагом $k$ (листинг~\ref{lst:text_4_vec_irreg_shell}).
 
-\begin{lstlisting}[caption={Реализация сортировки Шелла.},label={lst:text_4_vec_irreg_shell}]
+\begin{lstlisting}[caption={Реализация сортировки Шелла},label={lst:text_4_vec_irreg_shell}]
 void shell_sort(float *m, int n, int *ks, int k_ind)
 {
     for (int k = ks[k_ind]; k > 0; k = ks[--k_ind])
@@ -1520,7 +1519,7 @@ void shell_sort(float *m, int n, int *ks, int k_ind)
 \centering
 \includegraphics[width=0.65\textwidth]{fig/vec_shell_code_decomp.pdf}
 \singlespacing
-\captionstyle{center}\caption{Декомпозиция сортировки Шелла для выделения векторизуемых участков кода.}
+\captionstyle{center}\caption{Декомпозиция сортировки Шелла для выделения векторизуемых участков кода}
 \label{fig:text_4_vec_irreg_code_decomp}
 \end{figure}
 
@@ -1541,14 +1540,14 @@ void shell_sort(float *m, int n, int *ks, int k_ind)
 \centering
 \includegraphics[width=1.0\textwidth]{fig/vec_shell_cfg.pdf}
 \singlespacing
-\captionstyle{center}\caption{Схема перевода тела внутреннего цикла сортировки Шелла в предикатную форму.}
+\captionstyle{center}\caption{Схема перевода тела внутреннего цикла сортировки Шелла в предикатную форму}
 \label{fig:text_4_vec_irreg_shell_cfg}
 \end{figure}
 
 Если значения количества итераций соседних объединяемых циклов различаются сильно (а для сортировки Шелла это утверждение верно), то для внутреннего цикла имеем большое значение $\varepsilon$, что приводит к потере эффективности векторизации из за низкой плотности масок векторных инструкций, то есть малый процент элементов векторов на самом деле обрабатывается при выполнении векторной операции.
 Векторизованная версия ядра сортировки Шелла представлена на листинге~\ref{lst:text_4_vec_irreg_shell_vec}.
 
-\begin{lstlisting}[caption={Векторизованный вариант ядра сортировки Шелла.},label={lst:text_4_vec_irreg_shell_vec}]
+\begin{lstlisting}[caption={Векторизованный вариант ядра сортировки Шелла},label={lst:text_4_vec_irreg_shell_vec}]
 void shell_sort_k_i_w(float *m, int n, int k, int i, int w)
 {
     int j = i;
@@ -1582,7 +1581,7 @@ void shell_sort_k_i_w(float *m, int n, int k, int i, int w)
 \centering
 \includegraphics[width=1.0\textwidth]{fig/vec_shell_experimental_eff.pdf}
 \singlespacing
-\captionstyle{center}\caption{Ускорение векторизованной версии сортировки Шелла для различных последовательностей шагов.}
+\captionstyle{center}\caption{Ускорение векторизованной версии сортировки Шелла для различных последовательностей шагов}
 \label{fig:text_4_vec_irreg_eff}
 \end{figure}
 
@@ -1605,7 +1604,7 @@ void shell_sort_k_i_w(float *m, int n, int k, int i, int w)
 Пусть требуется выполнить декомпозицию (или раскраску вершин графа) на \texttt{domains\_count} доменов.
 Тогда простейшая реализация алгоритма пузырькового роста доменов от инициирующих вершин может иметь следующий вид (см. листинг~\ref{lst:text_4_vec_integer}):
 
-\begin{lstlisting}[caption={Реализация алгоритма пузырькового роста доменов.},label={lst:text_4_vec_integer}]
+\begin{lstlisting}[caption={Реализация алгоритма пузырькового роста доменов},label={lst:text_4_vec_integer}]
 while (is_q)
 {
     is_q = false;
@@ -1644,7 +1643,7 @@ while (is_q)
 \centering
 \includegraphics[width=1.0\textwidth]{fig/vec_genetic_code.pdf}
 \singlespacing
-\captionstyle{center}\caption{Векторизация программного кода алгоритма пузырькового роста путем замены скалярных инструкций векторными аналогами.}
+\captionstyle{center}\caption{Векторизация программного кода алгоритма пузырькового роста путем замены скалярных инструкций векторными аналогами}
 \label{fig:text_4_vec_integer_code}
 \end{figure}
 
@@ -1664,7 +1663,7 @@ while (is_q)
 \centering
 \includegraphics[width=0.7\textwidth]{fig/vec_genetic_chart_speedup_rus.png}
 \singlespacing
-\captionstyle{center}\caption{Ускорение и эффективность векторизации алгоритма пузырькового роста в зависимости от размера стороны расчетной сетки.}
+\captionstyle{center}\caption{Ускорение и эффективность векторизации алгоритма пузырькового роста в зависимости от размера стороны расчетной сетки}
 \label{fig:text_4_vec_integer_sp}
 \end{figure}
 
@@ -1716,7 +1715,7 @@ while (is_q)
 \centering
 \includegraphics[width=1.0\textwidth]{fig/par_openmp_scalar_vec_chart_big.png}
 \singlespacing
-\caption{Графики ускорения и эффективности распараллеливания \\ скалярных и векторных вычислений.}
+\caption{Графики ускорения и эффективности распараллеливания \\ скалярных и векторных вычислений}
 \label{fig:text_3_omp2}
 \end{figure}
 
@@ -1724,7 +1723,7 @@ while (is_q)
 \centering
 \includegraphics[width=1.0\textwidth]{fig/par_openmp_scalar_vec_relation_chart.png}
 \singlespacing
-\caption{Отношение эффективности распараллеливания \\ скалярной и векторной версий.}
+\caption{Отношение эффективности распараллеливания \\ скалярной и векторной версий}
 \label{fig:par_openmp_scalar_vec_relation_chart}
 \end{figure}
 
@@ -1760,7 +1759,7 @@ while (is_q)
 \centering
 \includegraphics[width=1.0\textwidth]{fig/vec_map_cut.pdf}
 \singlespacing
-\captionstyle{center}\caption{Карта эффективности векторизации.}
+\captionstyle{center}\caption{Карта эффективности векторизации}
 \label{fig:text_4_fin_map}
 \end{figure}
 
