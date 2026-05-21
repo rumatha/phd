@@ -412,22 +412,6 @@ $(T_{out}, j, c) \leftarrow ([], 0, r)$\;
 \label{fig:text_2_smooth_graphics}
 \end{figure}
 
-%Тестирование алгоритма сглаживания границы между доменами выполнялось также на случайно сгенерированных границах.
-%Случайная граница содержит шаблоны а.1, а.2, в.1, в.2 с рис.~\ref{fig:text_2_smooth_smooth_border} в равных долях (по 25\% шаблонов каждого типа).
-%При генерации случайной границы расстояние между соседними шаблонами (разница индексов их стартовых вершин) $d$ определяется случайным образом из сегмента $[d_l, d_h]$.
-%Результаты тестирования алгоритма~\ref{alg:par_s_smooth} на случайных границах, сгенерированных для разных параметров $d_l$, $d_h$, представлены на рис.~\ref{fig:par_s_borders_smooth_chart}.
-
-%\begin{figure}[ht]
-%\centering
-%\includegraphics[width=0.6\textwidth]{fig/par_s_borders_smooth_chart.png}
-%\singlespacing
-%\captionstyle{center}\caption{Графики сокращения длины случайной границы для разных значений расстояний между соседними шаблонами.}\label{fig:par_s_borders_smooth_chart}
-%\end{figure}
-
-%Из графиков, представленных на рис.~\ref{fig:par_s_borders_smooth_chart}, видно, что длина границы сокращается тем больше, чем меньше расстояние между соседними шаблонами.
-%Наибольшее сокращение (вплоть до 50\%) наблюдается при плотно расположенных шаблонах с постоянным расстоянием между соседними шаблонами $d = 1$.
-%При увеличении расстояния между соседними шаблонами больше 2 полностью исчезают конфликты, и доля сокращения длины границы уменьшается обратно пропорционально этому расстоянию.
-
 \begin{figure}[!ht]
 \centering
 \includegraphics[width=0.8\textwidth]{fig/par_s_wing_GLC_305.png}
@@ -525,12 +509,28 @@ Cascade Lake & 2 / 48 / 96 & 3,0 ГГц & 192 ГБ & да \\
 Всего расчеты проводились на двух вычислительных сегментах, характеристики узлов которых приведены в таблице~\ref{tbl:text_2_scaling_supercomputers} \cite{Shabanov2021Scaling}.
 Во время запусков внутри каждого вычислительного узла использовалось распараллеливание на общей памяти на максимальное количество доступных потоков (внутри узла на базе микропроцессора Intel Xeon Phi KNL использовалось 288 потоков, внутри узла на базе микропроцессоров Intel Xeon Cascade Lake использовалось 96 потоков).
 
-\begin{figure}[ht]
+%\begin{figure}[ht]
+%\centering
+%\includegraphics[width=1.0\textwidth]{fig/par_s_scaling_csl_knl.png}
+%\singlespacing
+%\captionstyle{center}\caption{Ускорение (слева) и эффективность распараллеливания (справа) вычислений на сегментах суперкомпьютера МВС-10П при увеличении количества узлов}
+%\label{fig:par_s_scaling_csl_knl}
+%\end{figure}
+
+\begin{figure}[!ht]
 \centering
-\includegraphics[width=1.0\textwidth]{fig/par_s_scaling_csl_knl.png}
+\includegraphics[width=1.0\textwidth]{fig/par_s_knl_scal.png}
 \singlespacing
-\captionstyle{center}\caption{Ускорение (слева) и эффективность распараллеливания (справа) вычислений на сегментах суперкомпьютера МВС-10П при увеличении количества узлов}
-\label{fig:par_s_scaling_csl_knl}
+\captionstyle{center}\caption{Ускорение вычислений по моделированию обледенения на вычислительных узлах на базе микропроцессоров Intel Xeon Phi KNL}
+\label{fig:par_s_knl_scal}
+\end{figure}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=1.0\textwidth]{fig/par_s_csl_scal.png}
+\singlespacing
+\captionstyle{center}\caption{Ускорение вычислений по моделированию обледенения на вычислительных узлах на базе микропроцессоров Intel Xeon Cascade Lake}
+\label{fig:par_s_csl_scal}
 \end{figure}
 
 Основной целью запусков было проведение замеров показателей сильной масштабируемости вычислений при полном распараллеливании внутри вычислительных узлов с использованием OpenMP.
